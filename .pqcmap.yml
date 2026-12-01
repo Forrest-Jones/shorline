@@ -1,0 +1,26 @@
+# pqcmap policy for this repository (schema: docs/POLICY.md).
+# pqcmap scans itself in CI (.github/workflows/pqc-scan.yml).
+risk:
+  crqc_year: 2035          # planning assumption (NSM-10 horizon), not a prediction
+  shelf_life_years: 10     # Mosca X: how long protected data must stay secret
+  migration_years: 5       # Mosca Y: how long migration takes
+fail_on:
+  severity: high           # fail on high/critical...
+  new_only: true           # ...that are not in the baseline (if one is given)
+  ignore_tests: true       # test code is reported, never fails the build
+  statuses: [quantum-vulnerable, classically-broken]
+deny_algorithms: [MD5, DES, RC4]
+exclude_paths:
+  - "testdata/**"
+  - "docs/**"
+exceptions:
+  # The TLS prober must offer TLS 1.0/1.1 to detect servers that still accept them.
+  - fingerprint: a6f050e65f0911207d985948
+    reason: "netscan: version name table, not a client configuration"
+    expires: 2027-12-31
+  - fingerprint: 7d0d5757bbcf462f2258886a
+    reason: "netscan: prober offers legacy versions on purpose to detect legacy servers"
+    expires: 2027-12-31
+  - fingerprint: af69cd3826a3a55033cac45b
+    reason: "netscan: per-version support probe"
+    expires: 2027-12-31

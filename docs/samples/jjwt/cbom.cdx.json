@@ -1,0 +1,3408 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecc@1.2.840.10045.2.1",
+      "name": "ECC",
+      "description": "Elliptic-curve key material; usage (signing vs key agreement) not determinable statically.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "unknown"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "other"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 305,
+            "symbol": "JCA",
+            "additionalContext": "JAVA-JCA-KEYFACTORY: def fact = KeyFactory.getInstance(\"EC\")"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 466,
+            "symbol": "JCA",
+            "additionalContext": "JAVA-JCA-KEYFACTORY: def fact = KeyFactory.getInstance(\"EC\")"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM (FIPS 203) / ML-DSA (FIPS 204) depending on use"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "23"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+      "name": "ECDSA-P-256",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-256",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 44,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: EcSignatureAlgorithm.ES256,"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-ECDSA: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 664,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.ES256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 694,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 724,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: builder.signWith(pair.public, SignatureAlgorithm.ES256) //public keys can't be used to create signatures"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 739,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: builder.signWith(pair.private, SignatureAlgorithm.ES256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 778,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def keypair = Jwts.SIG.ES256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+            "line": 372,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: new DefaultJwtBuilder().signWith(SignatureAlgorithm.ES256, bytes);"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+            "line": 383,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: new DefaultJwtBuilder().signWith(SignatureAlgorithm.ES256, 'foo');"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcPrivateJwkFactoryTest.groovy",
+            "line": 51,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def pair = Jwts.SIG.ES256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 124,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 155,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def keypair = Jwts.SIG.ES256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 346,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm alg = SignatureAlgorithm.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 376,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm alg = SignatureAlgorithm.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 406,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm alg = SignatureAlgorithm.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 538,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 556,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 574,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 587,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+            "line": 44,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: private static final java.security.KeyPair EC_PAIR = Jwts.SIG.ES256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+            "line": 348,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def algs = [Jwts.SIG.ES256, Jwts.SIG.ES384, Jwts.SIG.ES512]"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 76,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle ES256 = TestCertificates.readBundle(Jwts.SIG.ES256)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "24"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+      "name": "ECDSA-P-384",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 192,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-384",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "384",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 45,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: EcSignatureAlgorithm.ES384,"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-ECDSA: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 669,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.ES384)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 159,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: Jwts.SIG.ES384.digest(req)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 77,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle ES384 = TestCertificates.readBundle(Jwts.SIG.ES384)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+      "name": "ECDSA-P-521",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 260,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-521",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "521",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "api/src/main/java/io/jsonwebtoken/SignatureAlgorithm.java",
+            "line": 118,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm.ES512, SignatureAlgorithm.ES384, SignatureAlgorithm.ES256));"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 46,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: EcSignatureAlgorithm.ES512,"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-ECDSA: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 674,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.ES512)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/SignatureAlgorithmTest.groovy",
+            "line": 142,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: if (alg == SignatureAlgorithm.ES512) {"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 308,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 438,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = SignatureAlgorithm.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 469,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 491,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+            "line": 518,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+            "line": 287,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.ES512"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 78,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle ES512 = TestCertificates.readBundle(Jwts.SIG.ES512)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-ECDSA: Public key"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 164,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm alg = Jwts.SIG.ES512; //or ES256 or ES384"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 278,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: KeyPair pair = Jwts.SIG.ES512.keyPair().build();"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 388,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: ECPublicKey key = (ECPublicKey) Jwts.SIG.ES512.keyPair().build().getPublic();"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 403,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: KeyPair pair = Jwts.SIG.ES512.keyPair().build();"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "18"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": []
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+      "name": "EdDSA-Ed25519",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-EDDSA: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 679,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.EdDSA)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 684,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.EdDSA, TestKeys.forAlgorithm(Jwks.CRV.Ed25519).pair)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EdSignatureAlgorithmTest.groovy",
+            "line": 30,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static EdSignatureAlgorithm alg = Jwts.SIG.EdDSA as EdSignatureAlgorithm"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/Pkcs11Test.groovy",
+            "line": 223,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: algs.addAll(Jwts.SIG.get().values().findAll({ it != Jwts.SIG.EdDSA })) // EdDSA accounted for by next two:"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/Pkcs11Test.groovy",
+            "line": 238,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: alg = alg instanceof Curve ? Jwts.SIG.EdDSA : alg as SecureDigestAlgorithm"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC8037AppendixATest.groovy",
+            "line": 107,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: .signWith(privJwk.toKey() as PrivateKey, Jwts.SIG.EdDSA)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-EDDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-EDDSA: Public key"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 191,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: .signWith(pair.getPrivate(), Jwts.SIG.EdDSA) // \u003c-- Bob's Edwards Curve private key w/ EdDSA"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "10"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+      "name": "EdDSA-Ed448",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 224,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed448",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "448",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-EDDSA: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 689,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testEC(Jwts.SIG.EdDSA, TestKeys.forAlgorithm(Jwks.CRV.Ed448).pair)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-EDDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-EDDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa@1.3.101.112",
+      "name": "EdDSA",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": []
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+      "name": "RSA-1024",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 80,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "1024",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RsaSignatureAlgorithmTest.groovy",
+            "line": 104,
+            "symbol": "JCA",
+            "additionalContext": "JAVA-JCA-KEYPAIRGEN: def gen = KeyPairGenerator.getInstance(\"RSA\")"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "54"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+      "name": "RSA-2048",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+      "name": "RSA-2048",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.1",
+      "name": "RSA-3072",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+      "name": "RSA-3072",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.1",
+      "name": "RSA-4096",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "4096",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+      "name": "RSA-4096",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "4096",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-RSASIGNATURE: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+      "name": "RSA",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 38,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.RS256,"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 39,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.RS384,"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 40,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.RS512,"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 41,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.PS256,"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 42,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.PS384,"
+          },
+          {
+            "location": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+            "line": 43,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RsaSignatureAlgorithm.PS512,"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 634,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.RS256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 639,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.RS384)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 644,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.RS512)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 649,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.PS256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 654,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.PS384)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+            "line": 659,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: testRsa(Jwts.SIG.PS512)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/RsaSigningKeyResolverAdapterTest.groovy",
+            "line": 29,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = SignatureAlgorithm.RS256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/SignatureAlgorithmTest.groovy",
+            "line": 229,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: int heuristicKeyLength = (alg == SignatureAlgorithm.RS512 ? 4096 : (alg == SignatureAlgorithm.RS384 ? 3072 : 2048))"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+            "line": 536,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.RS256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+            "line": 39,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def pair = Jwts.SIG.RS256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+            "line": 42,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: byte[] signature = Jwts.SIG.RS256.digest(new DefaultSecureRequest\u003c\u003e(payload, provider, null, pair.getPrivate()))"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+            "line": 44,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: assertTrue Jwts.SIG.RS256.verify(new DefaultVerifySecureDigestRequest\u003cPublicKey\u003e(payload, provider, null, pair.getPublic(), signature))"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+            "line": 49,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def pair = Jwts.SIG.RS256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+            "line": 69,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def pair = Jwts.SIG.RS256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EdwardsPublicKeyDeriverTest.groovy",
+            "line": 29,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def rsaPrivKey = Jwts.SIG.RS256.keyPair().build().getPrivate()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+            "line": 200,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: X509Certificate cert = TestKeys.forAlgorithm(Jwts.SIG.RS256).cert"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/KeyPairsTest.groovy",
+            "line": 65,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: KeyPair pair = Jwts.SIG.RS256.keyPair().build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+            "line": 203,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.RS256"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+            "line": 240,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: def alg = Jwts.SIG.PS384"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RsaSignatureAlgorithmTest.groovy",
+            "line": 93,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: Jwts.SIG.RS256.digest(request)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/SecretJwkFactoryTest.groovy",
+            "line": 141,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: Jwks.builder().key(TestKeys.NA256).add('alg', Jwts.SIG.RS256.getId()).build()"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 92,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle RS256 = TestCertificates.readBundle(Jwts.SIG.RS256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 93,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle RS384 = TestCertificates.readBundle(Jwts.SIG.RS384)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 94,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle RS512 = TestCertificates.readBundle(Jwts.SIG.RS512)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 95,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle PS256 = TestCertificates.readBundle(Jwts.SIG.PS256)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 96,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle PS384 = TestCertificates.readBundle(Jwts.SIG.PS384)"
+          },
+          {
+            "location": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+            "line": 97,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: static Bundle PS512 = TestCertificates.readBundle(Jwts.SIG.PS512)"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 142,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: SignatureAlgorithm alg = Jwts.SIG.RS512; //or PS512, RS256, etc..."
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 230,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: KeyPair pair = Jwts.SIG.RS512.keyPair().build();"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 352,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: RSAPublicKey key = (RSAPublicKey) Jwts.SIG.RS512.keyPair().build().getPublic();"
+          },
+          {
+            "location": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+            "line": 367,
+            "symbol": "JJWT/Nimbus",
+            "additionalContext": "JAVA-JWT: KeyPair pair = Jwts.SIG.RS512.keyPair().build();"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "37"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/unknown",
+      "name": "Unknown",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "unknown"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "unknown"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": []
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "unknown"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": ""
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": ""
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519-255@1.3.101.110",
+      "name": "X25519-255",
+      "description": "Modern and classically strong, still broken by Shor. Pair it with ML-KEM.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "curve": "X25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-X25519: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-X25519: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-X25519: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519-x448@1.3.101.110",
+      "name": "X25519-X448",
+      "description": "Modern and classically strong, still broken by Shor. Pair it with ML-KEM.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 224,
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "curve": "X448",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "448",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.crt.pem",
+            "line": 16,
+            "additionalContext": "CERT-X25519: X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pkcs8.pem",
+            "line": 16,
+            "additionalContext": "KEY-X25519: Private key (PKCS#8)"
+          },
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pub.pem",
+            "line": 16,
+            "additionalContext": "KEY-X25519: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7f34b9097f848735f56aca3d",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/4ea7d177579b54eaf204d308",
+      "name": "public-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/dfa985d2c41c72991902ab5c",
+      "name": "private-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.1",
+          "size": 3072,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/43aac3c3bf9917d46163a71f",
+      "name": "public-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.1",
+          "size": 3072,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/5cd6a2721acee2d7a701e897",
+      "name": "private-key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.1",
+          "size": 4096,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a9a54083d9802d15df7f52e2",
+      "name": "public-key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.1",
+          "size": 4096,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/d9d4c23890f94934",
+      "name": "subject public key: X25519-255",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-255@1.3.101.110",
+          "size": 255,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/d9d4c23890f9493481e277e1",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/eddsa@1.3.101.112",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/d9d4c23890f94934"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "d9d4c23890f9493481e277e198ded4f25a81cd4c90d5c04be346b67330ac5866"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/fae8853e331deb00a0d49863",
+      "name": "private-key: X25519-255",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-255@1.3.101.110",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/745e1eb9eb91d1c872f7688d",
+      "name": "public-key: X25519-255",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-255@1.3.101.110",
+          "size": 255,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/9286eeebcb90a521",
+      "name": "subject public key: X25519-X448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-x448@1.3.101.110",
+          "size": 448,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/9286eeebcb90a521ebe0568c",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/unknown",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/9286eeebcb90a521"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "9286eeebcb90a521ebe0568cc5c08799682e72e28afea90e77fd0471dda7e1d8"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/b80e6c8ae7c5c0167961eb4d",
+      "name": "private-key: X25519-X448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-x448@1.3.101.110",
+          "size": 448,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e55be1940b7e8b4600bb4591",
+      "name": "public-key: X25519-X448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/x25519-x448@1.3.101.110",
+          "size": 448,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/85055dd9ac46ab52",
+      "name": "subject public key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/85055dd9ac46ab52063ac8bb",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/85055dd9ac46ab52"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "85055dd9ac46ab52063ac8bb5696d6d23034771d9ead4990859483c0a3dc1087"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/d352cd107b20cf3a",
+      "name": "subject public key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/d352cd107b20cf3a62ffcfea",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/d352cd107b20cf3a"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "d352cd107b20cf3a62ffcfeaaa02039b91433cb6b4d36d347244689520d78368"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/69d677f41940e0e1",
+      "name": "subject public key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/69d677f41940e0e12925dfa9",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/69d677f41940e0e1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "69d677f41940e0e12925dfa912170723ffd6470386b9cfe02ca092dee2b81c8a"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/515971143f2dccfa",
+      "name": "subject public key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/515971143f2dccfaa367c4c0",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/eddsa@1.3.101.112",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/515971143f2dccfa"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "515971143f2dccfaa367c4c0d05bc64dfde3307252c84ad9c15f074018d654ca"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a544f0c3b4c3867c",
+      "name": "subject public key: EdDSA-Ed448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+          "size": 448,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/a544f0c3b4c3867cc9f2e573",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/unknown",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/a544f0c3b4c3867c"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "a544f0c3b4c3867cc9f2e573ad5c8abbd060fc21dfc2ffdd74e9a7f331e3028f"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/6309710a8e7851f1",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/6309710a8e7851f12e535648",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:02Z",
+          "notValidBefore": "2023-08-29T00:13:02Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/6309710a8e7851f1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "6309710a8e7851f12e535648ef25715dd9366850107f6818ed3d705722ea3639"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/cf9dffe1d9a3b6a6",
+      "name": "subject public key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/cf9dffe1d9a3b6a6f5ca2076",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:02Z",
+          "notValidBefore": "2023-08-29T00:13:02Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/cf9dffe1d9a3b6a6"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "cf9dffe1d9a3b6a6f5ca20764ecd6b07f1897ab212aafd1f92fe1eed322c2278"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/2ad087c1362f436e",
+      "name": "subject public key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+          "size": 4096,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/2ad087c1362f436e0ffd6289",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:03Z",
+          "notValidBefore": "2023-08-29T00:13:03Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/2ad087c1362f436e"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "2ad087c1362f436e0ffd628993b2276e969b056ddb4df8554c5a5ebac87bab73"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/215696f367040c33",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/215696f367040c33c73d7764",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:02Z",
+          "notValidBefore": "2023-08-29T00:13:02Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/215696f367040c33"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "215696f367040c33c73d776486b2949065c863aadb624192069c57b40d7d1e21"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/5a0ba0a1d26a8b1c",
+      "name": "subject public key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/5a0ba0a1d26a8b1cac95ed01",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:02Z",
+          "notValidBefore": "2023-08-29T00:13:02Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/5a0ba0a1d26a8b1c"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "5a0ba0a1d26a8b1cac95ed01e9163ee579efd5b627916f12f8f14867e541d134"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/bfec39bc26b32d27",
+      "name": "subject public key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+          "size": 4096,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/bfec39bc26b32d278e44b9bb",
+      "name": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "notValidAfter": "3023-09-06T00:13:02Z",
+          "notValidBefore": "2023-08-29T00:13:02Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+          "subjectPublicKeyRef": "crypto/key/bfec39bc26b32d27"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.crt.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "39"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "bfec39bc26b32d278e44b9bb33ad249266c37f6fac778e374cc36847c4c1dd8a"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/9a77fa4a14b8ef771005307d",
+      "name": "private-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/f0e0b91d20f9cc8975e0cf66",
+      "name": "public-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/4bb2c21b5feb74cd92e08b53",
+      "name": "private-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/cdf30619e6ac7dc86a59df82",
+      "name": "public-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/6954cbb8863846056d26a047",
+      "name": "private-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1a4bb784107afa299cce4a66",
+      "name": "public-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/49631ee4a3992651f44f06aa",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/57684a5c766280f81ddd93fa",
+      "name": "public-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/d2a083c7d97e74ee0e98ed97",
+      "name": "private-key: EdDSA-Ed448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+          "size": 448,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e440d898fcf05f4a9f295908",
+      "name": "public-key: EdDSA-Ed448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+          "size": 448,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7fb1ce5acf0b9930ea35e4de",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/78c582de2c8aaf0d77aed33d",
+      "name": "public-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7470be407f15be1523c6d819",
+      "name": "private-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/d11cf609b48b970b837e63f9",
+      "name": "public-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/dfeabe25ab0007ec1ab25e50",
+      "name": "private-key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+          "size": 4096,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pkcs8.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/c69e72abce93c6a35afdc828",
+      "name": "public-key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+          "size": 4096,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pub.pem",
+            "line": 16
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/maven-io.jsonwebtoken-jjwt-0.14.0-snapshot",
+      "name": "io.jsonwebtoken:jjwt",
+      "version": "0.14.0-SNAPSHOT",
+      "purl": "pkg:maven/io.jsonwebtoken/jjwt@0.14.0-SNAPSHOT",
+      "description": "Classical JOSE algorithms.",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-CLASSICAL"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "bom/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/maven-io.jsonwebtoken-jjwt-api-0.14.0-snapshot",
+      "name": "io.jsonwebtoken:jjwt-api",
+      "version": "0.14.0-SNAPSHOT",
+      "purl": "pkg:maven/io.jsonwebtoken/jjwt-api@0.14.0-SNAPSHOT",
+      "description": "Classical JOSE algorithms.",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-CLASSICAL"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "bom/pom.xml"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/maven-io.jsonwebtoken-jjwt-api",
+      "name": "io.jsonwebtoken:jjwt-api",
+      "purl": "pkg:maven/io.jsonwebtoken/jjwt-api",
+      "description": "Classical JOSE algorithms.",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-CLASSICAL"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "extensions/gson/pom.xml"
+        },
+        {
+          "name": "pqcmap:versionUnresolved",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/maven-io.jsonwebtoken-jjwt-api---project.version",
+      "name": "io.jsonwebtoken:jjwt-api",
+      "version": "${project.version}",
+      "purl": "pkg:maven/io.jsonwebtoken/jjwt-api@${project.version}",
+      "description": "Classical JOSE algorithms.",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-CLASSICAL"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "pom.xml"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "crypto/algorithm/ecc@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+        "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+        "crypto/algorithm/eddsa-ed448@1.3.101.112",
+        "crypto/algorithm/eddsa@1.3.101.112",
+        "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+        "crypto/algorithm/unknown",
+        "crypto/algorithm/x25519-255@1.3.101.110",
+        "crypto/algorithm/x25519-x448@1.3.101.110",
+        "crypto/key/7f34b9097f848735f56aca3d",
+        "crypto/key/4ea7d177579b54eaf204d308",
+        "crypto/key/dfa985d2c41c72991902ab5c",
+        "crypto/key/43aac3c3bf9917d46163a71f",
+        "crypto/key/5cd6a2721acee2d7a701e897",
+        "crypto/key/a9a54083d9802d15df7f52e2",
+        "crypto/key/d9d4c23890f94934",
+        "crypto/certificate/d9d4c23890f9493481e277e1",
+        "crypto/key/fae8853e331deb00a0d49863",
+        "crypto/key/745e1eb9eb91d1c872f7688d",
+        "crypto/key/9286eeebcb90a521",
+        "crypto/certificate/9286eeebcb90a521ebe0568c",
+        "crypto/key/b80e6c8ae7c5c0167961eb4d",
+        "crypto/key/e55be1940b7e8b4600bb4591",
+        "crypto/key/85055dd9ac46ab52",
+        "crypto/certificate/85055dd9ac46ab52063ac8bb",
+        "crypto/key/d352cd107b20cf3a",
+        "crypto/certificate/d352cd107b20cf3a62ffcfea",
+        "crypto/key/69d677f41940e0e1",
+        "crypto/certificate/69d677f41940e0e12925dfa9",
+        "crypto/key/515971143f2dccfa",
+        "crypto/certificate/515971143f2dccfaa367c4c0",
+        "crypto/key/a544f0c3b4c3867c",
+        "crypto/certificate/a544f0c3b4c3867cc9f2e573",
+        "crypto/key/6309710a8e7851f1",
+        "crypto/certificate/6309710a8e7851f12e535648",
+        "crypto/key/cf9dffe1d9a3b6a6",
+        "crypto/certificate/cf9dffe1d9a3b6a6f5ca2076",
+        "crypto/key/2ad087c1362f436e",
+        "crypto/certificate/2ad087c1362f436e0ffd6289",
+        "crypto/key/215696f367040c33",
+        "crypto/certificate/215696f367040c33c73d7764",
+        "crypto/key/5a0ba0a1d26a8b1c",
+        "crypto/certificate/5a0ba0a1d26a8b1cac95ed01",
+        "crypto/key/bfec39bc26b32d27",
+        "crypto/certificate/bfec39bc26b32d278e44b9bb",
+        "crypto/key/9a77fa4a14b8ef771005307d",
+        "crypto/key/f0e0b91d20f9cc8975e0cf66",
+        "crypto/key/4bb2c21b5feb74cd92e08b53",
+        "crypto/key/cdf30619e6ac7dc86a59df82",
+        "crypto/key/6954cbb8863846056d26a047",
+        "crypto/key/1a4bb784107afa299cce4a66",
+        "crypto/key/49631ee4a3992651f44f06aa",
+        "crypto/key/57684a5c766280f81ddd93fa",
+        "crypto/key/d2a083c7d97e74ee0e98ed97",
+        "crypto/key/e440d898fcf05f4a9f295908",
+        "crypto/key/7fb1ce5acf0b9930ea35e4de",
+        "crypto/key/78c582de2c8aaf0d77aed33d",
+        "crypto/key/7470be407f15be1523c6d819",
+        "crypto/key/d11cf609b48b970b837e63f9",
+        "crypto/key/dfeabe25ab0007ec1ab25e50",
+        "crypto/key/c69e72abce93c6a35afdc828",
+        "lib/maven-io.jsonwebtoken-jjwt-0.14.0-snapshot",
+        "lib/maven-io.jsonwebtoken-jjwt-api-0.14.0-snapshot",
+        "lib/maven-io.jsonwebtoken-jjwt-api",
+        "lib/maven-io.jsonwebtoken-jjwt-api---project.version"
+      ],
+      "ref": "root"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "jwtk/jjwt",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "pqcmap:crqcYear",
+        "value": "2035"
+      },
+      {
+        "name": "pqcmap:shelfLifeYears",
+        "value": "10"
+      },
+      {
+        "name": "pqcmap:migrationYears",
+        "value": "5"
+      },
+      {
+        "name": "pqcmap:readinessPercent",
+        "value": "0"
+      },
+      {
+        "name": "pqcmap:source:repository",
+        "value": "https://github.com/jwtk/jjwt"
+      },
+      {
+        "name": "pqcmap:source:commit",
+        "value": "fb71496164c71442d08adec4571d9616ed5e1b8d"
+      }
+    ],
+    "timestamp": "2026-12-01T02:49:03Z",
+    "tools": {
+      "components": [
+        {
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/Forrest-Jones/pqcmap"
+            }
+          ],
+          "name": "pqcmap",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:62ffd032-c06a-4709-b38d-2a984146c6d2",
+  "specVersion": "1.6",
+  "version": 1
+}

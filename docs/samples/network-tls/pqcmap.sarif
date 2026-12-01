@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "crqcYear": 2035,
+        "migrationYears": 5,
+        "shelfLifeYears": 10
+      },
+      "results": [],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/Forrest-Jones/pqcmap",
+          "name": "pqcmap",
+          "rules": [],
+          "semanticVersion": "0.1.0",
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

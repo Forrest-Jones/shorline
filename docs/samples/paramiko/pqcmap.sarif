@@ -1,0 +1,2286 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "crqcYear": 2035,
+        "migrationYears": 5,
+        "shelfLifeYears": 10
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/kex_curve25519.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 13,
+                  "startLine": 30
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 key agreement: X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "92004010a4228eedd03e3e22"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 76
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-X25519/X25519",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/kex_curve25519.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 45
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 key agreement: X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "b1ce9105f1d12da225775732"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 76
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-X25519/X25519",
+          "ruleIndex": 9
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/kex_ecdh_nist.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 29,
+                  "startLine": 71
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDH key agreement: ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f38a2967debdabf925c9a231"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 76
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-ECDH/ECDH",
+          "ruleIndex": 5
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/kex_ecdh_nist.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 29,
+                  "startLine": 117
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDH key agreement: ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57415db57d7e43e52c1a3efe"
+          },
+          "properties": {
+            "algorithm": "ECDH",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 76
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-ECDH/ECDH",
+          "ruleIndex": 5
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/rsakey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 15,
+                  "startLine": 188
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA key generation: RSA. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "df87c978cc2610d2bcb2d47f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 76
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-RSA-KEYGEN/RSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/rsakey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 21,
+                  "startLine": 143
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA padding (encryption or signature): RSA. Risk 64/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "49e572c4deed5f7278d0d071"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "medium",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 64
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-RSA-PADDING/RSA",
+          "ruleIndex": 8
+        },
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/rsakey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 29,
+                  "startLine": 171
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA padding (encryption or signature): RSA. Risk 64/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "dc0726819b7af2646b92e455"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "medium",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 64
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-RSA-PADDING/RSA",
+          "ruleIndex": 8
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/rsa-lonely.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA private key (PKCS#1): RSA (1024-bit). Risk 54/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "7ce23d2aaad66383801af1cc"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 1024,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 54
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 4
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/rsa.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA private key (PKCS#1): RSA (1024-bit). Risk 54/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "8c69ed009a96c02fd04d6f05"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 1024,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 54
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 4
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_pkey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 70
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key embedded in source: Embedded private key. Risk 51/100 (medium). Private key committed to source: compromised now, and quantum-vulnerable. (test code) Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57f380fed0d03c86a7ca323a"
+          },
+          "properties": {
+            "algorithm": "Embedded private key",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 51
+          },
+          "ruleId": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_pkey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 88
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key embedded in source: Embedded private key. Risk 51/100 (medium). Private key committed to source: compromised now, and quantum-vulnerable. (test code) Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57f380fed0d03c86a7ca323a"
+          },
+          "properties": {
+            "algorithm": "Embedded private key",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 51
+          },
+          "ruleId": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_pkey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 96
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key embedded in source: Embedded private key. Risk 51/100 (medium). Private key committed to source: compromised now, and quantum-vulnerable. (test code) Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57f380fed0d03c86a7ca323a"
+          },
+          "properties": {
+            "algorithm": "Embedded private key",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 51
+          },
+          "ruleId": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_pkey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 105
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key embedded in source: Embedded private key. Risk 51/100 (medium). Private key committed to source: compromised now, and quantum-vulnerable. (test code) Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57f380fed0d03c86a7ca323a"
+          },
+          "properties": {
+            "algorithm": "Embedded private key",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 51
+          },
+          "ruleId": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_pkey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 38,
+                  "startLine": 126
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key embedded in source: Embedded private key. Risk 51/100 (medium). Private key committed to source: compromised now, and quantum-vulnerable. (test code) Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57f380fed0d03c86a7ca323a"
+          },
+          "properties": {
+            "algorithm": "Embedded private key",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 51
+          },
+          "ruleId": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+          "ruleIndex": 0
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/ecdsakey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 17,
+                  "startLine": 224
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA signature: ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "da95ca5904338cbad7986101"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-ECDSA/ECDSA",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "paramiko/ecdsakey.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 34,
+                  "startLine": 242
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA signature: ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "0230a8997e2a7017953e87f1"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-ECDSA/ECDSA",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_kex.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 40,
+                  "startLine": 142
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "X25519 key agreement: X25519 (255-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f9fde56b76fcfeb334ef19d4"
+          },
+          "properties": {
+            "algorithm": "X25519",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "pyca/cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "PY-CRYPTOGRAPHY-X25519/X25519",
+          "ruleIndex": 9
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_rsa_openssh_nopad.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key: RSA (2048-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "5a43634c4a2b80e686719582"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 2048,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 4
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_rsa_password.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA private key (encrypted/legacy): RSA. Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1e0b6cfa801a3d854641e8aa"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 4
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "pyproject.toml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "cryptography 3.3 predates PQC support; upgrade to \u003e= 48.0.0: Crypto library below PQC-capable version. Risk 40/100 (medium). Dependency gates migration; A newer release of this library supports ML-KEM/ML-DSA. Replace with: Upgrade cryptography to \u003e= 48.0.0 and adopt ML-KEM/ML-DSA"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "26a606fe533bc3e84ca994ff"
+          },
+          "properties": {
+            "algorithm": "Crypto library below PQC-capable version",
+            "category": "dependency",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "cryptography",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 40
+          },
+          "ruleId": "DEP-UPGRADE/LIB-UPGRADE",
+          "ruleIndex": 1
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_rsa.key.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH public key: RSA (1024-bit). Risk 36/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3e09706c8a7ce3c101528b6b"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 1024,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 36
+          },
+          "ruleId": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+          "ruleIndex": 15
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/ecdsa-256.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "a688597364d2d532a932721d"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 2
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/ecdsa-256.key-cert.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH public key: ECDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "4f9f9305f2afc1b5e502ac98"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-ECDSA/ECDSA",
+          "ruleIndex": 13
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/ed25519.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "2321f312508b558a947eb7f1"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/ed25519.key-cert.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH public key: EdDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1a8b5619a6ca9d64b8cd0ef8"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-EDDSA/EdDSA",
+          "ruleIndex": 14
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/ed448.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key (PKCS#8): EdDSA (448-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "a343c93e674e12b51594e6b6"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 448,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/rsa-missing.key-cert.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH public key: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "03aaaa6c976b0fe368289573"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+          "ruleIndex": 15
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/rsa-passphrased.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key (passphrase-protected): RSA (3072-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ca0099e4fa9b6d28b47cce79"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 3072,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+          "ruleIndex": 15
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/_support/rsa.key-cert.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH public key: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "37b5a3e60673a1789b62a0d5"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+          "ruleIndex": 15
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/badhash_key1.ed25519.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "7a6da647e908c62df9a73fa4"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/badhash_key2.ed25519.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "735f681204833c70053383a4"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 128
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ddeb5a6309adf427452f9d35"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 32,
+                  "startLine": 129
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "aa01a3e199654e196a5a7420"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 174
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "b2f86534affa454f646f6229"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 177
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: ECDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "14f798cf531408f97ea44aa6"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/ECDSA",
+          "ruleIndex": 10
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 27,
+                  "startLine": 363
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: ECDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "cccfa29cf8c8fc01f42e5c16"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/ECDSA",
+          "ruleIndex": 10
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 385
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ddeb5a6309adf427452f9d35"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 27,
+                  "startLine": 386
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "077900683bb81e0f21945a23"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 488
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ddeb5a6309adf427452f9d35"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 27,
+                  "startLine": 489
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "077900683bb81e0f21945a23"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 608
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: ECDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "a7323d60ae8fb3f7a5d21ae2"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/ECDSA",
+          "ruleIndex": 10
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 613
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "2d2feb9f191c0cbba63076af"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 36,
+                  "startLine": 617
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: ECDSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1ec55072cc7ab12a4e7d80f9"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/ECDSA",
+          "ruleIndex": 10
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_client.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 36,
+                  "startLine": 620
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "572976dba6ff07d82bc6d76d"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ecdsa_384.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (384-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1da15d00e9cf0c96e38274ca"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 384,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 2
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ecdsa_384_openssh.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key (passphrase-protected): ECDSA (384-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "e48227d8874a2421b5680fda"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 384,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-ECDSA/ECDSA",
+          "ruleIndex": 13
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ecdsa_521.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (521-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "8604e4ac8614d0634ef863fc"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 521,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 2
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ed25519-funky-padding.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "eaba579e074e2c6212299faa"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ed25519-funky-padding_password.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key (passphrase-protected): EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f1ed256401d7593e6052a8d3"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-EDDSA/EdDSA",
+          "ruleIndex": 14
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_ed25519_password.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key (passphrase-protected): EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "2d608bce3621e4cf51c02667"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-EDDSA/EdDSA",
+          "ruleIndex": 14
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_hostkeys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 15,
+                  "startLine": 89
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "bdae9bc82b15825b05387779"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_hostkeys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 15,
+                  "startLine": 112
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "bdae9bc82b15825b05387779"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+          "ruleIndex": 12
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_hostkeys.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 23,
+                  "startLine": 113
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "SSH key type: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1d741ecd6be265304e134ae7"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "paramiko",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "PY-PARAMIKO-KEY/EdDSA",
+          "ruleIndex": 11
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tests/test_rsa_openssh.key",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "OpenSSH private key (passphrase-protected): RSA (2048-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "11576a95cd159c788a279a2f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 2048,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+          "ruleIndex": 15
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/Forrest-Jones/pqcmap",
+          "name": "pqcmap",
+          "rules": [
+            {
+              "id": "ANY-EMBEDDED-PRIVATE-KEY/Hardcoded-Private-Key",
+              "name": "Privatekeyembeddedinsource",
+              "shortDescription": {
+                "text": "Private key embedded in source: Embedded private key (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Private key material committed to source. Replace with: Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported"
+              },
+              "help": {
+                "text": "**Embedded private key** is quantum-vulnerable.\n\nPrivate key material committed to source.\n\n**Replace with:** Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported\n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**Embedded private key** is quantum-vulnerable.\n\nPrivate key material committed to source.\n\n**Replace with:** Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported\n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "5.1",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "DEP-UPGRADE/LIB-UPGRADE",
+              "name": "cryptography3.3predatesPQCsupport;upgradeto\u003e=48.0.0",
+              "shortDescription": {
+                "text": "cryptography 3.3 predates PQC support; upgrade to \u003e= 48.0.0: Crypto library below PQC-capable version (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "A newer release of this library supports ML-KEM/ML-DSA. Replace with: Upgrade cryptography to \u003e= 48.0.0 and adopt ML-KEM/ML-DSA"
+              },
+              "help": {
+                "text": "**Crypto library below PQC-capable version** is quantum-vulnerable.\n\nA newer release of this library supports ML-KEM/ML-DSA.\n\n**Replace with:** Upgrade cryptography to \u003e= 48.0.0 and adopt ML-KEM/ML-DSA\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**Crypto library below PQC-capable version** is quantum-vulnerable.\n\nA newer release of this library supports ML-KEM/ML-DSA.\n\n**Replace with:** Upgrade cryptography to \u003e= 48.0.0 and adopt ML-KEM/ML-DSA\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.0",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "KEY-ECDSA/ECDSA",
+              "name": "ECprivatekey(SEC1)",
+              "shortDescription": {
+                "text": "EC private key (SEC1): ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "KEY-EDDSA/EdDSA",
+              "name": "OpenSSHprivatekey",
+              "shortDescription": {
+                "text": "OpenSSH private key: EdDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm. Replace with: ML-DSA-65 (FIPS 204)"
+              },
+              "help": {
+                "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "KEY-RSA/RSA",
+              "name": "RSAprivatekey(PKCS#1)",
+              "shortDescription": {
+                "text": "RSA private key (PKCS#1): RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm at any key size. Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "5.4",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "PY-CRYPTOGRAPHY-ECDH/ECDH",
+              "name": "ECDHkeyagreement",
+              "shortDescription": {
+                "text": "ECDH key agreement: ECDH (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Harvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists. Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
+              },
+              "help": {
+                "text": "**ECDH** is quantum-vulnerable.\n\nHarvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists.\n\n**Replace with:** Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDH** is quantum-vulnerable.\n\nHarvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists.\n\n**Replace with:** Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "7.6",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PY-CRYPTOGRAPHY-ECDSA/ECDSA",
+              "name": "ECDSAsignature",
+              "shortDescription": {
+                "text": "ECDSA signature: ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "PY-CRYPTOGRAPHY-RSA-KEYGEN/RSA",
+              "name": "RSAkeygeneration",
+              "shortDescription": {
+                "text": "RSA key generation: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm at any key size. Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "7.6",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PY-CRYPTOGRAPHY-RSA-PADDING/RSA",
+              "name": "RSApadding(encryptionorsignature)",
+              "shortDescription": {
+                "text": "RSA padding (encryption or signature): RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm at any key size. Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "medium",
+                "security-severity": "6.4",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PY-CRYPTOGRAPHY-X25519/X25519",
+              "name": "X25519keyagreement",
+              "shortDescription": {
+                "text": "X25519 key agreement: X25519 (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Modern and classically strong, still broken by Shor. Pair it with ML-KEM. Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+              },
+              "help": {
+                "text": "**X25519** is quantum-vulnerable.\n\nModern and classically strong, still broken by Shor. Pair it with ML-KEM.\n\n**Replace with:** Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**X25519** is quantum-vulnerable.\n\nModern and classically strong, still broken by Shor. Pair it with ML-KEM.\n\n**Replace with:** Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "7.6",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              }
+            },
+            {
+              "id": "PY-PARAMIKO-KEY/ECDSA",
+              "name": "SSHkeytype",
+              "shortDescription": {
+                "text": "SSH key type: ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "PY-PARAMIKO-KEY/EdDSA",
+              "name": "SSHkeytype",
+              "shortDescription": {
+                "text": "SSH key type: EdDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm. Replace with: ML-DSA-65 (FIPS 204)"
+              },
+              "help": {
+                "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "PY-PARAMIKO-KEY/RSA-SIGNATURE",
+              "name": "SSHkeytype",
+              "shortDescription": {
+                "text": "SSH key type: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "SSH-KEY-ECDSA/ECDSA",
+              "name": "SSHpublickey",
+              "shortDescription": {
+                "text": "SSH public key: ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "SSH-KEY-EDDSA/EdDSA",
+              "name": "SSHpublickey",
+              "shortDescription": {
+                "text": "SSH public key: EdDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm. Replace with: ML-DSA-65 (FIPS 204)"
+              },
+              "help": {
+                "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "SSH-KEY-RSASIGNATURE/RSA-SIGNATURE",
+              "name": "SSHpublickey",
+              "shortDescription": {
+                "text": "SSH public key: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "3.6",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            }
+          ],
+          "semanticVersion": "0.1.0",
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

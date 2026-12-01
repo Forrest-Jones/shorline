@@ -1,0 +1,557 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+      "name": "RSA-2048",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443",
+            "additionalContext": "NET-CERT-RSASIGNATURE: X.509 certificate: *.github.io"
+          },
+          {
+            "location": "forrest-jones.github.io:443",
+            "additionalContext": "NET-CERT-RSASIGNATURE: X.509 certificate: YR1"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+      "name": "RSA-4096",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "4096",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443",
+            "additionalContext": "NET-CERT-RSASIGNATURE: X.509 certificate: Root YR"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "60"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443",
+            "additionalContext": "NET-TLS-RSA-KEX: RSA key transport cipher (no forward secrecy; highest harvest-now-decrypt-later exposure): TLS_RSA_WITH_AES_128_GCM_SHA256"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "76"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+      "name": "RSA",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": []
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519mlkem768",
+      "name": "X25519MLKEM768",
+      "description": "Hybrid: secure if either X25519 or ML-KEM-768 holds.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 3,
+          "primitive": "kem"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443",
+            "additionalContext": "NET-TLS-HYBRID-PQC: TLS supports hybrid post-quantum key exchange (X25519MLKEM768)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "hybrid-pqc"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": ""
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/072639d0b140d5bf",
+      "name": "subject public key: RSA-4096",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+          "size": 4096,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/072639d0b140d5bffae16ad9",
+      "name": "X.509 certificate: Root YR",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "tls",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+          "notValidAfter": "2032-09-02T23:59:59Z",
+          "notValidBefore": "2026-05-13T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "CN=Root YR,O=ISRG,C=US",
+          "subjectPublicKeyRef": "crypto/key/072639d0b140d5bf"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "60"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/f2f9a159ce50a0a1",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/f2f9a159ce50a0a168b3eaea",
+      "name": "X.509 certificate: *.github.io",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "tls",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=YR1,O=Let's Encrypt,C=US",
+          "notValidAfter": "2026-12-29T23:44:45Z",
+          "notValidBefore": "2026-09-30T23:44:46Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "CN=*.github.io",
+          "subjectPublicKeyRef": "crypto/key/f2f9a159ce50a0a1"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/13949634d99cd6fd",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/13949634d99cd6fd6aa80bc0",
+      "name": "X.509 certificate: YR1",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "tls",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=Root YR,O=ISRG,C=US",
+          "notValidAfter": "2028-09-02T23:59:59Z",
+          "notValidBefore": "2025-09-03T00:00:00Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "CN=YR1,O=Let's Encrypt,C=US",
+          "subjectPublicKeyRef": "crypto/key/13949634d99cd6fd"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "forrest-jones.github.io:443"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/tls/forrest-jones.github.io-443",
+      "name": "TLS forrest-jones.github.io:443",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "identifiers": [
+                "TLS_AES_128_GCM_SHA256"
+              ],
+              "name": "TLS_AES_128_GCM_SHA256"
+            },
+            {
+              "identifiers": [
+                "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+              ],
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+            },
+            {
+              "identifiers": [
+                "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+              ],
+              "name": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+            },
+            {
+              "identifiers": [
+                "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+              ],
+              "name": "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256"
+            },
+            {
+              "identifiers": [
+                "TLS_RSA_WITH_AES_128_GCM_SHA256"
+              ],
+              "name": "TLS_RSA_WITH_AES_128_GCM_SHA256"
+            },
+            {
+              "identifiers": [
+                "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+              ],
+              "name": "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+            }
+          ],
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcmap:versions",
+          "value": "TLS 1.2,TLS 1.3"
+        },
+        {
+          "name": "pqcmap:keyExchangeGroups",
+          "value": "X25519MLKEM768,X25519MLKEM768"
+        },
+        {
+          "name": "pqcmap:hybridPQC",
+          "value": "true"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+        "crypto/algorithm/x25519mlkem768",
+        "crypto/key/072639d0b140d5bf",
+        "crypto/certificate/072639d0b140d5bffae16ad9",
+        "crypto/key/f2f9a159ce50a0a1",
+        "crypto/certificate/f2f9a159ce50a0a168b3eaea",
+        "crypto/key/13949634d99cd6fd",
+        "crypto/certificate/13949634d99cd6fd6aa80bc0",
+        "crypto/protocol/tls/forrest-jones.github.io-443"
+      ],
+      "ref": "root"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "network sample: forrest-jones.github.io (TLS)",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "pqcmap:crqcYear",
+        "value": "2035"
+      },
+      {
+        "name": "pqcmap:shelfLifeYears",
+        "value": "10"
+      },
+      {
+        "name": "pqcmap:migrationYears",
+        "value": "5"
+      },
+      {
+        "name": "pqcmap:readinessPercent",
+        "value": "20"
+      }
+    ],
+    "timestamp": "2026-12-01T02:49:05Z",
+    "tools": {
+      "components": [
+        {
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/Forrest-Jones/pqcmap"
+            }
+          ],
+          "name": "pqcmap",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:18ce46dc-1821-4f1c-945f-a77e0cecadff",
+  "specVersion": "1.6",
+  "version": 1
+}

@@ -1,0 +1,6 @@
+/pqcmap
+/pqcmap-report/
+/out/
+cover.out
+*.test
+.pqcmap-baseline.json

@@ -1,0 +1,2183 @@
+{
+  "tool": "pqcmap",
+  "version": "0.1.0",
+  "name": "paramiko/paramiko",
+  "generated": "2026-12-01T02:49:03Z",
+  "paths": [
+    "."
+  ],
+  "sourceInfo": {
+    "commit": "0e9ccb91e0f9a68f2587233d523ad7fe46e730fe",
+    "repository": "https://github.com/paramiko/paramiko"
+  },
+  "riskConfig": {
+    "crqcYear": 2035,
+    "shelfLifeYears": 10,
+    "migrationYears": 5
+  },
+  "yearsToCRQC": 8,
+  "findings": [
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-X25519",
+      "category": "code",
+      "title": "X25519 key agreement",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_curve25519.py",
+        "line": 30,
+        "column": 13
+      },
+      "snippet": "X25519PrivateKey.generate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "92004010a4228eedd03e3e22"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-X25519",
+      "category": "code",
+      "title": "X25519 key agreement",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_curve25519.py",
+        "line": 45,
+        "column": 20
+      },
+      "snippet": "self.key = X25519PrivateKey.generate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "b1ce9105f1d12da225775732"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-ECDH",
+      "category": "code",
+      "title": "ECDH key agreement",
+      "algorithm": "ECDH",
+      "primitive": "key-agree",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_ecdh_nist.py",
+        "line": 71,
+        "column": 29
+      },
+      "snippet": "K = self.P.exchange(ec.ECDH(), self.Q_C)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "f38a2967debdabf925c9a231"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-ECDH",
+      "category": "code",
+      "title": "ECDH key agreement",
+      "algorithm": "ECDH",
+      "primitive": "key-agree",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_ecdh_nist.py",
+        "line": 117,
+        "column": 29
+      },
+      "snippet": "K = self.P.exchange(ec.ECDH(), self.Q_S)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "57415db57d7e43e52c1a3efe"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-RSA-KEYGEN",
+      "category": "code",
+      "title": "RSA key generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/rsakey.py",
+        "line": 188,
+        "column": 15
+      },
+      "snippet": "key = rsa.generate_private_key(",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "df87c978cc2610d2bcb2d47f"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-RSA-PADDING",
+      "category": "code",
+      "title": "RSA padding (encryption or signature)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/rsakey.py",
+        "line": 143,
+        "column": 21
+      },
+      "snippet": "padding=padding.PKCS1v15(),",
+      "confidence": "medium",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 64,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "49e572c4deed5f7278d0d071"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-RSA-PADDING",
+      "category": "code",
+      "title": "RSA padding (encryption or signature)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/rsakey.py",
+        "line": 171,
+        "column": 29
+      },
+      "snippet": "sign, data, padding.PKCS1v15(), self.HASHES[sig_algorithm]()",
+      "confidence": "medium",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 64,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "dc0726819b7af2646b92e455"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (PKCS#1)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "location": {
+        "file": "tests/_support/rsa-lonely.key",
+        "line": 1
+      },
+      "snippet": "RSA private key (PKCS#1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7ce23d2aaad66383801af1cc"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (PKCS#1)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "location": {
+        "file": "tests/_support/rsa.key",
+        "line": 1
+      },
+      "snippet": "RSA private key (PKCS#1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8c69ed009a96c02fd04d6f05"
+    },
+    {
+      "ruleId": "ANY-EMBEDDED-PRIVATE-KEY",
+      "category": "code",
+      "title": "Private key embedded in source",
+      "algorithm": "Hardcoded-Private-Key",
+      "primitive": "other",
+      "language": "python",
+      "location": {
+        "file": "tests/test_pkey.py",
+        "line": 70,
+        "column": 1
+      },
+      "snippet": "-----BEGIN ... PRIVATE KEY----- (redacted)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 51,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Private key committed to source: compromised now, and quantum-vulnerable. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57f380fed0d03c86a7ca323a"
+    },
+    {
+      "ruleId": "ANY-EMBEDDED-PRIVATE-KEY",
+      "category": "code",
+      "title": "Private key embedded in source",
+      "algorithm": "Hardcoded-Private-Key",
+      "primitive": "other",
+      "language": "python",
+      "location": {
+        "file": "tests/test_pkey.py",
+        "line": 88,
+        "column": 1
+      },
+      "snippet": "-----BEGIN ... PRIVATE KEY----- (redacted)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 51,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Private key committed to source: compromised now, and quantum-vulnerable. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57f380fed0d03c86a7ca323a"
+    },
+    {
+      "ruleId": "ANY-EMBEDDED-PRIVATE-KEY",
+      "category": "code",
+      "title": "Private key embedded in source",
+      "algorithm": "Hardcoded-Private-Key",
+      "primitive": "other",
+      "language": "python",
+      "location": {
+        "file": "tests/test_pkey.py",
+        "line": 96,
+        "column": 1
+      },
+      "snippet": "-----BEGIN ... PRIVATE KEY----- (redacted)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 51,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Private key committed to source: compromised now, and quantum-vulnerable. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57f380fed0d03c86a7ca323a"
+    },
+    {
+      "ruleId": "ANY-EMBEDDED-PRIVATE-KEY",
+      "category": "code",
+      "title": "Private key embedded in source",
+      "algorithm": "Hardcoded-Private-Key",
+      "primitive": "other",
+      "language": "python",
+      "location": {
+        "file": "tests/test_pkey.py",
+        "line": 105,
+        "column": 1
+      },
+      "snippet": "-----BEGIN ... PRIVATE KEY----- (redacted)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 51,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Private key committed to source: compromised now, and quantum-vulnerable. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57f380fed0d03c86a7ca323a"
+    },
+    {
+      "ruleId": "ANY-EMBEDDED-PRIVATE-KEY",
+      "category": "code",
+      "title": "Private key embedded in source",
+      "algorithm": "Hardcoded-Private-Key",
+      "primitive": "other",
+      "language": "python",
+      "location": {
+        "file": "tests/test_pkey.py",
+        "line": 126,
+        "column": 38
+      },
+      "snippet": "-----BEGIN ... PRIVATE KEY----- (redacted)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Move key to a KMS/HSM; regenerate with ML-DSA/ML-KEM where supported",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 51,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Private key committed to source: compromised now, and quantum-vulnerable. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57f380fed0d03c86a7ca323a"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-ECDSA",
+      "category": "code",
+      "title": "ECDSA signature",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/ecdsakey.py",
+        "line": 224,
+        "column": 17
+      },
+      "snippet": "ecdsa = ec.ECDSA(self.ecdsa_curve.hash_object())",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "da95ca5904338cbad7986101"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-ECDSA",
+      "category": "code",
+      "title": "ECDSA signature",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/ecdsakey.py",
+        "line": 242,
+        "column": 34
+      },
+      "snippet": "signature, data, ec.ECDSA(self.ecdsa_curve.hash_object())",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "0230a8997e2a7017953e87f1"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-X25519",
+      "category": "code",
+      "title": "X25519 key agreement",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "tests/test_kex.py",
+        "line": 142,
+        "column": 40
+      },
+      "snippet": "static_x25519_key = x25519.X25519PrivateKey.from_private_bytes(",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f9fde56b76fcfeb334ef19d4"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "OpenSSH private key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "tests/test_rsa_openssh_nopad.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "5a43634c4a2b80e686719582"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (encrypted/legacy)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "location": {
+        "file": "tests/test_rsa_password.key",
+        "line": 1
+      },
+      "snippet": "RSA private key (encrypted/legacy)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1e0b6cfa801a3d854641e8aa"
+    },
+    {
+      "ruleId": "DEP-UPGRADE",
+      "category": "dependency",
+      "title": "cryptography 3.3 predates PQC support; upgrade to \u003e= 48.0.0",
+      "algorithm": "LIB-UPGRADE",
+      "primitive": "other",
+      "library": "cryptography",
+      "language": "pypi",
+      "location": {
+        "file": "pyproject.toml",
+        "line": 13
+      },
+      "snippet": "cryptography@3.3",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Upgrade cryptography to \u003e= 48.0.0 and adopt ML-KEM/ML-DSA",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "pypi",
+        "minPQCVersion": "48.0.0",
+        "note": "ML-KEM and ML-DSA APIs (47.0.0 for AWS-LC/BoringSSL builds; 48.0.0 adds OpenSSL 3.5+, i.e. standard wheels).",
+        "package": "cryptography",
+        "source": "https://cryptography.io/en/latest/changelog/",
+        "version": "3.3"
+      },
+      "riskScore": 40,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; A newer release of this library supports ML-KEM/ML-DSA.",
+      "shelfLifeYears": 10,
+      "fingerprint": "26a606fe533bc3e84ca994ff"
+    },
+    {
+      "ruleId": "SSH-KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "SSH public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 1024,
+      "location": {
+        "file": "tests/test_rsa.key.pub",
+        "line": 1
+      },
+      "snippet": "SSH public key ssh-rsa SHA256:OhNL391d/beeFnxxg18AwWVYTAHww+D4djEE7Co0Yng",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key",
+        "sha256": "SHA256:OhNL391d/beeFnxxg18AwWVYTAHww+D4djEE7Co0Yng",
+        "sshKeyType": "ssh-rsa"
+      },
+      "riskScore": 36,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3e09706c8a7ce3c101528b6b"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "tests/_support/ecdsa-256.key",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a688597364d2d532a932721d"
+    },
+    {
+      "ruleId": "SSH-KEY-ECDSA",
+      "category": "key",
+      "title": "SSH public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "location": {
+        "file": "tests/_support/ecdsa-256.key-cert.pub",
+        "line": 1
+      },
+      "snippet": "SSH public key ecdsa-sha2-nistp256-cert-v01@openssh.com SHA256:ifqoxm24LGe8eXWhz1NwcKQwzglbGQbKS7xA7BzHrZc",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "comment": "tests/test_ecdsa_256.key.pub",
+        "context": "test",
+        "material": "public-key",
+        "sha256": "SHA256:ifqoxm24LGe8eXWhz1NwcKQwzglbGQbKS7xA7BzHrZc",
+        "sshKeyType": "ecdsa-sha2-nistp256-cert-v01@openssh.com"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4f9f9305f2afc1b5e502ac98"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/_support/ed25519.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2321f312508b558a947eb7f1"
+    },
+    {
+      "ruleId": "SSH-KEY-EDDSA",
+      "category": "key",
+      "title": "SSH public key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "location": {
+        "file": "tests/_support/ed25519.key-cert.pub",
+        "line": 1
+      },
+      "snippet": "SSH public key ssh-ed25519-cert-v01@openssh.com SHA256:SPDhDO9SM0V3hUkhbYxKp/TjhXc+I1FaUN+feVXixrU",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "comment": "tests/test_ed25519.key.pub",
+        "context": "test",
+        "material": "public-key",
+        "sha256": "SHA256:SPDhDO9SM0V3hUkhbYxKp/TjhXc+I1FaUN+feVXixrU",
+        "sshKeyType": "ssh-ed25519-cert-v01@openssh.com"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1a8b5619a6ca9d64b8cd0ef8"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "Ed448",
+      "location": {
+        "file": "tests/_support/ed448.key",
+        "line": 1
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a343c93e674e12b51594e6b6"
+    },
+    {
+      "ruleId": "SSH-KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "SSH public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "location": {
+        "file": "tests/_support/rsa-missing.key-cert.pub",
+        "line": 1
+      },
+      "snippet": "SSH public key ssh-rsa-cert-v01@openssh.com SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "comment": "test_rsa.key.pub",
+        "context": "test",
+        "material": "public-key",
+        "sha256": "SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg",
+        "sshKeyType": "ssh-rsa-cert-v01@openssh.com"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "03aaaa6c976b0fe368289573"
+    },
+    {
+      "ruleId": "SSH-KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "OpenSSH private key (passphrase-protected)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "file": "tests/_support/rsa-passphrased.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key (passphrase-protected) ssh-rsa SHA256:44W6xS7SyDLHqSar8WCiclOLpjn7OwuGz+vQ9OQ+Eaw",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "private-key",
+        "sha256": "SHA256:44W6xS7SyDLHqSar8WCiclOLpjn7OwuGz+vQ9OQ+Eaw",
+        "sshKeyType": "ssh-rsa"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ca0099e4fa9b6d28b47cce79"
+    },
+    {
+      "ruleId": "SSH-KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "SSH public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "location": {
+        "file": "tests/_support/rsa.key-cert.pub",
+        "line": 1
+      },
+      "snippet": "SSH public key ssh-rsa-cert-v01@openssh.com SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "comment": "test_rsa.key.pub",
+        "context": "test",
+        "material": "public-key",
+        "sha256": "SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg",
+        "sshKeyType": "ssh-rsa-cert-v01@openssh.com"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "37b5a3e60673a1789b62a0d5"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/badhash_key1.ed25519.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7a6da647e908c62df9a73fa4"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/badhash_key2.ed25519.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "735f681204833c70053383a4"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 128,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ddeb5a6309adf427452f9d35"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 129,
+        "column": 32
+      },
+      "snippet": "self.public_host_key = paramiko.RSAKey(data=host_key.asbytes())",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "aa01a3e199654e196a5a7420"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 174,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.RSAKey.from_private_key_file(keypath)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b2f86534affa454f646f6229"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 177,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.ECDSAKey.from_private_key_file(keypath)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "14f798cf531408f97ea44aa6"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 363,
+        "column": 27
+      },
+      "snippet": "public_host_key = paramiko.ECDSAKey.from_private_key_file(key_file)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cccfa29cf8c8fc01f42e5c16"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 385,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ddeb5a6309adf427452f9d35"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 386,
+        "column": 27
+      },
+      "snippet": "public_host_key = paramiko.RSAKey(data=host_key.asbytes())",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "077900683bb81e0f21945a23"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 488,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ddeb5a6309adf427452f9d35"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 489,
+        "column": 27
+      },
+      "snippet": "public_host_key = paramiko.RSAKey(data=host_key.asbytes())",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "077900683bb81e0f21945a23"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 608,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.ECDSAKey.generate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a7323d60ae8fb3f7a5d21ae2"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 613,
+        "column": 20
+      },
+      "snippet": "host_key = paramiko.RSAKey.generate(2048)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2d2feb9f191c0cbba63076af"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 617,
+        "column": 36
+      },
+      "snippet": "self._client_host_key_good(paramiko.ECDSAKey, \"ecdsa-256.key\")",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1ec55072cc7ab12a4e7d80f9"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_client.py",
+        "line": 620,
+        "column": 36
+      },
+      "snippet": "self._client_host_key_good(paramiko.RSAKey, \"rsa.key\")",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "572976dba6ff07d82bc6d76d"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "tests/test_ecdsa_384.key",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1da15d00e9cf0c96e38274ca"
+    },
+    {
+      "ruleId": "SSH-KEY-ECDSA",
+      "category": "key",
+      "title": "OpenSSH private key (passphrase-protected)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "tests/test_ecdsa_384_openssh.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key (passphrase-protected) ecdsa-sha2-nistp384 SHA256:JCluROU017Asa3uXLaZUoiLxfkNIVPQNS1XSWNTFMd4",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "private-key",
+        "sha256": "SHA256:JCluROU017Asa3uXLaZUoiLxfkNIVPQNS1XSWNTFMd4",
+        "sshKeyType": "ecdsa-sha2-nistp384"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e48227d8874a2421b5680fda"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "tests/test_ecdsa_521.key",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8604e4ac8614d0634ef863fc"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/test_ed25519-funky-padding.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "eaba579e074e2c6212299faa"
+    },
+    {
+      "ruleId": "SSH-KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key (passphrase-protected)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/test_ed25519-funky-padding_password.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key (passphrase-protected) ssh-ed25519 SHA256:Ca8QpCjidisbr71f7ChwVUhmihqQBo9uRP9j66xpKvk",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "private-key",
+        "sha256": "SHA256:Ca8QpCjidisbr71f7ChwVUhmihqQBo9uRP9j66xpKvk",
+        "sshKeyType": "ssh-ed25519"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f1ed256401d7593e6052a8d3"
+    },
+    {
+      "ruleId": "SSH-KEY-EDDSA",
+      "category": "key",
+      "title": "OpenSSH private key (passphrase-protected)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "tests/test_ed25519_password.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key (passphrase-protected) ssh-ed25519 SHA256:vijWjn8kDy5J+W12WfaRfew8XSv0PYC1q+EAwoYNavM",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "private-key",
+        "sha256": "SHA256:vijWjn8kDy5J+W12WfaRfew8XSv0PYC1q+EAwoYNavM",
+        "sshKeyType": "ssh-ed25519"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2d608bce3621e4cf51c02667"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_hostkeys.py",
+        "line": 89,
+        "column": 15
+      },
+      "snippet": "key = paramiko.RSAKey(data=decodebytes(keyblob))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bdae9bc82b15825b05387779"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_hostkeys.py",
+        "line": 112,
+        "column": 15
+      },
+      "snippet": "key = paramiko.RSAKey(data=decodebytes(keyblob))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bdae9bc82b15825b05387779"
+    },
+    {
+      "ruleId": "PY-PARAMIKO-KEY",
+      "category": "code",
+      "title": "SSH key type",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "paramiko",
+      "language": "python",
+      "location": {
+        "file": "tests/test_hostkeys.py",
+        "line": 113,
+        "column": 23
+      },
+      "snippet": "key_ed25519 = paramiko.Ed25519Key.from_private_key_file(",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1d741ecd6be265304e134ae7"
+    },
+    {
+      "ruleId": "SSH-KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "OpenSSH private key (passphrase-protected)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "tests/test_rsa_openssh.key",
+        "line": 1
+      },
+      "snippet": "OpenSSH private key (passphrase-protected) ssh-rsa SHA256:yGChUa/FSl7RyyWAE9BJ/Nsl8gNFXsa9zyuXEi2vJ3s",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "private-key",
+        "sha256": "SHA256:yGChUa/FSl7RyyWAE9BJ/Nsl8gNFXsa9zyuXEi2vJ3s",
+        "sshKeyType": "ssh-rsa"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "11576a95cd159c788a279a2f"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-MLKEM",
+      "category": "code",
+      "title": "ML-KEM (post-quantum)",
+      "algorithm": "ML-KEM",
+      "primitive": "kem",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_mlkem.py",
+        "line": 75,
+        "column": 13
+      },
+      "snippet": "mlkem.MLKEM768PrivateKey.generate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-resistant",
+      "standards": [
+        "FIPS-203"
+      ],
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "3ab47eccff538f6a79c4bf3b"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-X25519",
+      "category": "code",
+      "title": "X25519 key agreement (classical half of a hybrid KEM)",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_mlkem.py",
+        "line": 76,
+        "column": 13
+      },
+      "snippet": "X25519PrivateKey.generate()",
+      "confidence": "medium",
+      "quantumStatus": "hybrid-pqc",
+      "replacement": "Keep; verify the shared secret always combines this with ML-KEM",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "hybridWith": "ML-KEM used in the same file"
+      },
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "d000d3df2d6b5313258378ff"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-X25519",
+      "category": "code",
+      "title": "X25519 key agreement (classical half of a hybrid KEM)",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_mlkem.py",
+        "line": 84,
+        "column": 27
+      },
+      "snippet": "self.x25519_key = X25519PrivateKey.generate()",
+      "confidence": "medium",
+      "quantumStatus": "hybrid-pqc",
+      "replacement": "Keep; verify the shared secret always combines this with ML-KEM",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "hybridWith": "ML-KEM used in the same file"
+      },
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "898e837c27d098ebb20fe8af"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-MLKEM",
+      "category": "code",
+      "title": "ML-KEM (post-quantum)",
+      "algorithm": "ML-KEM",
+      "primitive": "kem",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_mlkem.py",
+        "line": 88,
+        "column": 26
+      },
+      "snippet": "self.mlkem_key = mlkem.MLKEM768PrivateKey.generate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-resistant",
+      "standards": [
+        "FIPS-203"
+      ],
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "55ac6d25c9474a1d6f7aee9d"
+    },
+    {
+      "ruleId": "PY-CRYPTOGRAPHY-MLKEM",
+      "category": "code",
+      "title": "ML-KEM (post-quantum)",
+      "algorithm": "ML-KEM",
+      "primitive": "kem",
+      "library": "pyca/cryptography",
+      "language": "python",
+      "location": {
+        "file": "paramiko/kex_mlkem.py",
+        "line": 135,
+        "column": 28
+      },
+      "snippet": "client_mlkem_pub = mlkem.MLKEM768PublicKey.from_public_bytes(c_pk2)",
+      "confidence": "high",
+      "quantumStatus": "quantum-resistant",
+      "standards": [
+        "FIPS-203"
+      ],
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "d4ee2ad40d83a037e51415b1"
+    }
+  ],
+  "summary": {
+    "total": 59,
+    "bySeverity": {
+      "high": 7,
+      "info": 5,
+      "low": 34,
+      "medium": 13
+    },
+    "byStatus": {
+      "hybrid-pqc": 2,
+      "quantum-resistant": 3,
+      "quantum-vulnerable": 54
+    },
+    "byCategory": {
+      "code": 36,
+      "dependency": 1,
+      "key": 22
+    },
+    "byAlgorithm": {
+      "Crypto library below PQC-capable version": 1,
+      "ECDH": 2,
+      "ECDSA": 11,
+      "EdDSA": 9,
+      "Embedded private key": 5,
+      "ML-KEM": 3,
+      "RSA": 23,
+      "X25519": 5
+    },
+    "readinessPercent": 8,
+    "needsAction": 54,
+    "filesScanned": 70,
+    "certFiles": 26,
+    "dependencies": 19
+  }
+}

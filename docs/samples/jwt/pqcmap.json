@@ -1,0 +1,3195 @@
+{
+  "tool": "pqcmap",
+  "version": "0.1.0",
+  "name": "golang-jwt/jwt",
+  "generated": "2026-12-01T02:49:04Z",
+  "paths": [
+    "."
+  ],
+  "sourceInfo": {
+    "commit": "2f702c793f349547eac16f36d8827195c4ba142e",
+    "repository": "https://github.com/golang-jwt/jwt"
+  },
+  "riskConfig": {
+    "crqcYear": 2035,
+    "shelfLifeYears": 10,
+    "migrationYears": 5
+  },
+  "yearsToCRQC": 8,
+  "findings": [
+    {
+      "ruleId": "GO-ECDSA",
+      "category": "code",
+      "title": "ECDSA",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "crypto/ecdsa",
+      "language": "go",
+      "location": {
+        "file": "ecdsa.go",
+        "line": 83,
+        "column": 21
+      },
+      "snippet": "if verifystatus := ecdsa.Verify(ecdsaKey, hasher.Sum(nil), r, s); verifystatus {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "fe4fabd393686ebf1d471c03"
+    },
+    {
+      "ruleId": "GO-ECDSA",
+      "category": "code",
+      "title": "ECDSA",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "library": "crypto/ecdsa",
+      "language": "go",
+      "location": {
+        "file": "ecdsa.go",
+        "line": 111,
+        "column": 18
+      },
+      "snippet": "if r, s, err := ecdsa.Sign(rand.Reader, ecdsaKey, hasher.Sum(nil)); err == nil {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "f5f8ea329972c5f55ff30578"
+    },
+    {
+      "ruleId": "GO-ED25519",
+      "category": "code",
+      "title": "Ed25519 signature",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "crypto/ed25519",
+      "language": "go",
+      "location": {
+        "file": "ed25519.go",
+        "line": 49,
+        "column": 6
+      },
+      "snippet": "if !ed25519.Verify(ed25519Key, []byte(signingString), sig) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "9452c79fa782d86a668ac58d"
+    },
+    {
+      "ruleId": "GO-RSA-SIGN",
+      "category": "code",
+      "title": "RSA signature",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "crypto/rsa",
+      "language": "go",
+      "location": {
+        "file": "rsa.go",
+        "line": 65,
+        "column": 9
+      },
+      "snippet": "return rsa.VerifyPKCS1v15(rsaKey, m.Hash, hasher.Sum(nil), sig)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "298a33ba02169bd9df47d3f1"
+    },
+    {
+      "ruleId": "GO-RSA-SIGN",
+      "category": "code",
+      "title": "RSA signature",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "crypto/rsa",
+      "language": "go",
+      "location": {
+        "file": "rsa.go",
+        "line": 88,
+        "column": 22
+      },
+      "snippet": "if sigBytes, err := rsa.SignPKCS1v15(rand.Reader, rsaKey, m.Hash, hasher.Sum(nil)); err == nil {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "d45374fe8c5a18a9b7040a91"
+    },
+    {
+      "ruleId": "GO-RSA-SIGN",
+      "category": "code",
+      "title": "RSA signature",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "crypto/rsa",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss.go",
+        "line": 103,
+        "column": 9
+      },
+      "snippet": "return rsa.VerifyPSS(rsaKey, m.Hash, hasher.Sum(nil), sig, opts)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "7de035e2e6a0ce0c322d8c04"
+    },
+    {
+      "ruleId": "GO-RSA-SIGN",
+      "category": "code",
+      "title": "RSA signature",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "crypto/rsa",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss.go",
+        "line": 127,
+        "column": 22
+      },
+      "snippet": "if sigBytes, err := rsa.SignPSS(rand.Reader, rsaKey, m.Hash, hasher.Sum(nil), m.Options); err == nil {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "5b6d7d261983e4301c2d7457"
+    },
+    {
+      "ruleId": "GO-RSA-KEYGEN",
+      "category": "code",
+      "title": "RSA key generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "library": "crypto/rsa",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 123,
+        "column": 20
+      },
+      "snippet": "randomKey, err := rsa.GenerateKey(rand.Reader, 2048)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "93210d6a0fb9d1c00957b90e"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (encrypted/legacy)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "location": {
+        "file": "test/privateSecure.pem",
+        "line": 1
+      },
+      "snippet": "RSA private key (encrypted/legacy)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9f4e2095827f898f76f451f1"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "test/sample_key.pub",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ff0862d5b1a58245768ba745"
+    },
+    {
+      "ruleId": "DEP-UPGRADE",
+      "category": "dependency",
+      "title": "Go toolchain (go directive) 1.21 predates PQC support; upgrade to \u003e= 1.24",
+      "algorithm": "LIB-UPGRADE",
+      "primitive": "other",
+      "library": "go-toolchain",
+      "language": "go",
+      "location": {
+        "file": "go.mod",
+        "line": 3
+      },
+      "snippet": "go-toolchain@1.21",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Upgrade go-toolchain to \u003e= 1.24 and adopt ML-KEM/ML-DSA",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "go",
+        "minPQCVersion": "1.24",
+        "note": "Go 1.24 added crypto/mlkem and enables X25519MLKEM768 in crypto/tls by default; Go 1.27 adds crypto/mldsa.",
+        "package": "go-toolchain",
+        "source": "https://go.dev/doc/go1.27",
+        "version": "1.21"
+      },
+      "riskScore": 40,
+      "severity": "medium",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; A newer release of this library supports ML-KEM/ML-DSA.",
+      "shelfLifeYears": 10,
+      "fingerprint": "c3c1baad2bea026b28b67abf"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 104,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 114,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 124,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 134,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 175,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 185,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 195,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 205,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 215,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 225,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 235,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 245,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 255,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 265,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 275,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 285,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 295,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 305,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 315,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 325,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 335,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 345,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ae85a64579f612c1feefbbb7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 355,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ae85a64579f612c1feefbbb7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 365,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 375,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 385,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 395,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 405,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 417,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 429,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 441,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 453,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 465,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 475,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 485,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 495,
+        "column": 3
+      },
+      "snippet": "jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a6154bbc13c9a6469a77a67"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 503,
+        "column": 7
+      },
+      "snippet": "case jwt.SigningMethodRS256:",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e48c8d714d91e0ac551c796b"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 505,
+        "column": 7
+      },
+      "snippet": "case jwt.SigningMethodES256:",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "61d8528885b577088c56b30a"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 659,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 668,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 677,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 686,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 695,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 704,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 716,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 727,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 738,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 749,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodRS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "145645f0cb9bd50f07b4d1c7"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 761,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 772,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 783,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 794,
+        "column": 18
+      },
+      "snippet": "signingMethod: jwt.SigningMethodES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "307ac64893fcd5f827f27fa5"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "parser_test.go",
+        "line": 838,
+        "column": 50
+      },
+      "snippet": "token := signToken(jwt.MapClaims{\"foo\": \"bar\"}, jwt.SigningMethodRS256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4af8959ad1904abfa10e4e80"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "request/request_test.go",
+        "line": 68,
+        "column": 52
+      },
+      "snippet": "tokenString := test.MakeSampleToken(data.claims, jwt.SigningMethodRS256, privateKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a060c59b886daece72a15085"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 104,
+        "column": 21
+      },
+      "snippet": "SigningMethodRSA: jwt.SigningMethodPS256.SigningMethodRSA,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57c81e0276463f107818a1dc"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 112,
+        "column": 21
+      },
+      "snippet": "SigningMethodRSA: jwt.SigningMethodPS256.SigningMethodRSA,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57c81e0276463f107818a1dc"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 117,
+        "column": 16
+      },
+      "snippet": "if !verify(t, jwt.SigningMethodPS256, makeToken(ps256SaltLengthEqualsHash)) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1a323e3d8c09ae1f31012dc8"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 120,
+        "column": 53
+      },
+      "snippet": "if !verify(t, ps256SaltLengthEqualsHash, makeToken(jwt.SigningMethodPS256)) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f0d3d1fd4c56248ff046f032"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 123,
+        "column": 16
+      },
+      "snippet": "if !verify(t, jwt.SigningMethodPS256, makeToken(ps256SaltLengthAuto)) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "84798dd7275c5287259a7679"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_pss_test.go",
+        "line": 126,
+        "column": 47
+      },
+      "snippet": "if !verify(t, ps256SaltLengthAuto, makeToken(jwt.SigningMethodPS256)) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "881f1cf87b2ed244948de447"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 94,
+        "column": 8
+      },
+      "snippet": "err = jwt.SigningMethodRS256.Verify(strings.Join(parts[0:2], \".\"), decodeSegment(t, parts[2]), parsedKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "6aadaeda2f03d136fbfd6569"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 108,
+        "column": 14
+      },
+      "snippet": "sig, err := jwt.SigningMethodRS256.Sign(strings.Join(parts[0:2], \".\"), parsedKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "da23bbe17e20394bec2dd15f"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 194,
+        "column": 22
+      },
+      "snippet": "benchmarkSigning(b, jwt.SigningMethodRS256, parsedKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d9b78b43b6bbd018096abd40"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 204,
+        "column": 22
+      },
+      "snippet": "benchmarkSigning(b, jwt.SigningMethodRS384, parsedKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "720885b526ee0e86bc8ae4c9"
+    },
+    {
+      "ruleId": "GO-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "golang-jwt",
+      "language": "go",
+      "location": {
+        "file": "rsa_test.go",
+        "line": 214,
+        "column": 22
+      },
+      "snippet": "benchmarkSigning(b, jwt.SigningMethodRS512, parsedKey)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "02d2799e0f14d81663afafba"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "test/ec256-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "6ec4b0735db6652791961487"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "test/ec256-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "dd88fc26953b679be75723f4"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "test/ec384-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f36a7608fffa76d6cdcc0691"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "test/ec384-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "dfdd387cade5b9076b325a02"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "test/ec512-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a28710d3d4c8ef9af5435086"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "test/ec512-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c787dd98d2555ca2f3d87d87"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "test/ed25519-private.pem",
+        "line": 1
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b3ad80ad91424f700d22b0c9"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "test/ed25519-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1700a64bf08852c68b714d7f"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "test/examplePaddedKey-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "788f3593865cca75954400da"
+    }
+  ],
+  "summary": {
+    "total": 85,
+    "bySeverity": {
+      "low": 74,
+      "medium": 11
+    },
+    "byStatus": {
+      "quantum-vulnerable": 85
+    },
+    "byCategory": {
+      "code": 73,
+      "dependency": 1,
+      "key": 11
+    },
+    "byAlgorithm": {
+      "Crypto library below PQC-capable version": 1,
+      "ECDSA": 18,
+      "EdDSA": 3,
+      "RSA": 63
+    },
+    "readinessPercent": 0,
+    "needsAction": 85,
+    "filesScanned": 46,
+    "certFiles": 11,
+    "dependencies": 1
+  }
+}

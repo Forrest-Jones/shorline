@@ -1,0 +1,3183 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "properties": {
+        "crqcYear": 2035,
+        "migrationYears": 5,
+        "shelfLifeYears": 10
+      },
+      "results": [
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ecdsa.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 21,
+                  "startLine": 83
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA: ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "fe4fabd393686ebf1d471c03"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/ecdsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-ECDSA/ECDSA",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ecdsa.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 111
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "ECDSA: ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f5f8ea329972c5f55ff30578"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/ecdsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-ECDSA/ECDSA",
+          "ruleIndex": 1
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "ed25519.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 6,
+                  "startLine": 49
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Ed25519 signature: EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "9452c79fa782d86a668ac58d"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "crypto/ed25519",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-ED25519/EdDSA",
+          "ruleIndex": 2
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 9,
+                  "startLine": 65
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA signature: RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "298a33ba02169bd9df47d3f1"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/rsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-RSA-SIGN/RSA-SIGNATURE",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 88
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA signature: RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "d45374fe8c5a18a9b7040a91"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/rsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-RSA-SIGN/RSA-SIGNATURE",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 9,
+                  "startLine": 103
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA signature: RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "7de035e2e6a0ce0c322d8c04"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/rsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-RSA-SIGN/RSA-SIGNATURE",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 127
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA signature: RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "5b6d7d261983e4301c2d7457"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "crypto/rsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-RSA-SIGN/RSA-SIGNATURE",
+          "ruleIndex": 6
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 20,
+                  "startLine": 123
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA key generation: RSA (2048-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "93210d6a0fb9d1c00957b90e"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 2048,
+            "library": "crypto/rsa",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "GO-RSA-KEYGEN/RSA",
+          "ruleIndex": 5
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/privateSecure.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "RSA private key (encrypted/legacy): RSA. Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "9f4e2095827f898f76f451f1"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 9
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/sample_key.pub",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: RSA (2048-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ff0862d5b1a58245768ba745"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 2048,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 45
+          },
+          "ruleId": "KEY-RSA/RSA",
+          "ruleIndex": 9
+        },
+        {
+          "level": "warning",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go.mod",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Go toolchain (go directive) 1.21 predates PQC support; upgrade to \u003e= 1.24: Crypto library below PQC-capable version. Risk 40/100 (medium). Dependency gates migration; A newer release of this library supports ML-KEM/ML-DSA. Replace with: Upgrade go-toolchain to \u003e= 1.24 and adopt ML-KEM/ML-DSA"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "c3c1baad2bea026b28b67abf"
+          },
+          "properties": {
+            "algorithm": "Crypto library below PQC-capable version",
+            "category": "dependency",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "go-toolchain",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 40
+          },
+          "ruleId": "DEP-UPGRADE/LIB-UPGRADE",
+          "ruleIndex": 0
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 104
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 114
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 124
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 134
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 175
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 185
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 195
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 205
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 215
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 225
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 235
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 245
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 255
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 265
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 275
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 285
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 295
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 305
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 315
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 325
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 335
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 345
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ae85a64579f612c1feefbbb7"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 355
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "ae85a64579f612c1feefbbb7"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 365
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 375
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 385
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 395
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 405
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 417
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 429
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 441
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 453
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 465
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 475
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 485
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 3,
+                  "startLine": 495
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "3a6154bbc13c9a6469a77a67"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 7,
+                  "startLine": 503
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "e48c8d714d91e0ac551c796b"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 7,
+                  "startLine": 505
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "61d8528885b577088c56b30a"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 659
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 668
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 677
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 686
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 695
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 704
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 716
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 727
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 738
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 749
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "145645f0cb9bd50f07b4d1c7"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 761
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 772
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 783
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 18,
+                  "startLine": 794
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "307ac64893fcd5f827f27fa5"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/ECDSA",
+          "ruleIndex": 3
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "parser_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 50,
+                  "startLine": 838
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "4af8959ad1904abfa10e4e80"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "request/request_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 52,
+                  "startLine": 68
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "a060c59b886daece72a15085"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 21,
+                  "startLine": 104
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57c81e0276463f107818a1dc"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 21,
+                  "startLine": 112
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "57c81e0276463f107818a1dc"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 16,
+                  "startLine": 117
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1a323e3d8c09ae1f31012dc8"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 53,
+                  "startLine": 120
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f0d3d1fd4c56248ff046f032"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 16,
+                  "startLine": 123
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "84798dd7275c5287259a7679"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_pss_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 47,
+                  "startLine": 126
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "881f1cf87b2ed244948de447"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 8,
+                  "startLine": 94
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "6aadaeda2f03d136fbfd6569"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 14,
+                  "startLine": 108
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "da23bbe17e20394bec2dd15f"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 194
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "d9b78b43b6bbd018096abd40"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 204
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "720885b526ee0e86bc8ae4c9"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "rsa_test.go",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startColumn": 22,
+                  "startLine": 214
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "JWT signing algorithm: RSA. Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "02d2799e0f14d81663afafba"
+          },
+          "properties": {
+            "algorithm": "RSA",
+            "category": "code",
+            "confidence": "high",
+            "keySize": 0,
+            "library": "golang-jwt",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "GO-JWT/RSA-SIGNATURE",
+          "ruleIndex": 4
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec256-private.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "6ec4b0735db6652791961487"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec256-public.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "dd88fc26953b679be75723f4"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec384-private.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (384-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "f36a7608fffa76d6cdcc0691"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 384,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec384-public.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: ECDSA (384-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "dfdd387cade5b9076b325a02"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 384,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec512-private.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "EC private key (SEC1): ECDSA (521-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "a28710d3d4c8ef9af5435086"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 521,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ec512-public.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: ECDSA (521-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "c787dd98d2555ca2f3d87d87"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 521,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ed25519-private.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Private key (PKCS#8): EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "b3ad80ad91424f700d22b0c9"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 8
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/ed25519-public.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "1700a64bf08852c68b714d7f"
+          },
+          "properties": {
+            "algorithm": "EdDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 255,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-EDDSA/EdDSA",
+          "ruleIndex": 8
+        },
+        {
+          "level": "note",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "test/examplePaddedKey-public.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "Public key: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+          },
+          "partialFingerprints": {
+            "pqcmapFingerprint/v1": "788f3593865cca75954400da"
+          },
+          "properties": {
+            "algorithm": "ECDSA",
+            "category": "key",
+            "confidence": "high",
+            "keySize": 256,
+            "library": "",
+            "quantumStatus": "quantum-vulnerable",
+            "riskScore": 27
+          },
+          "ruleId": "KEY-ECDSA/ECDSA",
+          "ruleIndex": 7
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/Forrest-Jones/pqcmap",
+          "name": "pqcmap",
+          "rules": [
+            {
+              "id": "DEP-UPGRADE/LIB-UPGRADE",
+              "name": "Gotoolchain(godirective)1.21predatesPQCsupport;upgradeto\u003e=1.24",
+              "shortDescription": {
+                "text": "Go toolchain (go directive) 1.21 predates PQC support; upgrade to \u003e= 1.24: Crypto library below PQC-capable version (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "A newer release of this library supports ML-KEM/ML-DSA. Replace with: Upgrade go-toolchain to \u003e= 1.24 and adopt ML-KEM/ML-DSA"
+              },
+              "help": {
+                "text": "**Crypto library below PQC-capable version** is quantum-vulnerable.\n\nA newer release of this library supports ML-KEM/ML-DSA.\n\n**Replace with:** Upgrade go-toolchain to \u003e= 1.24 and adopt ML-KEM/ML-DSA\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**Crypto library below PQC-capable version** is quantum-vulnerable.\n\nA newer release of this library supports ML-KEM/ML-DSA.\n\n**Replace with:** Upgrade go-toolchain to \u003e= 1.24 and adopt ML-KEM/ML-DSA\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.0",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "GO-ECDSA/ECDSA",
+              "name": "ECDSA",
+              "shortDescription": {
+                "text": "ECDSA: ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "GO-ED25519/EdDSA",
+              "name": "Ed25519signature",
+              "shortDescription": {
+                "text": "Ed25519 signature: EdDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm. Replace with: ML-DSA-65 (FIPS 204)"
+              },
+              "help": {
+                "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "GO-JWT/ECDSA",
+              "name": "JWTsigningalgorithm",
+              "shortDescription": {
+                "text": "JWT signing algorithm: ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "GO-JWT/RSA-SIGNATURE",
+              "name": "JWTsigningalgorithm",
+              "shortDescription": {
+                "text": "JWT signing algorithm: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "GO-RSA-KEYGEN/RSA",
+              "name": "RSAkeygeneration",
+              "shortDescription": {
+                "text": "RSA key generation: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm at any key size. Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "GO-RSA-SIGN/RSA-SIGNATURE",
+              "name": "RSAsignature",
+              "shortDescription": {
+                "text": "RSA signature: RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            },
+            {
+              "id": "KEY-ECDSA/ECDSA",
+              "name": "ECprivatekey(SEC1)",
+              "shortDescription": {
+                "text": "EC private key (SEC1): ECDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm (ECDLP). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+              },
+              "help": {
+                "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "KEY-EDDSA/EdDSA",
+              "name": "Privatekey(PKCS#8)",
+              "shortDescription": {
+                "text": "Private key (PKCS#8): EdDSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm. Replace with: ML-DSA-65 (FIPS 204)"
+              },
+              "help": {
+                "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "2.7",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              }
+            },
+            {
+              "id": "KEY-RSA/RSA",
+              "name": "RSAprivatekey(encrypted/legacy)",
+              "shortDescription": {
+                "text": "RSA private key (encrypted/legacy): RSA (quantum-vulnerable)"
+              },
+              "fullDescription": {
+                "text": "Broken by Shor's algorithm at any key size. Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+              },
+              "help": {
+                "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
+                "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
+              },
+              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "properties": {
+                "precision": "high",
+                "security-severity": "4.5",
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-vulnerable"
+                ]
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              }
+            }
+          ],
+          "semanticVersion": "0.1.0",
+          "version": "0.1.0"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

@@ -1,0 +1,64 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - name: vet
+        run: go vet ./...
+      - name: test
+        run: go test -race -count=1 -coverprofile=cover.out ./... && go tool cover -func=cover.out | tail -1
+      - name: build
+        run: go build -trimpath -o pqcmap ./cmd/pqcmap
+      - name: scan fixtures
+        run: ./pqcmap scan testdata --out out --name fixtures
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: validate CBOM and SARIF against official schemas
+        run: pip install -q jsonschema && python scripts/validate_reports.py out docs/samples/*/
+  action:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - id: pqc
+        uses: ./
+        with:
+          path: testdata/code
+          fail: "false"
+          upload-sarif: "false"
+      - name: check outputs
+        run: |
+          echo "findings=${{ steps.pqc.outputs.findings }} needs-action=${{ steps.pqc.outputs.needs-action }} readiness=${{ steps.pqc.outputs.readiness }}"
+          test "${{ steps.pqc.outputs.findings }}" -gt 50
+          test -s pqcmap-report/pqcmap.sarif
+  network-sample:
+    # Real-world network sample for the docs site (SSH port 22 is reachable from GitHub runners).
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - run: go build -o pqcmap ./cmd/pqcmap
+      - name: scan public endpoints (ordinary client handshakes only)
+        run: ./pqcmap scan --tls forrest-jones.github.io:443 --tls-ciphers --ssh github.com:22 --name "network sample" --out network-sample --policy /dev/null
+      - uses: actions/upload-artifact@v7
+        with:
+          name: network-sample
+          path: network-sample

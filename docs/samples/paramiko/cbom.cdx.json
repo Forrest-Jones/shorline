@@ -1,0 +1,1966 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdh@1.3.132.1.12",
+      "name": "ECDH",
+      "description": "Harvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.132.1.12"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "paramiko/kex_ecdh_nist.py",
+            "line": 71,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-ECDH: K = self.P.exchange(ec.ECDH(), self.Q_C)"
+          },
+          {
+            "location": "paramiko/kex_ecdh_nist.py",
+            "line": 117,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-ECDH: K = self.P.exchange(ec.ECDH(), self.Q_S)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "76"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+      "name": "ECDSA-P-256",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-256",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ecdsa-256.key",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+      "name": "ECDSA-P-384",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 192,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-384",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "384",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ecdsa_384.key",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "tests/test_ecdsa_384_openssh.key",
+            "line": 1,
+            "additionalContext": "SSH-KEY-ECDSA: OpenSSH private key (passphrase-protected) ecdsa-sha2-nistp384 SHA256:JCluROU017Asa3uXLaZUoiLxfkNIVPQNS1XSWNTFMd4"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+      "name": "ECDSA-P-521",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 260,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-521",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "521",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ecdsa_521.key",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "paramiko/ecdsakey.py",
+            "line": 224,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-ECDSA: ecdsa = ec.ECDSA(self.ecdsa_curve.hash_object())"
+          },
+          {
+            "location": "paramiko/ecdsakey.py",
+            "line": 242,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-ECDSA: signature, data, ec.ECDSA(self.ecdsa_curve.hash_object())"
+          },
+          {
+            "location": "tests/_support/ecdsa-256.key-cert.pub",
+            "line": 1,
+            "additionalContext": "SSH-KEY-ECDSA: SSH public key ecdsa-sha2-nistp256-cert-v01@openssh.com SHA256:ifqoxm24LGe8eXWhz1NwcKQwzglbGQbKS7xA7BzHrZc"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 177,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.ECDSAKey.from_private_key_file(keypath)"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 363,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: public_host_key = paramiko.ECDSAKey.from_private_key_file(key_file)"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 608,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.ECDSAKey.generate()"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 617,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: self._client_host_key_good(paramiko.ECDSAKey, \"ecdsa-256.key\")"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+      "name": "EdDSA-Ed25519",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed25519.key",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: OpenSSH private key"
+          },
+          {
+            "location": "tests/badhash_key1.ed25519.key",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: OpenSSH private key"
+          },
+          {
+            "location": "tests/badhash_key2.ed25519.key",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: OpenSSH private key"
+          },
+          {
+            "location": "tests/test_ed25519-funky-padding.key",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: OpenSSH private key"
+          },
+          {
+            "location": "tests/test_ed25519-funky-padding_password.key",
+            "line": 1,
+            "additionalContext": "SSH-KEY-EDDSA: OpenSSH private key (passphrase-protected) ssh-ed25519 SHA256:Ca8QpCjidisbr71f7ChwVUhmihqQBo9uRP9j66xpKvk"
+          },
+          {
+            "location": "tests/test_ed25519_password.key",
+            "line": 1,
+            "additionalContext": "SSH-KEY-EDDSA: OpenSSH private key (passphrase-protected) ssh-ed25519 SHA256:vijWjn8kDy5J+W12WfaRfew8XSv0PYC1q+EAwoYNavM"
+          },
+          {
+            "location": "tests/test_hostkeys.py",
+            "line": 113,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: key_ed25519 = paramiko.Ed25519Key.from_private_key_file("
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "7"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+      "name": "EdDSA-Ed448",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 224,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed448",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "448",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed448.key",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: Private key (PKCS#8)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa@1.3.101.112",
+      "name": "EdDSA",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed25519.key-cert.pub",
+            "line": 1,
+            "additionalContext": "SSH-KEY-EDDSA: SSH public key ssh-ed25519-cert-v01@openssh.com SHA256:SPDhDO9SM0V3hUkhbYxKp/TjhXc+I1FaUN+feVXixrU"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ml-kem@2.16.840.1.101.3.4.4.2",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 3,
+          "primitive": "kem"
+        },
+        "assetType": "algorithm",
+        "oid": "2.16.840.1.101.3.4.4.2"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "paramiko/kex_mlkem.py",
+            "line": 75,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-MLKEM: mlkem.MLKEM768PrivateKey.generate()"
+          },
+          {
+            "location": "paramiko/kex_mlkem.py",
+            "line": 88,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-MLKEM: self.mlkem_key = mlkem.MLKEM768PrivateKey.generate()"
+          },
+          {
+            "location": "paramiko/kex_mlkem.py",
+            "line": 135,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-MLKEM: client_mlkem_pub = mlkem.MLKEM768PublicKey.from_public_bytes(c_pk2)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-resistant"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": ""
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+      "name": "RSA-1024",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 80,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "1024",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-lonely.key",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (PKCS#1)"
+          },
+          {
+            "location": "tests/_support/rsa.key",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (PKCS#1)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "54"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.11",
+      "name": "RSA-1024",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 80,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "1024",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa.key.pub",
+            "line": 1,
+            "additionalContext": "SSH-KEY-RSASIGNATURE: SSH public key ssh-rsa SHA256:OhNL391d/beeFnxxg18AwWVYTAHww+D4djEE7Co0Yng"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "36"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+      "name": "RSA-2048",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa_openssh_nopad.key",
+            "line": 1,
+            "additionalContext": "KEY-RSA: OpenSSH private key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+      "name": "RSA-2048",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa_openssh.key",
+            "line": 1,
+            "additionalContext": "SSH-KEY-RSASIGNATURE: OpenSSH private key (passphrase-protected) ssh-rsa SHA256:yGChUa/FSl7RyyWAE9BJ/Nsl8gNFXsa9zyuXEi2vJ3s"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+      "name": "RSA-3072",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-passphrased.key",
+            "line": 1,
+            "additionalContext": "SSH-KEY-RSASIGNATURE: OpenSSH private key (passphrase-protected) ssh-rsa SHA256:44W6xS7SyDLHqSar8WCiclOLpjn7OwuGz+vQ9OQ+Eaw"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "paramiko/rsakey.py",
+            "line": 188,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-RSA-KEYGEN: key = rsa.generate_private_key("
+          },
+          {
+            "location": "paramiko/rsakey.py",
+            "line": 143,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-RSA-PADDING: padding=padding.PKCS1v15(),"
+          },
+          {
+            "location": "paramiko/rsakey.py",
+            "line": 171,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-RSA-PADDING: sign, data, padding.PKCS1v15(), self.HASHES[sig_algorithm]()"
+          },
+          {
+            "location": "tests/test_rsa_password.key",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (encrypted/legacy)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "76"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+      "name": "RSA",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-missing.key-cert.pub",
+            "line": 1,
+            "additionalContext": "SSH-KEY-RSASIGNATURE: SSH public key ssh-rsa-cert-v01@openssh.com SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg"
+          },
+          {
+            "location": "tests/_support/rsa.key-cert.pub",
+            "line": 1,
+            "additionalContext": "SSH-KEY-RSASIGNATURE: SSH public key ssh-rsa-cert-v01@openssh.com SHA256:B6xSjf+PIeY5WAuPZ9tnRCGjBLSgbwJs0npFzaLn8zg"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 128,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 129,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: self.public_host_key = paramiko.RSAKey(data=host_key.asbytes())"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 174,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.RSAKey.from_private_key_file(keypath)"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 385,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 386,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: public_host_key = paramiko.RSAKey(data=host_key.asbytes())"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 488,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.RSAKey.from_private_key_file(_support(\"rsa.key\"))"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 489,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: public_host_key = paramiko.RSAKey(data=host_key.asbytes())"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 613,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: host_key = paramiko.RSAKey.generate(2048)"
+          },
+          {
+            "location": "tests/test_client.py",
+            "line": 620,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: self._client_host_key_good(paramiko.RSAKey, \"rsa.key\")"
+          },
+          {
+            "location": "tests/test_hostkeys.py",
+            "line": 89,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: key = paramiko.RSAKey(data=decodebytes(keyblob))"
+          },
+          {
+            "location": "tests/test_hostkeys.py",
+            "line": 112,
+            "symbol": "paramiko",
+            "additionalContext": "PY-PARAMIKO-KEY: key = paramiko.RSAKey(data=decodebytes(keyblob))"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "13"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/x25519-255@1.3.101.110",
+      "name": "X25519-255",
+      "description": "Modern and classically strong, still broken by Shor. Pair it with ML-KEM.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "curve": "X25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "key-agree"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.110"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "paramiko/kex_curve25519.py",
+            "line": 30,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-X25519: X25519PrivateKey.generate()"
+          },
+          {
+            "location": "paramiko/kex_curve25519.py",
+            "line": 45,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-X25519: self.key = X25519PrivateKey.generate()"
+          },
+          {
+            "location": "tests/test_kex.py",
+            "line": 142,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-X25519: static_x25519_key = x25519.X25519PrivateKey.from_private_bytes("
+          },
+          {
+            "location": "paramiko/kex_mlkem.py",
+            "line": 76,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-X25519: X25519PrivateKey.generate()"
+          },
+          {
+            "location": "paramiko/kex_mlkem.py",
+            "line": 84,
+            "symbol": "pyca/cryptography",
+            "additionalContext": "PY-CRYPTOGRAPHY-X25519: self.x25519_key = X25519PrivateKey.generate()"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "76"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7ce23d2aaad66383801af1cc",
+      "name": "private-key: RSA-1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+          "size": 1024,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-lonely.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "54"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/8c69ed009a96c02fd04d6f05",
+      "name": "private-key: RSA-1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+          "size": 1024,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "54"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/5a43634c4a2b80e686719582",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa_openssh_nopad.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1e0b6cfa801a3d854641e8aa",
+      "name": "private-key: RSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+          "size": 0,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa_password.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/3e09706c8a7ce3c101528b6b",
+      "name": "public-key: RSA-1024",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.11",
+          "size": 1024,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa.key.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "36"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a688597364d2d532a932721d",
+      "name": "private-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ecdsa-256.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/4f9f9305f2afc1b5e502ac98",
+      "name": "public-key: ECDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ecdsa-256.key-cert.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/2321f312508b558a947eb7f1",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed25519.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1a8b5619a6ca9d64b8cd0ef8",
+      "name": "public-key: EdDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa@1.3.101.112",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed25519.key-cert.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a343c93e674e12b51594e6b6",
+      "name": "private-key: EdDSA-Ed448",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed448@1.3.101.112",
+          "size": 448,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/ed448.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/03aaaa6c976b0fe368289573",
+      "name": "public-key: RSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-missing.key-cert.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ca0099e4fa9b6d28b47cce79",
+      "name": "private-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa-passphrased.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/37b5a3e60673a1789b62a0d5",
+      "name": "public-key: RSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/_support/rsa.key-cert.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7a6da647e908c62df9a73fa4",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/badhash_key1.ed25519.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/735f681204833c70053383a4",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/badhash_key2.ed25519.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1da15d00e9cf0c96e38274ca",
+      "name": "private-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ecdsa_384.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e48227d8874a2421b5680fda",
+      "name": "private-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ecdsa_384_openssh.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/8604e4ac8614d0634ef863fc",
+      "name": "private-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ecdsa_521.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/eaba579e074e2c6212299faa",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ed25519-funky-padding.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/f1ed256401d7593e6052a8d3",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ed25519-funky-padding_password.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/2d608bce3621e4cf51c02667",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_ed25519_password.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/11576a95cd159c788a279a2f",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "tests/test_rsa_openssh.key",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/pypi-cryptography-3.3",
+      "name": "cryptography",
+      "version": "3.3",
+      "purl": "pkg:pypi/cryptography@3.3",
+      "description": "ML-KEM and ML-DSA APIs (47.0.0 for AWS-LC/BoringSSL builds; 48.0.0 adds OpenSSL 3.5+, i.e. standard wheels).",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-UPGRADE"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "pyproject.toml"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "crypto/algorithm/ecdh@1.3.132.1.12",
+        "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+        "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+        "crypto/algorithm/eddsa-ed448@1.3.101.112",
+        "crypto/algorithm/eddsa@1.3.101.112",
+        "crypto/algorithm/ml-kem@2.16.840.1.101.3.4.4.2",
+        "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+        "crypto/algorithm/x25519-255@1.3.101.110",
+        "crypto/key/7ce23d2aaad66383801af1cc",
+        "crypto/key/8c69ed009a96c02fd04d6f05",
+        "crypto/key/5a43634c4a2b80e686719582",
+        "crypto/key/1e0b6cfa801a3d854641e8aa",
+        "crypto/key/3e09706c8a7ce3c101528b6b",
+        "crypto/key/a688597364d2d532a932721d",
+        "crypto/key/4f9f9305f2afc1b5e502ac98",
+        "crypto/key/2321f312508b558a947eb7f1",
+        "crypto/key/1a8b5619a6ca9d64b8cd0ef8",
+        "crypto/key/a343c93e674e12b51594e6b6",
+        "crypto/key/03aaaa6c976b0fe368289573",
+        "crypto/key/ca0099e4fa9b6d28b47cce79",
+        "crypto/key/37b5a3e60673a1789b62a0d5",
+        "crypto/key/7a6da647e908c62df9a73fa4",
+        "crypto/key/735f681204833c70053383a4",
+        "crypto/key/1da15d00e9cf0c96e38274ca",
+        "crypto/key/e48227d8874a2421b5680fda",
+        "crypto/key/8604e4ac8614d0634ef863fc",
+        "crypto/key/eaba579e074e2c6212299faa",
+        "crypto/key/f1ed256401d7593e6052a8d3",
+        "crypto/key/2d608bce3621e4cf51c02667",
+        "crypto/key/11576a95cd159c788a279a2f",
+        "lib/pypi-cryptography-3.3"
+      ],
+      "ref": "root"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "paramiko/paramiko",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "pqcmap:crqcYear",
+        "value": "2035"
+      },
+      {
+        "name": "pqcmap:shelfLifeYears",
+        "value": "10"
+      },
+      {
+        "name": "pqcmap:migrationYears",
+        "value": "5"
+      },
+      {
+        "name": "pqcmap:readinessPercent",
+        "value": "8"
+      },
+      {
+        "name": "pqcmap:source:repository",
+        "value": "https://github.com/paramiko/paramiko"
+      },
+      {
+        "name": "pqcmap:source:commit",
+        "value": "0e9ccb91e0f9a68f2587233d523ad7fe46e730fe"
+      }
+    ],
+    "timestamp": "2026-12-01T02:49:03Z",
+    "tools": {
+      "components": [
+        {
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/Forrest-Jones/pqcmap"
+            }
+          ],
+          "name": "pqcmap",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:66122fac-c435-430c-b99d-0d594dd274ee",
+  "specVersion": "1.6",
+  "version": 1
+}

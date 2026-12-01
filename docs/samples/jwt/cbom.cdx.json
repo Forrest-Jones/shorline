@@ -1,0 +1,1346 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+      "name": "ECDSA-P-256",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-256",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "parser_test.go",
+            "line": 345,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 355,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 505,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: case jwt.SigningMethodES256:"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 695,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 704,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 761,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 772,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 783,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 794,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodES256,"
+          },
+          {
+            "location": "test/ec256-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/ec256-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          },
+          {
+            "location": "test/examplePaddedKey-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "12"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+      "name": "ECDSA-P-384",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 192,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-384",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "384",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec384-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/ec384-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+      "name": "ECDSA-P-521",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 260,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-521",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "521",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec512-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/ec512-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ecdsa.go",
+            "line": 83,
+            "symbol": "crypto/ecdsa",
+            "additionalContext": "GO-ECDSA: if verifystatus := ecdsa.Verify(ecdsaKey, hasher.Sum(nil), r, s); verifystatus {"
+          },
+          {
+            "location": "ecdsa.go",
+            "line": 111,
+            "symbol": "crypto/ecdsa",
+            "additionalContext": "GO-ECDSA: if r, s, err := ecdsa.Sign(rand.Reader, ecdsaKey, hasher.Sum(nil)); err == nil {"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+      "name": "EdDSA-Ed25519",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "ed25519.go",
+            "line": 49,
+            "symbol": "crypto/ed25519",
+            "additionalContext": "GO-ED25519: if !ed25519.Verify(ed25519Key, []byte(signingString), sig) {"
+          },
+          {
+            "location": "test/ed25519-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: Private key (PKCS#8)"
+          },
+          {
+            "location": "test/ed25519-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-EDDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+      "name": "RSA-2048",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rsa_test.go",
+            "line": 123,
+            "symbol": "crypto/rsa",
+            "additionalContext": "GO-RSA-KEYGEN: randomKey, err := rsa.GenerateKey(rand.Reader, 2048)"
+          },
+          {
+            "location": "test/sample_key.pub",
+            "line": 1,
+            "additionalContext": "KEY-RSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+      "name": "RSA",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/privateSecure.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (encrypted/legacy)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+      "name": "RSA",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "rsa.go",
+            "line": 65,
+            "symbol": "crypto/rsa",
+            "additionalContext": "GO-RSA-SIGN: return rsa.VerifyPKCS1v15(rsaKey, m.Hash, hasher.Sum(nil), sig)"
+          },
+          {
+            "location": "rsa.go",
+            "line": 88,
+            "symbol": "crypto/rsa",
+            "additionalContext": "GO-RSA-SIGN: if sigBytes, err := rsa.SignPKCS1v15(rand.Reader, rsaKey, m.Hash, hasher.Sum(nil)); err == nil {"
+          },
+          {
+            "location": "rsa_pss.go",
+            "line": 103,
+            "symbol": "crypto/rsa",
+            "additionalContext": "GO-RSA-SIGN: return rsa.VerifyPSS(rsaKey, m.Hash, hasher.Sum(nil), sig, opts)"
+          },
+          {
+            "location": "rsa_pss.go",
+            "line": 127,
+            "symbol": "crypto/rsa",
+            "additionalContext": "GO-RSA-SIGN: if sigBytes, err := rsa.SignPSS(rand.Reader, rsaKey, m.Hash, hasher.Sum(nil), m.Options); err == nil {"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 104,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 114,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 124,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 134,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 175,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 185,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 195,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 205,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 215,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 225,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 235,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 245,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 255,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 265,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 275,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 285,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 295,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 305,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 315,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 325,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 335,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 365,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 375,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 385,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 395,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 405,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 417,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 429,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 441,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 453,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 465,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 475,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 485,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 495,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 503,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: case jwt.SigningMethodRS256:"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 659,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 668,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 677,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 686,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 716,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 727,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 738,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 749,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: signingMethod: jwt.SigningMethodRS256,"
+          },
+          {
+            "location": "parser_test.go",
+            "line": 838,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: token := signToken(jwt.MapClaims{\"foo\": \"bar\"}, jwt.SigningMethodRS256)"
+          },
+          {
+            "location": "request/request_test.go",
+            "line": 68,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: tokenString := test.MakeSampleToken(data.claims, jwt.SigningMethodRS256, privateKey)"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 104,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: SigningMethodRSA: jwt.SigningMethodPS256.SigningMethodRSA,"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 112,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: SigningMethodRSA: jwt.SigningMethodPS256.SigningMethodRSA,"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 117,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: if !verify(t, jwt.SigningMethodPS256, makeToken(ps256SaltLengthEqualsHash)) {"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 120,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: if !verify(t, ps256SaltLengthEqualsHash, makeToken(jwt.SigningMethodPS256)) {"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 123,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: if !verify(t, jwt.SigningMethodPS256, makeToken(ps256SaltLengthAuto)) {"
+          },
+          {
+            "location": "rsa_pss_test.go",
+            "line": 126,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: if !verify(t, ps256SaltLengthAuto, makeToken(jwt.SigningMethodPS256)) {"
+          },
+          {
+            "location": "rsa_test.go",
+            "line": 94,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: err = jwt.SigningMethodRS256.Verify(strings.Join(parts[0:2], \".\"), decodeSegment(t, parts[2]), parsedKey)"
+          },
+          {
+            "location": "rsa_test.go",
+            "line": 108,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: sig, err := jwt.SigningMethodRS256.Sign(strings.Join(parts[0:2], \".\"), parsedKey)"
+          },
+          {
+            "location": "rsa_test.go",
+            "line": 194,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: benchmarkSigning(b, jwt.SigningMethodRS256, parsedKey)"
+          },
+          {
+            "location": "rsa_test.go",
+            "line": 204,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: benchmarkSigning(b, jwt.SigningMethodRS384, parsedKey)"
+          },
+          {
+            "location": "rsa_test.go",
+            "line": 214,
+            "symbol": "golang-jwt",
+            "additionalContext": "GO-JWT: benchmarkSigning(b, jwt.SigningMethodRS512, parsedKey)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "60"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/9f4e2095827f898f76f451f1",
+      "name": "private-key: RSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+          "size": 0,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/privateSecure.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ff0862d5b1a58245768ba745",
+      "name": "public-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/sample_key.pub",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/6ec4b0735db6652791961487",
+      "name": "private-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec256-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/dd88fc26953b679be75723f4",
+      "name": "public-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec256-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/f36a7608fffa76d6cdcc0691",
+      "name": "private-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec384-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/dfdd387cade5b9076b325a02",
+      "name": "public-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec384-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a28710d3d4c8ef9af5435086",
+      "name": "private-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec512-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/c787dd98d2555ca2f3d87d87",
+      "name": "public-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ec512-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/b3ad80ad91424f700d22b0c9",
+      "name": "private-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ed25519-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/1700a64bf08852c68b714d7f",
+      "name": "public-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ed25519-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/788f3593865cca75954400da",
+      "name": "public-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/examplePaddedKey-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib/go-go-toolchain-1.21",
+      "name": "go-toolchain",
+      "version": "1.21",
+      "description": "Go 1.24 added crypto/mlkem and enables X25519MLKEM768 in crypto/tls by default; Go 1.27 adds crypto/mldsa.",
+      "properties": [
+        {
+          "name": "pqcmap:pqcStatus",
+          "value": "LIB-UPGRADE"
+        },
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:manifest",
+          "value": "go.mod"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+        "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+        "crypto/key/9f4e2095827f898f76f451f1",
+        "crypto/key/ff0862d5b1a58245768ba745",
+        "crypto/key/6ec4b0735db6652791961487",
+        "crypto/key/dd88fc26953b679be75723f4",
+        "crypto/key/f36a7608fffa76d6cdcc0691",
+        "crypto/key/dfdd387cade5b9076b325a02",
+        "crypto/key/a28710d3d4c8ef9af5435086",
+        "crypto/key/c787dd98d2555ca2f3d87d87",
+        "crypto/key/b3ad80ad91424f700d22b0c9",
+        "crypto/key/1700a64bf08852c68b714d7f",
+        "crypto/key/788f3593865cca75954400da",
+        "lib/go-go-toolchain-1.21"
+      ],
+      "ref": "root"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "golang-jwt/jwt",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "pqcmap:crqcYear",
+        "value": "2035"
+      },
+      {
+        "name": "pqcmap:shelfLifeYears",
+        "value": "10"
+      },
+      {
+        "name": "pqcmap:migrationYears",
+        "value": "5"
+      },
+      {
+        "name": "pqcmap:readinessPercent",
+        "value": "0"
+      },
+      {
+        "name": "pqcmap:source:repository",
+        "value": "https://github.com/golang-jwt/jwt"
+      },
+      {
+        "name": "pqcmap:source:commit",
+        "value": "2f702c793f349547eac16f36d8827195c4ba142e"
+      }
+    ],
+    "timestamp": "2026-12-01T02:49:04Z",
+    "tools": {
+      "components": [
+        {
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/Forrest-Jones/pqcmap"
+            }
+          ],
+          "name": "pqcmap",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:55563654-ca2d-459d-9bb8-41de5fcdca58",
+  "specVersion": "1.6",
+  "version": 1
+}

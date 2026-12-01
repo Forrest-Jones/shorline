@@ -1,0 +1,1382 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/dsa@1.2.840.10040.4.1",
+      "name": "DSA",
+      "description": "Already removed from FIPS 186-5 for signing; broken by Shor.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10040.4.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/dsa-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-DSA: DSA private key"
+          },
+          {
+            "location": "test/dsa-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-DSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,SP-800-131A,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+      "name": "ECDSA-P-256",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-256",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/prime256v1-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 31,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'ES256'}, cert_ecdsa_priv);"
+          },
+          {
+            "location": "test/validateAsymmetricKey.tests.js",
+            "line": 74,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: { algorithm: 'ES256', curve: 'prime256v1' },"
+          },
+          {
+            "location": "test/verify.tests.js",
+            "line": 288,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.verify(token, key, { algorithms: ['ES256'] });"
+          },
+          {
+            "location": "test/verify.tests.js",
+            "line": 297,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.verify(token, key, { algorithms: ['ES256'], allowInvalidAsymmetricKeyTypes: true });"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "5"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+      "name": "ECDSA-P-384",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 192,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-384",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "384",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/schema.tests.js",
+            "line": 32,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'ES384'}, cert_secp384r1_priv);"
+          },
+          {
+            "location": "test/secp384r1-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/validateAsymmetricKey.tests.js",
+            "line": 75,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: { algorithm: 'ES384', curve: 'secp384r1' },"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+      "name": "ECDSA-P-521",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 260,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-521",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "521",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/schema.tests.js",
+            "line": 33,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'ES512'}, cert_secp521r1_priv);"
+          },
+          {
+            "location": "test/secp521r1-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: EC private key (SEC1)"
+          },
+          {
+            "location": "test/validateAsymmetricKey.tests.js",
+            "line": 76,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: { algorithm: 'ES512', curve: 'secp521r1' },"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "3"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+      "name": "ECDSA",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ecdsa-public-invalid.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          },
+          {
+            "location": "test/ecdsa-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-ECDSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+      "name": "RSA-1024",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 80,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "1024",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 64,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+          },
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 73,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 19,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 29,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "54"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+      "name": "RSA-2048",
+      "description": "Broken by Shor's algorithm at any key size.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "pke"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/jwt.hs.tests.js",
+            "line": 12,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });"
+          },
+          {
+            "location": "test/jwt.malicious.tests.js",
+            "line": 19,
+            "symbol": "node:crypto",
+            "additionalContext": "JS-NODE-KEYPAIR: } = crypto.generateKeyPairSync('rsa', {modulusLength: 2048});"
+          },
+          {
+            "location": "test/priv.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (PKCS#1)"
+          },
+          {
+            "location": "test/rsa-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA private key (PKCS#1)"
+          },
+          {
+            "location": "test/rsa-public-key.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSA: RSA public key (PKCS#1)"
+          },
+          {
+            "location": "test/rsa-public.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSA: Public key"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "45"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+      "name": "RSA-2048",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 112,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/invalid_pub.pem",
+            "line": 1,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: *.auth0.com"
+          },
+          {
+            "location": "test/pub.pem",
+            "line": 1,
+            "additionalContext": "CERT-RSASIGNATURE: X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU"
+          },
+          {
+            "location": "test/rsa-pss-invalid-salt-length-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSASIGNATURE: Private key (PKCS#8)"
+          },
+          {
+            "location": "test/rsa-pss-private.pem",
+            "line": 1,
+            "additionalContext": "KEY-RSASIGNATURE: Private key (PKCS#8)"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "4"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+      "name": "RSA",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 57,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, secret, { algorithm: 'RS256' }, function (err) {"
+          },
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 66,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256' }, function (err) {"
+          },
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 75,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256', allowInsecureKeySizes: true }, done);"
+          },
+          {
+            "location": "test/async_sign.tests.js",
+            "line": 81,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, secret, { algorithm: 'PS256' }, function (err) {"
+          },
+          {
+            "location": "test/issue_70.tests.js",
+            "line": 10,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'RS256'});"
+          },
+          {
+            "location": "test/jwt.malicious.tests.js",
+            "line": 15,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: const options = {algorithms: ['RS256', 'HS256']};"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 13,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'RS256'});"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 22,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256'})"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 31,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256', allowInsecureKeySizes: true}, done)"
+          },
+          {
+            "location": "test/rsa-public-key.tests.js",
+            "line": 40,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'PS256'});"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 23,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'RS256'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 24,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'RS384'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 25,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'RS512'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 27,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'PS256'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 28,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'PS384'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/schema.tests.js",
+            "line": 29,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: sign({algorithm: 'PS512'}, cert_rsa_priv);"
+          },
+          {
+            "location": "test/wrong_alg.tests.js",
+            "line": 28,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.verify(TOKEN, pub, {algorithms: ['RS256']});"
+          },
+          {
+            "location": "test/wrong_alg.tests.js",
+            "line": 37,
+            "symbol": "jsonwebtoken/jose",
+            "additionalContext": "JS-JWT-ALG: jwt.verify(TOKEN, pub, {algorithms: ['PS256']});"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "18"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/sha-1@1.3.14.3.2.26",
+      "name": "SHA-1",
+      "description": "Chosen-prefix collisions demonstrated (SHAttered, 2017/2020); disallowed for signatures.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "primitive": "hash"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.14.3.2.26"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/invalid_pub.pem",
+            "line": 1,
+            "additionalContext": "CERT-WEAK-SIGHASH: X.509 certificate: *.auth0.com"
+          },
+          {
+            "location": "test/pub.pem",
+            "line": 1,
+            "additionalContext": "CERT-WEAK-SIGHASH: X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "classically-broken"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "SHA-384/SHA-512 (CNSA 2.0) or SHA-256"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "SP-800-131A"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "30"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/949c773882d89778db667679",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/priv.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/ba4b877c7053f5fd3bd8adc2",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/rsa-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/82e0c75f263321d763f35a65",
+      "name": "public-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/rsa-public-key.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/38bda913e23bb2757f57d93e",
+      "name": "public-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+          "size": 2048,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/rsa-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "45"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e39603574d9f0239fdbc6e84",
+      "name": "private-key: DSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/dsa@1.2.840.10040.4.1",
+          "size": 0,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/dsa-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/39d8a8e37bc3a9efd2e597ab",
+      "name": "public-key: DSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/dsa@1.2.840.10040.4.1",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/dsa-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/501539362591cabe68bc9c12",
+      "name": "public-key: ECDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ecdsa-public-invalid.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e00d8dfc2fb0768750341773",
+      "name": "public-key: ECDSA",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+          "size": 0,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/ecdsa-public.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a39416a1b7d4807d",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/a39416a1b7d4807d80358769",
+      "name": "X.509 certificate: *.auth0.com",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "CN=*.auth0.com",
+          "notValidAfter": "2026-12-26T17:01:50Z",
+          "notValidBefore": "2013-04-18T17:01:50Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "CN=*.auth0.com",
+          "subjectPublicKeyRef": "crypto/key/a39416a1b7d4807d"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/invalid_pub.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "a39416a1b7d4807d80358769c138d710890a50e4985cfc8244e4e990e944bc20"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/a340301013ec3a9be7778296",
+      "name": "private-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/prime256v1-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/4cba3ea31f2c84c2",
+      "name": "subject public key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "public-key"
+        }
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/4cba3ea31f2c84c2d71961d8",
+      "name": "X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "certificateExtension": "pem",
+          "certificateFormat": "X.509",
+          "issuerName": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+          "notValidAfter": "2016-12-21T23:43:41Z",
+          "notValidBefore": "2012-11-12T23:43:41Z",
+          "signatureAlgorithmRef": "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+          "subjectName": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+          "subjectPublicKeyRef": "crypto/key/4cba3ea31f2c84c2"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/pub.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        },
+        {
+          "name": "pqcmap:sha256",
+          "value": "4cba3ea31f2c84c2d71961d85a48a2f40a79ff776ee46ef6d03a9462c06a00e6"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/21629c6b898eab024d5971ef",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/rsa-pss-invalid-salt-length-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/f3241c2eae7f594eaf9c58ea",
+      "name": "private-key: RSA-2048",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+          "size": 2048,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/rsa-pss-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/11ee9e83b30a0be6ae48133f",
+      "name": "private-key: ECDSA-P-384",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+          "size": 384,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/secp384r1-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/75d54f7fb02eee549736f48e",
+      "name": "private-key: ECDSA-P-521",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+          "size": 521,
+          "type": "private-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "test/secp521r1-private.pem",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "27"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "dependsOn": [
+        "crypto/algorithm/dsa@1.2.840.10040.4.1",
+        "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-384@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa-p-521@1.2.840.10045.2.1",
+        "crypto/algorithm/ecdsa@1.2.840.10045.2.1",
+        "crypto/algorithm/rsa-1024@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.1",
+        "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
+        "crypto/algorithm/sha-1@1.3.14.3.2.26",
+        "crypto/key/949c773882d89778db667679",
+        "crypto/key/ba4b877c7053f5fd3bd8adc2",
+        "crypto/key/82e0c75f263321d763f35a65",
+        "crypto/key/38bda913e23bb2757f57d93e",
+        "crypto/key/e39603574d9f0239fdbc6e84",
+        "crypto/key/39d8a8e37bc3a9efd2e597ab",
+        "crypto/key/501539362591cabe68bc9c12",
+        "crypto/key/e00d8dfc2fb0768750341773",
+        "crypto/key/a39416a1b7d4807d",
+        "crypto/certificate/a39416a1b7d4807d80358769",
+        "crypto/key/a340301013ec3a9be7778296",
+        "crypto/key/4cba3ea31f2c84c2",
+        "crypto/certificate/4cba3ea31f2c84c2d71961d8",
+        "crypto/key/21629c6b898eab024d5971ef",
+        "crypto/key/f3241c2eae7f594eaf9c58ea",
+        "crypto/key/11ee9e83b30a0be6ae48133f",
+        "crypto/key/75d54f7fb02eee549736f48e"
+      ],
+      "ref": "root"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "auth0/node-jsonwebtoken",
+      "type": "application"
+    },
+    "properties": [
+      {
+        "name": "pqcmap:crqcYear",
+        "value": "2035"
+      },
+      {
+        "name": "pqcmap:shelfLifeYears",
+        "value": "10"
+      },
+      {
+        "name": "pqcmap:migrationYears",
+        "value": "5"
+      },
+      {
+        "name": "pqcmap:readinessPercent",
+        "value": "0"
+      },
+      {
+        "name": "pqcmap:source:repository",
+        "value": "https://github.com/auth0/node-jsonwebtoken"
+      },
+      {
+        "name": "pqcmap:source:commit",
+        "value": "b924272f29192e12926b5414546f7c5bfcc9579d"
+      }
+    ],
+    "timestamp": "2026-12-01T02:49:04Z",
+    "tools": {
+      "components": [
+        {
+          "externalReferences": [
+            {
+              "type": "vcs",
+              "url": "https://github.com/Forrest-Jones/pqcmap"
+            }
+          ],
+          "name": "pqcmap",
+          "type": "application",
+          "version": "0.1.0"
+        }
+      ]
+    }
+  },
+  "serialNumber": "urn:uuid:b11dced9-0ffd-486b-9cee-75b00884a8b0",
+  "specVersion": "1.6",
+  "version": 1
+}

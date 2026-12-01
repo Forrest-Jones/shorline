@@ -1,0 +1,18 @@
+# Dogfooding: pqcmap scans its own source on every push and uploads SARIF to code scanning.
+name: pqc-scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  pqcmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./
+        with:
+          path: .
+          fail: "true"

@@ -1,0 +1,97 @@
+name: "pqcmap: post-quantum crypto scan"
+description: "Inventory quantum-vulnerable cryptography (CBOM + SARIF), upload to GitHub code scanning, and fail on new violations."
+author: "Forrest Jones"
+branding:
+  icon: shield
+  color: purple
+inputs:
+  path:
+    description: "Path(s) to scan, space-separated."
+    default: "."
+  policy:
+    description: "Policy file (defaults to .pqcmap.yml if present)."
+    default: ""
+  baseline:
+    description: "Baseline file; with fail_on.new_only only new findings fail the build."
+    default: ""
+  fail:
+    description: "Fail the job when findings violate the policy."
+    default: "true"
+  upload-sarif:
+    description: "Upload SARIF to GitHub code scanning (needs security-events: write)."
+    default: "true"
+  output-dir:
+    description: "Directory for reports."
+    default: "pqcmap-report"
+  args:
+    description: "Extra pqcmap scan arguments (e.g. --no-tests --shelf-life 25)."
+    default: ""
+outputs:
+  findings:
+    description: "Total findings"
+    value: ${{ steps.scan.outputs.findings }}
+  needs-action:
+    description: "Findings needing action"
+    value: ${{ steps.scan.outputs.needs_action }}
+  readiness:
+    description: "Quantum readiness percent"
+    value: ${{ steps.scan.outputs.readiness }}
+  sarif:
+    description: "Path to the SARIF file"
+    value: ${{ inputs.output-dir }}/pqcmap.sarif
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v7
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        cache-dependency-path: ${{ github.action_path }}/go.sum
+    - name: Build pqcmap
+      shell: bash
+      run: cd "${{ github.action_path }}" && go build -trimpath -o "$RUNNER_TEMP/pqcmap" ./cmd/pqcmap
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        PQ_PATHS: ${{ inputs.path }}
+        PQ_POLICY: ${{ inputs.policy }}
+        PQ_BASELINE: ${{ inputs.baseline }}
+        PQ_FAIL: ${{ inputs.fail }}
+        PQ_OUT: ${{ inputs.output-dir }}
+        PQ_ARGS: ${{ inputs.args }}
+      run: |
+        set +e
+        args=(scan --out "$PQ_OUT" --source-info "commit=${GITHUB_SHA}" --source-info "repository=${GITHUB_REPOSITORY}")
+        [ -n "$PQ_POLICY" ] && args+=(--policy "$PQ_POLICY")
+        [ -n "$PQ_BASELINE" ] && args+=(--baseline "$PQ_BASELINE")
+        [ "$PQ_FAIL" = "true" ] && args+=(--fail)
+        # shellcheck disable=SC2206
+        extra=($PQ_ARGS); paths=($PQ_PATHS)
+        "$RUNNER_TEMP/pqcmap" "${args[@]}" "${extra[@]}" "${paths[@]}" | tee "$RUNNER_TEMP/pqcmap.log"
+        code=${PIPESTATUS[0]}
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f "$PQ_OUT/pqcmap.json" ]; then
+          python3 - "$PQ_OUT/pqcmap.json" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        s = json.load(open(sys.argv[1]))["summary"]
+        print(f"findings={s['total']}\nneeds_action={s['needsAction']}\nreadiness={s['readinessPercent']}")
+        PY
+          { echo "## pqcmap post-quantum readiness"; echo; sed -n '/^## Executive summary/,/^## Regulatory timeline/p' "$PQ_OUT/report.md" | sed '$d'; } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        exit 0
+    - name: Upload SARIF
+      if: ${{ inputs.upload-sarif == 'true' && hashFiles(format('{0}/pqcmap.sarif', inputs.output-dir)) != '' }}
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ inputs.output-dir }}/pqcmap.sarif
+        category: pqcmap
+    - name: Upload reports
+      uses: actions/upload-artifact@v7
+      with:
+        name: pqcmap-report
+        path: ${{ inputs.output-dir }}
+    - name: Enforce policy
+      shell: bash
+      run: |
+        code="${{ steps.scan.outputs.exit_code }}"
+        if [ "$code" != "0" ]; then echo "::error::pqcmap policy failed (exit $code). See the job summary and the pqcmap-report artifact."; exit "$code"; fi

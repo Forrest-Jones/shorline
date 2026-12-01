@@ -1,0 +1,5233 @@
+{
+  "tool": "pqcmap",
+  "version": "0.1.0",
+  "name": "jwtk/jjwt",
+  "generated": "2026-12-01T02:49:03Z",
+  "paths": [
+    "."
+  ],
+  "sourceInfo": {
+    "commit": "fb71496164c71442d08adec4571d9616ed5e1b8d",
+    "repository": "https://github.com/jwtk/jjwt"
+  },
+  "riskConfig": {
+    "crqcYear": 2035,
+    "shelfLifeYears": 10,
+    "migrationYears": 5
+  },
+  "yearsToCRQC": 8,
+  "findings": [
+    {
+      "ruleId": "JAVA-JCA-KEYPAIRGEN",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "library": "JCA",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RsaSignatureAlgorithmTest.groovy",
+        "line": 104,
+        "column": 19
+      },
+      "snippet": "def gen = KeyPairGenerator.getInstance(\"RSA\")",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ce6218b142c3fd2a29c6c69c"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "api/src/main/java/io/jsonwebtoken/SignatureAlgorithm.java",
+        "line": 118,
+        "column": 13
+      },
+      "snippet": "SignatureAlgorithm.ES512, SignatureAlgorithm.ES384, SignatureAlgorithm.ES256));",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "95cce54a8be2e3680e16a881"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 38,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.RS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "f68422b6bdfbf7d9a08f92d7"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 39,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.RS384,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "d895a0173cbcf96da90e5402"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 40,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.RS512,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "8e557917750cf6586bf44feb"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 41,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.PS256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "a8d95e84d800bfd360d98355"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 42,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.PS384,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "c4ce7878b73047f49a9345f3"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 43,
+        "column": 20
+      },
+      "snippet": "RsaSignatureAlgorithm.PS512,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "8ae5db91e02338c4a43159ab"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 44,
+        "column": 19
+      },
+      "snippet": "EcSignatureAlgorithm.ES256,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "fbdffb63854dc740dfc76fed"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 45,
+        "column": 19
+      },
+      "snippet": "EcSignatureAlgorithm.ES384,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "b311a0e7463ffe5f2667ac86"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/main/java/io/jsonwebtoken/impl/security/StandardSecureDigestAlgorithms.java",
+        "line": 46,
+        "column": 19
+      },
+      "snippet": "EcSignatureAlgorithm.ES512,",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "9ab9e066691360d75c287798"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7f34b9097f848735f56aca3d"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4ea7d177579b54eaf204d308"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "dfa985d2c41c72991902ab5c"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "43aac3c3bf9917d46163a71f"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "5cd6a2721acee2d7a701e897"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a9a54083d9802d15df7f52e2"
+    },
+    {
+      "ruleId": "CERT-X25519",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "X25519",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "X25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "false",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "406183053548002344613976289347447603282306335228",
+        "sha256": "d9d4c23890f9493481e277e198ded4f25a81cd4c90d5c04be346b67330ac5866",
+        "signatureAlgorithm": "Ed25519",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3b5f1087cda4598a8f53a452"
+    },
+    {
+      "ruleId": "KEY-X25519",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "fae8853e331deb00a0d49863"
+    },
+    {
+      "ruleId": "KEY-X25519",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 255,
+      "curve": "X25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X25519.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "745e1eb9eb91d1c872f7688d"
+    },
+    {
+      "ruleId": "CERT-X25519",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "X25519",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "X448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "false",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "494952788987346944628211778914044965295266491294",
+        "sha256": "9286eeebcb90a521ebe0568cc5c08799682e72e28afea90e77fd0471dda7e1d8",
+        "signatureAlgorithm": "0",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "815afe03ca8d42cd8fd0559e"
+    },
+    {
+      "ruleId": "KEY-X25519",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 448,
+      "curve": "X448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b80e6c8ae7c5c0167961eb4d"
+    },
+    {
+      "ruleId": "KEY-X25519",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "X25519",
+      "primitive": "key-agree",
+      "keySize": 448,
+      "curve": "X448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/X448.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)",
+      "standards": [
+        "FIPS-203",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e55be1940b7e8b4600bb4591"
+    },
+    {
+      "ruleId": "CERT-ECDSA",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "ECDSA",
+        "serial": "384792597749401645689481283382580513734965508132",
+        "sha256": "85055dd9ac46ab52063ac8bb5696d6d23034771d9ead4990859483c0a3dc1087",
+        "signatureAlgorithm": "ECDSA-SHA256",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2c3009367eff3063e4908772"
+    },
+    {
+      "ruleId": "CERT-ECDSA",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "ECDSA",
+        "serial": "577584225286998836782482469729465531101448022767",
+        "sha256": "d352cd107b20cf3a62ffcfeaaa02039b91433cb6b4d36d347244689520d78368",
+        "signatureAlgorithm": "ECDSA-SHA256",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ed4bf6eb3515ead410370561"
+    },
+    {
+      "ruleId": "CERT-ECDSA",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "ECDSA",
+        "serial": "530970290408813240584719046136049632518554849476",
+        "sha256": "69d677f41940e0e12925dfa912170723ffd6470386b9cfe02ca092dee2b81c8a",
+        "signatureAlgorithm": "ECDSA-SHA256",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "0d3e8ff8f6e21a788d911a52"
+    },
+    {
+      "ruleId": "CERT-EDDSA",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "Ed25519",
+        "serial": "450879801263932569336683727452359660223537748562",
+        "sha256": "515971143f2dccfaa367c4c0d05bc64dfde3307252c84ad9c15f074018d654ca",
+        "signatureAlgorithm": "Ed25519",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "88aa6038ce888f3304872f41"
+    },
+    {
+      "ruleId": "CERT-EDDSA",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "Ed448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "168650351044988171721916733525717473500804790365",
+        "sha256": "a544f0c3b4c3867cc9f2e573ad5c8abbd060fc21dfc2ffdd74e9a7f331e3028f",
+        "signatureAlgorithm": "0",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "262947b713ab9de1daa67138"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:02Z",
+        "notBefore": "2023-08-29T00:13:02Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "559509507383131393307806585684398900827297560222",
+        "sha256": "6309710a8e7851f12e535648ef25715dd9366850107f6818ed3d705722ea3639",
+        "signatureAlgorithm": "SHA256-RSAPSS",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:02Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "061a4a2becea6ad38511611a"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:02Z",
+        "notBefore": "2023-08-29T00:13:02Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "481903868765979201797491039864913587802952379513",
+        "sha256": "cf9dffe1d9a3b6a6f5ca20764ecd6b07f1897ab212aafd1f92fe1eed322c2278",
+        "signatureAlgorithm": "SHA384-RSAPSS",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:02Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7701e1e94c48f1a1ffa8604c"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:03Z",
+        "notBefore": "2023-08-29T00:13:03Z",
+        "publicKeyAlgorithm": "0",
+        "serial": "468131243555346727793042401481969197840320219336",
+        "sha256": "2ad087c1362f436e0ffd628993b2276e969b056ddb4df8554c5a5ebac87bab73",
+        "signatureAlgorithm": "SHA512-RSAPSS",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:03Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "66ac72de5e72779fab3178ce"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS256.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:02Z",
+        "notBefore": "2023-08-29T00:13:02Z",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "184980621694512032950654490727821285191743759942",
+        "sha256": "215696f367040c33c73d776486b2949065c863aadb624192069c57b40d7d1e21",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:02Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d93b70089437a733f14880f4"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS384.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:02Z",
+        "notBefore": "2023-08-29T00:13:02Z",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "507666573309853074058253513394934512812199986213",
+        "sha256": "5a0ba0a1d26a8b1cac95ed01e9163ee579efd5b627916f12f8f14867e541d134",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:02Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a78466611d970b4b0cad9217"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/RS512.crt.pem",
+        "line": 16
+      },
+      "snippet": "X.509 certificate: OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US",
+        "notAfter": "3023-09-06T00:13:02Z",
+        "notBefore": "2023-08-29T00:13:02Z",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "468625178944651703113961763328299998762717513348",
+        "sha256": "bfec39bc26b32d278e44b9bb33ad249266c37f6fac778e374cc36847c4c1dd8a",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "OU=jjwt,O=jsonwebtoken.io,L=San Francisco,ST=California,C=US"
+      },
+      "expires": "3023-09-06T00:13:02Z",
+      "riskScore": 39,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9a916f6ec8185752776bcf89"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt",
+      "language": "maven",
+      "location": {
+        "file": "bom/pom.xml",
+        "line": 40
+      },
+      "snippet": "io.jsonwebtoken:jjwt@0.14.0-SNAPSHOT",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt",
+        "source": "",
+        "version": "0.14.0-SNAPSHOT"
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "b273fc9f9668d8c0324babd2"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "bom/pom.xml",
+        "line": 45
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@0.14.0-SNAPSHOT",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": "0.14.0-SNAPSHOT"
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "e99de70dca1be965df74af64"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "extensions/gson/pom.xml",
+        "line": 37
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": ""
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "1118b459c93c0f4dc5c676db"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "extensions/jackson/pom.xml",
+        "line": 37
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": ""
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "16bd73d245b42a071a4ce695"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "extensions/orgjson/pom.xml",
+        "line": 37
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": ""
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "c6ff490e4dbe40571c905441"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "impl/pom.xml",
+        "line": 39
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": ""
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "b0143cfef9a528f34e9712e2"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "pom.xml",
+        "line": 163
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@${project.version}",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": "${project.version}"
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "eeb28ebdcec08c85ad663c68"
+    },
+    {
+      "ruleId": "DEP-CLASSICAL",
+      "category": "dependency",
+      "title": "Classical-only crypto library: io.jsonwebtoken:jjwt-api",
+      "algorithm": "LIB-CLASSICAL",
+      "primitive": "other",
+      "library": "io.jsonwebtoken:jjwt-api",
+      "language": "maven",
+      "location": {
+        "file": "tdjar/pom.xml",
+        "line": 40
+      },
+      "snippet": "io.jsonwebtoken:jjwt-api@",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "Plan a move to a library with FIPS 203/204 support",
+      "standards": [
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "ecosystem": "maven",
+        "minPQCVersion": "",
+        "note": "Classical JOSE algorithms.",
+        "package": "io.jsonwebtoken:jjwt-api",
+        "source": "",
+        "version": ""
+      },
+      "riskScore": 35,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms.",
+      "shelfLifeYears": 10,
+      "fingerprint": "8da270d310087e0c2c08b55e"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 634,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.RS256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f8e022c01afba647fac59383"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 639,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.RS384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ae6dcef45e314d5adb9db308"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 644,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.RS512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8cd688c2333114cd96040e2c"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 649,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.PS256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "3a7ea77fda3f22740e8a6d5b"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 654,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.PS384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a9b7765918d879b3b094061d"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 659,
+        "column": 17
+      },
+      "snippet": "testRsa(Jwts.SIG.PS512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7386b4ba87388af6660b9665"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 664,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.ES256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8e7aa475e1a9ffbae41f4bcf"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 669,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.ES384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2a9248f40dff4f4c983c8478"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 674,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.ES512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "879191f5e40bbdcbb6737b5a"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 679,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.EdDSA)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "0481b9241dc37acd7fc40ca1"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 684,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.EdDSA, TestKeys.forAlgorithm(Jwks.CRV.Ed25519).pair)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "22a6ecb246d51941b170148a"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "Ed448",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 689,
+        "column": 16
+      },
+      "snippet": "testEC(Jwts.SIG.EdDSA, TestKeys.forAlgorithm(Jwks.CRV.Ed448).pair)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "72c7e8a722ef318c060f0ff5"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 694,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8751081704380faae8688834"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 724,
+        "column": 43
+      },
+      "snippet": "builder.signWith(pair.public, SignatureAlgorithm.ES256) //public keys can't be used to create signatures",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4b146af32059be0fbf8f9378"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 739,
+        "column": 44
+      },
+      "snippet": "builder.signWith(pair.private, SignatureAlgorithm.ES256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c09c700755392bc39a831b09"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/JwtsTest.groovy",
+        "line": 778,
+        "column": 23
+      },
+      "snippet": "def keypair = Jwts.SIG.ES256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a14648d128ca2d8a75d888d2"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/RsaSigningKeyResolverAdapterTest.groovy",
+        "line": 29,
+        "column": 19
+      },
+      "snippet": "def alg = SignatureAlgorithm.RS256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "81dd8aafbad1b318e549cdac"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/SignatureAlgorithmTest.groovy",
+        "line": 142,
+        "column": 32
+      },
+      "snippet": "if (alg == SignatureAlgorithm.ES512) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b6e8f4053dc95304a1eb6cc1"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/SignatureAlgorithmTest.groovy",
+        "line": 229,
+        "column": 46
+      },
+      "snippet": "int heuristicKeyLength = (alg == SignatureAlgorithm.RS512 ? 4096 : (alg == SignatureAlgorithm.RS384 ? 3072 : 2048))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bd9624df3ef0688781c098ee"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+        "line": 372,
+        "column": 46
+      },
+      "snippet": "new DefaultJwtBuilder().signWith(SignatureAlgorithm.ES256, bytes);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2747b8df86761195e375430f"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+        "line": 383,
+        "column": 46
+      },
+      "snippet": "new DefaultJwtBuilder().signWith(SignatureAlgorithm.ES256, 'foo');",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f19bdb2d7e6a68e0e02ffdf4"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/DefaultJwtBuilderTest.groovy",
+        "line": 536,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.RS256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "01b4e438d992e667c1283ff8"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+        "line": 39,
+        "column": 20
+      },
+      "snippet": "def pair = Jwts.SIG.RS256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "59334ffcc74c1c37990e9c25"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+        "line": 42,
+        "column": 28
+      },
+      "snippet": "byte[] signature = Jwts.SIG.RS256.digest(new DefaultSecureRequest\u003c\u003e(payload, provider, null, pair.getPrivate()))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "5539b42a52b2521c1bb98a30"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+        "line": 44,
+        "column": 20
+      },
+      "snippet": "assertTrue Jwts.SIG.RS256.verify(new DefaultVerifySecureDigestRequest\u003cPublicKey\u003e(payload, provider, null, pair.getPublic(), signature))",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b57ca3fa918d08a479b384a1"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+        "line": 49,
+        "column": 20
+      },
+      "snippet": "def pair = Jwts.SIG.RS256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "59334ffcc74c1c37990e9c25"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/AbstractSecureDigestAlgorithmTest.groovy",
+        "line": 69,
+        "column": 20
+      },
+      "snippet": "def pair = Jwts.SIG.RS256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "59334ffcc74c1c37990e9c25"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcPrivateJwkFactoryTest.groovy",
+        "line": 51,
+        "column": 20
+      },
+      "snippet": "def pair = Jwts.SIG.ES256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "70eebe18555f6e63635ef538"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 124,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ac25a91628876e10a0a0f9fe"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 155,
+        "column": 23
+      },
+      "snippet": "def keypair = Jwts.SIG.ES256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f708d6b14301671c157cad5b"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 159,
+        "column": 13
+      },
+      "snippet": "Jwts.SIG.ES384.digest(req)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "658abf990353d166b367a972"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 308,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "595d6b3eddfb0e73a701cfed"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 346,
+        "column": 34
+      },
+      "snippet": "SignatureAlgorithm alg = SignatureAlgorithm.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "160030d2978cb0061a4b9c63"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 376,
+        "column": 34
+      },
+      "snippet": "SignatureAlgorithm alg = SignatureAlgorithm.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "160030d2978cb0061a4b9c63"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 406,
+        "column": 34
+      },
+      "snippet": "SignatureAlgorithm alg = SignatureAlgorithm.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "160030d2978cb0061a4b9c63"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 438,
+        "column": 19
+      },
+      "snippet": "def alg = SignatureAlgorithm.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "81fbb8e892dae71a9ef736f1"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 469,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "595d6b3eddfb0e73a701cfed"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 491,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "595d6b3eddfb0e73a701cfed"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 518,
+        "column": 23
+      },
+      "snippet": "def alg = Jwts.SIG.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "595d6b3eddfb0e73a701cfed"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 538,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ac25a91628876e10a0a0f9fe"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 556,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ac25a91628876e10a0a0f9fe"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 574,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ac25a91628876e10a0a0f9fe"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 587,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ac25a91628876e10a0a0f9fe"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EdSignatureAlgorithmTest.groovy",
+        "line": 30,
+        "column": 39
+      },
+      "snippet": "static EdSignatureAlgorithm alg = Jwts.SIG.EdDSA as EdSignatureAlgorithm",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f80dd13d15bd33aeb176b42f"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EdwardsPublicKeyDeriverTest.groovy",
+        "line": 29,
+        "column": 26
+      },
+      "snippet": "def rsaPrivKey = Jwts.SIG.RS256.keyPair().build().getPrivate()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "06d4af0405dd59add2cf8fba"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+        "line": 44,
+        "column": 58
+      },
+      "snippet": "private static final java.security.KeyPair EC_PAIR = Jwts.SIG.ES256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "59e31147443c693d65cb1acb"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+        "line": 200,
+        "column": 54
+      },
+      "snippet": "X509Certificate cert = TestKeys.forAlgorithm(Jwts.SIG.RS256).cert",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cff1bee0b4692467cd101128"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/JwksTest.groovy",
+        "line": 348,
+        "column": 21
+      },
+      "snippet": "def algs = [Jwts.SIG.ES256, Jwts.SIG.ES384, Jwts.SIG.ES512]",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "106c618c69b827df6de5b0b7"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/KeyPairsTest.groovy",
+        "line": 65,
+        "column": 24
+      },
+      "snippet": "KeyPair pair = Jwts.SIG.RS256.keyPair().build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a415fd29a669cc945a716d91"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/Pkcs11Test.groovy",
+        "line": 223,
+        "column": 61
+      },
+      "snippet": "algs.addAll(Jwts.SIG.get().values().findAll({ it != Jwts.SIG.EdDSA })) // EdDSA accounted for by next two:",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a70f66d9462bf0b9505ebb3b"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/Pkcs11Test.groovy",
+        "line": 238,
+        "column": 42
+      },
+      "snippet": "alg = alg instanceof Curve ? Jwts.SIG.EdDSA : alg as SecureDigestAlgorithm",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "fa3c67af7f9b186ae65a4612"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+        "line": 203,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.RS256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c7c5c308058542b72afefb25"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+        "line": 240,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.PS384",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9089e60bf9f50625b752ee92"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC7520Section4Test.groovy",
+        "line": 287,
+        "column": 19
+      },
+      "snippet": "def alg = Jwts.SIG.ES512",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "dbb8462844fccff50632b702"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RFC8037AppendixATest.groovy",
+        "line": 107,
+        "column": 58
+      },
+      "snippet": ".signWith(privJwk.toKey() as PrivateKey, Jwts.SIG.EdDSA)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ee214bfe03a3075bf76ab8e2"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/RsaSignatureAlgorithmTest.groovy",
+        "line": 93,
+        "column": 13
+      },
+      "snippet": "Jwts.SIG.RS256.digest(request)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "548e6833026312395e5a53a0"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/SecretJwkFactoryTest.groovy",
+        "line": 141,
+        "column": 59
+      },
+      "snippet": "Jwks.builder().key(TestKeys.NA256).add('alg', Jwts.SIG.RS256.getId()).build()",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "061fd975d159d63b932b40fd"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 76,
+        "column": 55
+      },
+      "snippet": "static Bundle ES256 = TestCertificates.readBundle(Jwts.SIG.ES256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "898128b0d7b729c8a6ff6cfd"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 77,
+        "column": 55
+      },
+      "snippet": "static Bundle ES384 = TestCertificates.readBundle(Jwts.SIG.ES384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "33299202f90e31591dc8b1c0"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 78,
+        "column": 55
+      },
+      "snippet": "static Bundle ES512 = TestCertificates.readBundle(Jwts.SIG.ES512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4967ae6e2bf283c6f399d6e5"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 92,
+        "column": 55
+      },
+      "snippet": "static Bundle RS256 = TestCertificates.readBundle(Jwts.SIG.RS256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "43b6521e48dcce1b3a645877"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 93,
+        "column": 55
+      },
+      "snippet": "static Bundle RS384 = TestCertificates.readBundle(Jwts.SIG.RS384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "6e3f717ea044fdb00dc5da78"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 94,
+        "column": 55
+      },
+      "snippet": "static Bundle RS512 = TestCertificates.readBundle(Jwts.SIG.RS512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "25caf7c6bd9d4ea64738af75"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 95,
+        "column": 55
+      },
+      "snippet": "static Bundle PS256 = TestCertificates.readBundle(Jwts.SIG.PS256)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "385d97e6a27b948b3571232d"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 96,
+        "column": 55
+      },
+      "snippet": "static Bundle PS384 = TestCertificates.readBundle(Jwts.SIG.PS384)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4c6cb59a09e003451c706555"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/TestKeys.groovy",
+        "line": 97,
+        "column": 55
+      },
+      "snippet": "static Bundle PS512 = TestCertificates.readBundle(Jwts.SIG.PS512)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ff8173bd3a352f632a8ee616"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9a77fa4a14b8ef771005307d"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES256.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f0e0b91d20f9cc8975e0cf66"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4bb2c21b5feb74cd92e08b53"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES384.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cdf30619e6ac7dc86a59df82"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "6954cbb8863846056d26a047"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/ES512.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "1a4bb784107afa299cce4a66"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "49631ee4a3992651f44f06aa"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed25519.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "57684a5c766280f81ddd93fa"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "Ed448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d2a083c7d97e74ee0e98ed97"
+    },
+    {
+      "ruleId": "KEY-EDDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 448,
+      "curve": "Ed448",
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/Ed448.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e440d898fcf05f4a9f295908"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7fb1ce5acf0b9930ea35e4de"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS256.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "78c582de2c8aaf0d77aed33d"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "7470be407f15be1523c6d819"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS384.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d11cf609b48b970b837e63f9"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pkcs8.pem",
+        "line": 16
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "dfeabe25ab0007ec1ab25e50"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 4096,
+      "location": {
+        "file": "impl/src/test/resources/io/jsonwebtoken/impl/security/PS512.pub.pem",
+        "line": 16
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c69e72abce93c6a35afdc828"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 142,
+        "column": 34
+      },
+      "snippet": "SignatureAlgorithm alg = Jwts.SIG.RS512; //or PS512, RS256, etc...",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8d2f52272d33fa7198b52c71"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 164,
+        "column": 34
+      },
+      "snippet": "SignatureAlgorithm alg = Jwts.SIG.ES512; //or ES256 or ES384",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "184d69cd5b466a80a5596c1d"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 191,
+        "column": 46
+      },
+      "snippet": ".signWith(pair.getPrivate(), Jwts.SIG.EdDSA) // \u003c-- Bob's Edwards Curve private key w/ EdDSA",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d2600e67e94dc11b982457db"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 230,
+        "column": 24
+      },
+      "snippet": "KeyPair pair = Jwts.SIG.RS512.keyPair().build();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "924b9f9d4f209adfe1c113b5"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 278,
+        "column": 24
+      },
+      "snippet": "KeyPair pair = Jwts.SIG.ES512.keyPair().build();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "187bbe1be96fc5f8332a54ab"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 352,
+        "column": 43
+      },
+      "snippet": "RSAPublicKey key = (RSAPublicKey) Jwts.SIG.RS512.keyPair().build().getPublic();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9dd2902831bf6ac91123d470"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 367,
+        "column": 24
+      },
+      "snippet": "KeyPair pair = Jwts.SIG.RS512.keyPair().build();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "924b9f9d4f209adfe1c113b5"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 388,
+        "column": 41
+      },
+      "snippet": "ECPublicKey key = (ECPublicKey) Jwts.SIG.ES512.keyPair().build().getPublic();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cca5709b2946282f006bcd0b"
+    },
+    {
+      "ruleId": "JAVA-JWT",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "JJWT/Nimbus",
+      "language": "java",
+      "location": {
+        "file": "tdjar/src/test/java/io/jsonwebtoken/all/JavaReadmeTest.java",
+        "line": 403,
+        "column": 24
+      },
+      "snippet": "KeyPair pair = Jwts.SIG.ES512.keyPair().build();",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "187bbe1be96fc5f8332a54ab"
+    },
+    {
+      "ruleId": "JAVA-JCA-KEYFACTORY",
+      "category": "code",
+      "title": "Key import",
+      "algorithm": "ECC",
+      "primitive": "other",
+      "library": "JCA",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 305,
+        "column": 20
+      },
+      "snippet": "def fact = KeyFactory.getInstance(\"EC\")",
+      "confidence": "medium",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM (FIPS 203) / ML-DSA (FIPS 204) depending on use",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 23,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bca7344d6faa18e2da9003a7"
+    },
+    {
+      "ruleId": "JAVA-JCA-KEYFACTORY",
+      "category": "code",
+      "title": "Key import",
+      "algorithm": "ECC",
+      "primitive": "other",
+      "library": "JCA",
+      "language": "java",
+      "location": {
+        "file": "impl/src/test/groovy/io/jsonwebtoken/impl/security/EcSignatureAlgorithmTest.groovy",
+        "line": 466,
+        "column": 20
+      },
+      "snippet": "def fact = KeyFactory.getInstance(\"EC\")",
+      "confidence": "medium",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM (FIPS 203) / ML-DSA (FIPS 204) depending on use",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 23,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bca7344d6faa18e2da9003a7"
+    }
+  ],
+  "summary": {
+    "total": 135,
+    "bySeverity": {
+      "low": 112,
+      "medium": 23
+    },
+    "byStatus": {
+      "quantum-vulnerable": 135
+    },
+    "byCategory": {
+      "certificate": 13,
+      "code": 88,
+      "dependency": 8,
+      "key": 26
+    },
+    "byAlgorithm": {
+      "Classical-only crypto library": 8,
+      "ECC": 2,
+      "ECDSA": 49,
+      "EdDSA": 14,
+      "RSA": 56,
+      "X25519": 6
+    },
+    "readinessPercent": 0,
+    "needsAction": 135,
+    "filesScanned": 644,
+    "certFiles": 39,
+    "dependencies": 44
+  }
+}

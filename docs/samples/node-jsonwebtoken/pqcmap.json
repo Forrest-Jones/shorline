@@ -1,0 +1,1909 @@
+{
+  "tool": "pqcmap",
+  "version": "0.1.0",
+  "name": "auth0/node-jsonwebtoken",
+  "generated": "2026-12-01T02:49:04Z",
+  "paths": [
+    "."
+  ],
+  "sourceInfo": {
+    "commit": "b924272f29192e12926b5414546f7c5bfcc9579d",
+    "repository": "https://github.com/auth0/node-jsonwebtoken"
+  },
+  "riskConfig": {
+    "crqcYear": 2035,
+    "shelfLifeYears": 10,
+    "migrationYears": 5
+  },
+  "yearsToCRQC": 8,
+  "findings": [
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 64,
+        "column": 30
+      },
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9a1be6a125e9cda511d4e874"
+    },
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 73,
+        "column": 30
+      },
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9a1be6a125e9cda511d4e874"
+    },
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 19,
+        "column": 28
+      },
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "87a74e905b9505eedd2d0f0c"
+    },
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 1024,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 29,
+        "column": 28
+      },
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 1024 });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 54,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "87a74e905b9505eedd2d0f0c"
+    },
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/jwt.hs.tests.js",
+        "line": 12,
+        "column": 30
+      },
+      "snippet": "const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b4151aed9df72c7dc7810bba"
+    },
+    {
+      "ruleId": "JS-NODE-KEYPAIR",
+      "category": "code",
+      "title": "Key pair generation",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "library": "node:crypto",
+      "language": "javascript",
+      "location": {
+        "file": "test/jwt.malicious.tests.js",
+        "line": 19,
+        "column": 14
+      },
+      "snippet": "} = crypto.generateKeyPairSync('rsa', {modulusLength: 2048});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "bc36390d0f087053bf4de2af"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (PKCS#1)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "test/priv.pem",
+        "line": 1
+      },
+      "snippet": "RSA private key (PKCS#1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "949c773882d89778db667679"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA private key (PKCS#1)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "test/rsa-private.pem",
+        "line": 1
+      },
+      "snippet": "RSA private key (PKCS#1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ba4b877c7053f5fd3bd8adc2"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "RSA public key (PKCS#1)",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "test/rsa-public-key.pem",
+        "line": 1
+      },
+      "snippet": "RSA public key (PKCS#1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "82e0c75f263321d763f35a65"
+    },
+    {
+      "ruleId": "KEY-RSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "keySize": 2048,
+      "location": {
+        "file": "test/rsa-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 45,
+      "severity": "medium",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "38bda913e23bb2757f57d93e"
+    },
+    {
+      "ruleId": "CERT-WEAK-SIGHASH",
+      "category": "certificate",
+      "title": "Certificate signed with SHA1-RSA",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "location": {
+        "file": "test/invalid_pub.pem",
+        "line": 1
+      },
+      "snippet": "X.509 certificate: *.auth0.com",
+      "confidence": "high",
+      "quantumStatus": "classically-broken",
+      "replacement": "SHA-384/SHA-512 (CNSA 2.0) or SHA-256",
+      "standards": [
+        "SP-800-131A"
+      ],
+      "details": {
+        "context": "test",
+        "signatureAlgorithm": "SHA1-RSA",
+        "subject": "CN=*.auth0.com"
+      },
+      "expires": "2026-12-26T17:01:50Z",
+      "riskScore": 30,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Broken for collision resistance today; acceptable only for non-security checksums. Verify usage. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "53f48d02bcfd96be10fbf755"
+    },
+    {
+      "ruleId": "CERT-WEAK-SIGHASH",
+      "category": "certificate",
+      "title": "Certificate signed with SHA1-RSA",
+      "algorithm": "SHA-1",
+      "primitive": "hash",
+      "location": {
+        "file": "test/pub.pem",
+        "line": 1
+      },
+      "snippet": "X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+      "confidence": "high",
+      "quantumStatus": "classically-broken",
+      "replacement": "SHA-384/SHA-512 (CNSA 2.0) or SHA-256",
+      "standards": [
+        "SP-800-131A"
+      ],
+      "details": {
+        "context": "test",
+        "signatureAlgorithm": "SHA1-RSA",
+        "subject": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU"
+      },
+      "expires": "2016-12-21T23:43:41Z",
+      "riskScore": 30,
+      "severity": "low",
+      "moscaGapYears": 0,
+      "riskNote": "Broken for collision resistance today; acceptable only for non-security checksums. Verify usage. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cd1713c154cb0e7b94e6c670"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 57,
+        "column": 42
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, secret, { algorithm: 'RS256' }, function (err) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "2da8de2384e258e5cb51515c"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 66,
+        "column": 46
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256' }, function (err) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "95fe6f24e079244fa1473015"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 75,
+        "column": 46
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256', allowInsecureKeySizes: true }, done);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "69e152251c80ebc8f9fbb336"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/async_sign.tests.js",
+        "line": 81,
+        "column": 44
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, secret, { algorithm: 'PS256' }, function (err) {",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "5bd12d8afb8b7389fae1e469"
+    },
+    {
+      "ruleId": "KEY-DSA",
+      "category": "key",
+      "title": "DSA private key",
+      "algorithm": "DSA",
+      "primitive": "signature",
+      "location": {
+        "file": "test/dsa-private.pem",
+        "line": 1
+      },
+      "snippet": "DSA private key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "SP-800-131A",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e39603574d9f0239fdbc6e84"
+    },
+    {
+      "ruleId": "KEY-DSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "DSA",
+      "primitive": "signature",
+      "location": {
+        "file": "test/dsa-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "SP-800-131A",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "39d8a8e37bc3a9efd2e597ab"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "location": {
+        "file": "test/ecdsa-public-invalid.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "501539362591cabe68bc9c12"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "Public key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "location": {
+        "file": "test/ecdsa-public.pem",
+        "line": 1
+      },
+      "snippet": "Public key",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "material": "public-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "e00d8dfc2fb0768750341773"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: *.auth0.com",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "test/invalid_pub.pem",
+        "line": 1
+      },
+      "snippet": "X.509 certificate: *.auth0.com",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "CN=*.auth0.com",
+        "notAfter": "2026-12-26T17:01:50Z",
+        "notBefore": "2013-04-18T17:01:50Z",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "14750377728055551416",
+        "sha256": "a39416a1b7d4807d80358769c138d710890a50e4985cfc8244e4e990e944bc20",
+        "signatureAlgorithm": "SHA1-RSA",
+        "subject": "CN=*.auth0.com"
+      },
+      "expires": "2026-12-26T17:01:50Z",
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "abbe3c0c381cae82ce9db9bf"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/issue_70.tests.js",
+        "line": 10,
+        "column": 55
+      },
+      "snippet": "var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'RS256'});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "481af71d1c025719a39c4258"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/jwt.malicious.tests.js",
+        "line": 15,
+        "column": 20
+      },
+      "snippet": "const options = {algorithms: ['RS256', 'HS256']};",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "6ef47a85091ca17f68aae303"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "file": "test/prime256v1-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "a340301013ec3a9be7778296"
+    },
+    {
+      "ruleId": "CERT-RSASIGNATURE",
+      "category": "certificate",
+      "title": "X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "test/pub.pem",
+        "line": 1
+      },
+      "snippet": "X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "expired": "true",
+        "format": "PEM",
+        "isCA": "true",
+        "issuer": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU",
+        "notAfter": "2016-12-21T23:43:41Z",
+        "notBefore": "2012-11-12T23:43:41Z",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "14020265133356205747",
+        "sha256": "4cba3ea31f2c84c2d71961d85a48a2f40a79ff776ee46ef6d03a9462c06a00e6",
+        "signatureAlgorithm": "SHA1-RSA",
+        "subject": "O=Internet Widgits Pty Ltd,ST=Some-State,C=AU"
+      },
+      "expires": "2016-12-21T23:43:41Z",
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "0bb16085ac27a9a88261997d"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "test/rsa-pss-invalid-salt-length-private.pem",
+        "line": 1
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "21629c6b898eab024d5971ef"
+    },
+    {
+      "ruleId": "KEY-RSASIGNATURE",
+      "category": "key",
+      "title": "Private key (PKCS#8)",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "file": "test/rsa-pss-private.pem",
+        "line": 1
+      },
+      "snippet": "Private key (PKCS#8)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f3241c2eae7f594eaf9c58ea"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 13,
+        "column": 55
+      },
+      "snippet": "var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'RS256'});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c36e71f9ddc3ddd02cf47f0d"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 22,
+        "column": 46
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256'})",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "8506ec74ede28f6107b83049"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 31,
+        "column": 44
+      },
+      "snippet": "jwt.sign({ foo: 'bar' }, privateKey, { algorithm: 'RS256', allowInsecureKeySizes: true}, done)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "d83bb4f8f76dcf911b9f43b0"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/rsa-public-key.tests.js",
+        "line": 40,
+        "column": 57
+      },
+      "snippet": "var token = jwt.sign({ foo: 'bar' }, cert_priv, { algorithm: 'PS256'});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "23988aaaaedab38bb6433d10"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 23,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'RS256'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f8d157ac3c813319106f191e"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 24,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'RS384'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cd0509baa533593ba231f40c"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 25,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'RS512'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "4cf1a0cfa3e45cdb52a41be8"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 27,
+        "column": 15
+      },
+      "snippet": "sign({algorithm: 'PS256'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "de5b62b2f7c05fce911a2b15"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 28,
+        "column": 15
+      },
+      "snippet": "sign({algorithm: 'PS384'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "615dce600959c26cfe7f83b5"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 29,
+        "column": 15
+      },
+      "snippet": "sign({algorithm: 'PS512'}, cert_rsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "9d8f7a0dec9ca07e5c162cda"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 31,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'ES256'}, cert_ecdsa_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "f8db7bf7f97919bdd42f4230"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 32,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'ES384'}, cert_secp384r1_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "c0be12615cf497857c4ba771"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/schema.tests.js",
+        "line": 33,
+        "column": 13
+      },
+      "snippet": "sign({algorithm: 'ES512'}, cert_secp521r1_priv);",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "85a05939db58bb488381bcbf"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "location": {
+        "file": "test/secp384r1-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "11ee9e83b30a0be6ae48133f"
+    },
+    {
+      "ruleId": "KEY-ECDSA",
+      "category": "key",
+      "title": "EC private key (SEC1)",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "location": {
+        "file": "test/secp521r1-private.pem",
+        "line": 1
+      },
+      "snippet": "EC private key (SEC1)",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test",
+        "exposure": "Private key material is present in the scanned tree",
+        "material": "private-key"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "75d54f7fb02eee549736f48e"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/validateAsymmetricKey.tests.js",
+        "line": 74,
+        "column": 9
+      },
+      "snippet": "{ algorithm: 'ES256', curve: 'prime256v1' },",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "86703a2c4b78f779b1cf170b"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 384,
+      "curve": "P-384",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/validateAsymmetricKey.tests.js",
+        "line": 75,
+        "column": 9
+      },
+      "snippet": "{ algorithm: 'ES384', curve: 'secp384r1' },",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "ce37cc3d97b1aefdc00e4404"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 521,
+      "curve": "P-521",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/validateAsymmetricKey.tests.js",
+        "line": 76,
+        "column": 9
+      },
+      "snippet": "{ algorithm: 'ES512', curve: 'secp521r1' },",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "548a8bceb3bc5fa3e8001a50"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/verify.tests.js",
+        "line": 288,
+        "column": 34
+      },
+      "snippet": "jwt.verify(token, key, { algorithms: ['ES256'] });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "78712f395ac9028a692c4efb"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/verify.tests.js",
+        "line": 297,
+        "column": 34
+      },
+      "snippet": "jwt.verify(token, key, { algorithms: ['ES256'], allowInvalidAsymmetricKeyTypes: true });",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "cf8efb543dbe10a190204bae"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/wrong_alg.tests.js",
+        "line": 28,
+        "column": 33
+      },
+      "snippet": "jwt.verify(TOKEN, pub, {algorithms: ['RS256']});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "b8a3091aac97da38e12e4e26"
+    },
+    {
+      "ruleId": "JS-JWT-ALG",
+      "category": "code",
+      "title": "JWT signing algorithm",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "library": "jsonwebtoken/jose",
+      "language": "javascript",
+      "location": {
+        "file": "test/wrong_alg.tests.js",
+        "line": 37,
+        "column": 35
+      },
+      "snippet": "jwt.verify(TOKEN, pub, {algorithms: ['PS256']});",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "context": "test"
+      },
+      "riskScore": 27,
+      "severity": "low",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "5ed20308da88cdac06461677"
+    },
+    {
+      "ruleId": "KEY-UNKNOWN",
+      "category": "key",
+      "title": "Unparseable certificate (possibly a post-quantum or non-standard algorithm): x509: invalid ECDSA parameters",
+      "algorithm": "Unknown",
+      "primitive": "unknown",
+      "location": {
+        "file": "test/ecdsa-public-x509.pem",
+        "line": 1
+      },
+      "snippet": "Unparseable certificate (possibly a post-quantum or non-standard algorithm): x509: invalid ECDSA parameters",
+      "confidence": "low",
+      "quantumStatus": "unknown",
+      "details": {
+        "context": "test",
+        "material": "unknown"
+      },
+      "riskScore": 5,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Algorithm or key size could not be determined; review manually. (test code)",
+      "shelfLifeYears": 10,
+      "fingerprint": "06017afc17f3284f67023333"
+    }
+  ],
+  "summary": {
+    "total": 50,
+    "bySeverity": {
+      "info": 1,
+      "low": 39,
+      "medium": 10
+    },
+    "byStatus": {
+      "classically-broken": 2,
+      "quantum-vulnerable": 47,
+      "unknown": 1
+    },
+    "byCategory": {
+      "certificate": 4,
+      "code": 32,
+      "key": 14
+    },
+    "byAlgorithm": {
+      "DSA": 2,
+      "ECDSA": 13,
+      "RSA": 32,
+      "SHA-1": 2,
+      "Unknown": 1
+    },
+    "readinessPercent": 0,
+    "needsAction": 50,
+    "filesScanned": 46,
+    "certFiles": 17,
+    "dependencies": 24
+  }
+}

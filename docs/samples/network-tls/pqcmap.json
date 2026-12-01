@@ -1,0 +1,263 @@
+{
+  "tool": "pqcmap",
+  "version": "0.1.0",
+  "name": "network sample: forrest-jones.github.io (TLS)",
+  "generated": "2026-12-01T02:49:05Z",
+  "riskConfig": {
+    "crqcYear": 2035,
+    "shelfLifeYears": 10,
+    "migrationYears": 5
+  },
+  "yearsToCRQC": 8,
+  "findings": [
+    {
+      "ruleId": "NET-TLS-RSA-KEX",
+      "category": "network",
+      "title": "RSA key transport cipher (no forward secrecy; highest harvest-now-decrypt-later exposure): TLS_RSA_WITH_AES_128_GCM_SHA256",
+      "algorithm": "RSA",
+      "primitive": "pke",
+      "location": {
+        "target": "forrest-jones.github.io:443"
+      },
+      "snippet": "RSA key transport cipher (no forward secrecy; highest harvest-now-decrypt-later exposure): TLS_RSA_WITH_AES_128_GCM_SHA256",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures",
+      "standards": [
+        "FIPS-203",
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "cipher": "TLS_RSA_WITH_AES_128_GCM_SHA256",
+        "offeredOnly": "true",
+        "protocol": "tls"
+      },
+      "riskScore": 76,
+      "severity": "high",
+      "moscaGapYears": 6.9,
+      "riskNote": "Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later).",
+      "shelfLifeYears": 10,
+      "fingerprint": "4476bafec96fcf478d1ce7f1"
+    },
+    {
+      "ruleId": "NET-CERT-RSASIGNATURE",
+      "category": "network",
+      "title": "X.509 certificate: Root YR",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 4096,
+      "location": {
+        "target": "forrest-jones.github.io:443"
+      },
+      "snippet": "X.509 certificate: Root YR",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "chainPosition": "2",
+        "format": "TLS",
+        "isCA": "true",
+        "issuer": "CN=ISRG Root X1,O=Internet Security Research Group,C=US",
+        "notAfter": "2032-09-02T23:59:59Z",
+        "notBefore": "2026-05-13T00:00:00Z",
+        "protocol": "tls",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "322064809926559212792997219556942571935",
+        "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "CN=Root YR,O=ISRG,C=US"
+      },
+      "expires": "2032-09-02T23:59:59Z",
+      "riskScore": 60,
+      "severity": "high",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2030 (NIST deprecation).",
+      "shelfLifeYears": 10,
+      "fingerprint": "6a3fc1478cff78c86b47dfd4"
+    },
+    {
+      "ruleId": "NET-CERT-RSASIGNATURE",
+      "category": "network",
+      "title": "X.509 certificate: *.github.io",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "target": "forrest-jones.github.io:443"
+      },
+      "snippet": "X.509 certificate: *.github.io",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "chainPosition": "0",
+        "format": "TLS",
+        "isCA": "false",
+        "issuer": "CN=YR1,O=Let's Encrypt,C=US",
+        "notAfter": "2026-12-29T23:44:45Z",
+        "notBefore": "2026-09-30T23:44:46Z",
+        "protocol": "tls",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "579286019838413647022834942620999884528568",
+        "sha256": "f2f9a159ce50a0a168b3eaeaf2fced5addd49ba38e2bf63248f057a139fc7856",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "CN=*.github.io"
+      },
+      "expires": "2026-12-29T23:44:45Z",
+      "riskScore": 50,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "74c308895e925574ce15d54e"
+    },
+    {
+      "ruleId": "NET-CERT-RSASIGNATURE",
+      "category": "network",
+      "title": "X.509 certificate: YR1",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 2048,
+      "location": {
+        "target": "forrest-jones.github.io:443"
+      },
+      "snippet": "X.509 certificate: YR1",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "chainPosition": "1",
+        "format": "TLS",
+        "isCA": "true",
+        "issuer": "CN=Root YR,O=ISRG,C=US",
+        "notAfter": "2028-09-02T23:59:59Z",
+        "notBefore": "2025-09-03T00:00:00Z",
+        "protocol": "tls",
+        "publicKeyAlgorithm": "RSA",
+        "serial": "215347022474305413497868275612454275662",
+        "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f",
+        "signatureAlgorithm": "SHA256-RSA",
+        "subject": "CN=YR1,O=Let's Encrypt,C=US"
+      },
+      "expires": "2028-09-02T23:59:59Z",
+      "riskScore": 50,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "e3f89ed03bd1565a734f74a6"
+    },
+    {
+      "ruleId": "NET-TLS-HYBRID-PQC",
+      "category": "network",
+      "title": "TLS supports hybrid post-quantum key exchange (X25519MLKEM768)",
+      "algorithm": "X25519MLKEM768",
+      "primitive": "kem",
+      "location": {
+        "target": "forrest-jones.github.io:443"
+      },
+      "snippet": "TLS supports hybrid post-quantum key exchange (X25519MLKEM768)",
+      "confidence": "high",
+      "quantumStatus": "hybrid-pqc",
+      "standards": [
+        "FIPS-203"
+      ],
+      "details": {
+        "hybridGroups": "X25519MLKEM768",
+        "negotiatedCipher": "TLS_AES_128_GCM_SHA256",
+        "negotiatedGroup": "X25519MLKEM768",
+        "negotiatedVersion": "TLS 1.3",
+        "protocol": "tls",
+        "versions": "TLS 1.2, TLS 1.3"
+      },
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "ab83733df28ccee00e635182"
+    }
+  ],
+  "tls": [
+    {
+      "target": "forrest-jones.github.io:443",
+      "versions": [
+        "TLS 1.2",
+        "TLS 1.3"
+      ],
+      "negotiatedVersion": "TLS 1.3",
+      "negotiatedCipher": "TLS_AES_128_GCM_SHA256",
+      "negotiatedGroup": "X25519MLKEM768",
+      "hybridGroups": [
+        "X25519MLKEM768"
+      ],
+      "tls12Ciphers": [
+        "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+        "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256",
+        "TLS_RSA_WITH_AES_128_GCM_SHA256",
+        "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "bySeverity": {
+      "high": 2,
+      "info": 1,
+      "medium": 2
+    },
+    "byStatus": {
+      "hybrid-pqc": 1,
+      "quantum-vulnerable": 4
+    },
+    "byCategory": {
+      "network": 5
+    },
+    "byAlgorithm": {
+      "RSA": 4,
+      "X25519MLKEM768": 1
+    },
+    "readinessPercent": 20,
+    "needsAction": 4,
+    "filesScanned": 0,
+    "certFiles": 0,
+    "dependencies": 0
+  }
+}
