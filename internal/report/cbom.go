@@ -7,9 +7,9 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
 type prop struct {
@@ -119,8 +119,8 @@ func CBOM(r *scan.Result) ([]byte, error) {
 			c = &component{Type: "cryptographic-asset", BomRef: ref, Name: label, CryptoProperties: cp,
 				Evidence:    map[string]any{"occurrences": []occurrence{}},
 				Description: strings.TrimSpace(a.Note),
-				Properties: []prop{{"pqcmap:quantumStatus", string(a.Status)}, {"pqcmap:replacement", a.Replacement},
-					{"pqcmap:standards", strings.Join(a.Standards, ",")}}}
+				Properties: []prop{{"shorline:quantumStatus", string(a.Status)}, {"shorline:replacement", a.Replacement},
+					{"shorline:standards", strings.Join(a.Standards, ",")}}}
 			algs[ref] = c
 			order = append(order, ref)
 		}
@@ -156,9 +156,9 @@ func CBOM(r *scan.Result) ([]byte, error) {
 			lc := &component{Type: "library", BomRef: "lib/" + slug(f.Details["ecosystem"]+"-"+f.Details["package"]+"-"+f.Details["version"]), Name: f.Details["package"], Version: f.Details["version"],
 				Purl:        purl(f.Details["ecosystem"], f.Details["package"], f.Details["version"]),
 				Description: f.Details["note"],
-				Properties:  []prop{{"pqcmap:pqcStatus", f.Algorithm}, {"pqcmap:quantumStatus", string(f.QuantumStatus)}, {"pqcmap:manifest", f.Location.File}}}
+				Properties:  []prop{{"shorline:pqcStatus", f.Algorithm}, {"shorline:quantumStatus", string(f.QuantumStatus)}, {"shorline:manifest", f.Location.File}}}
 			if lc.Version == "" {
-				lc.Properties = append(lc.Properties, prop{"pqcmap:versionUnresolved", "true"})
+				lc.Properties = append(lc.Properties, prop{"shorline:versionUnresolved", "true"})
 			}
 			libs = append(libs, lc)
 			continue
@@ -187,7 +187,7 @@ func CBOM(r *scan.Result) ([]byte, error) {
 				"signatureAlgorithmRef": sigRef, "subjectPublicKeyRef": keyRef, "certificateFormat": "X.509", "certificateExtension": strings.ToLower(f.Details["format"])}}
 			comps = append(comps, &component{Type: "cryptographic-asset", BomRef: "crypto/certificate/" + f.Details["sha256"][:24], Name: f.Title, CryptoProperties: cp,
 				Evidence:   map[string]any{"occurrences": []occurrence{{Location: loc, Line: f.Location.Line}}},
-				Properties: []prop{{"pqcmap:quantumStatus", string(f.QuantumStatus)}, {"pqcmap:riskScore", fmt.Sprint(f.RiskScore)}, {"pqcmap:sha256", f.Details["sha256"]}}})
+				Properties: []prop{{"shorline:quantumStatus", string(f.QuantumStatus)}, {"shorline:riskScore", fmt.Sprint(f.RiskScore)}, {"shorline:sha256", f.Details["sha256"]}}})
 			addOcc(ref, f)
 		case f.Category == model.CatKey || (f.Details["sshKeyType"] != ""):
 			keys++
@@ -202,7 +202,7 @@ func CBOM(r *scan.Result) ([]byte, error) {
 			comps = append(comps, &component{Type: "cryptographic-asset", BomRef: fmt.Sprintf("crypto/key/%s", f.Fingerprint), Name: t + ": " + AlgorithmLabel(f),
 				CryptoProperties: map[string]any{"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": map[string]any{"type": t, "algorithmRef": ref, "size": f.KeySize}},
 				Evidence:         map[string]any{"occurrences": []occurrence{{Location: loc, Line: f.Location.Line}}},
-				Properties:       []prop{{"pqcmap:quantumStatus", string(f.QuantumStatus)}, {"pqcmap:riskScore", fmt.Sprint(f.RiskScore)}}})
+				Properties:       []prop{{"shorline:quantumStatus", string(f.QuantumStatus)}, {"shorline:riskScore", fmt.Sprint(f.RiskScore)}}})
 			addOcc(ref, f)
 		default:
 			addOcc(ref, f)
@@ -222,8 +222,8 @@ func CBOM(r *scan.Result) ([]byte, error) {
 		groups := append([]string{t.NegotiatedGroup}, t.HybridGroups...)
 		comps = append(comps, &component{Type: "cryptographic-asset", BomRef: "crypto/protocol/tls/" + slug(t.Target), Name: "TLS " + t.Target,
 			CryptoProperties: map[string]any{"assetType": "protocol", "protocolProperties": map[string]any{"type": "tls", "version": strings.TrimPrefix(t.NegotiatedVersion, "TLS "), "cipherSuites": suites}},
-			Properties: []prop{{"pqcmap:versions", strings.Join(t.Versions, ",")}, {"pqcmap:keyExchangeGroups", strings.Join(groups, ",")},
-				{"pqcmap:hybridPQC", fmt.Sprint(len(t.HybridGroups) > 0)}}})
+			Properties: []prop{{"shorline:versions", strings.Join(t.Versions, ",")}, {"shorline:keyExchangeGroups", strings.Join(groups, ",")},
+				{"shorline:hybridPQC", fmt.Sprint(len(t.HybridGroups) > 0)}}})
 	}
 	for _, s := range r.SSH {
 		if s.Error != "" {
@@ -232,14 +232,14 @@ func CBOM(r *scan.Result) ([]byte, error) {
 		comps = append(comps, &component{Type: "cryptographic-asset", BomRef: "crypto/protocol/ssh/" + slug(s.Target), Name: "SSH " + s.Target,
 			CryptoProperties: map[string]any{"assetType": "protocol", "protocolProperties": map[string]any{"type": "ssh", "version": "2.0",
 				"cipherSuites": []map[string]any{{"name": "kex", "identifiers": s.Kex}, {"name": "host-key", "identifiers": s.HostKeys}, {"name": "cipher", "identifiers": s.Ciphers}}}},
-			Properties: []prop{{"pqcmap:banner", s.Banner}, {"pqcmap:pqcKex", strings.Join(s.PQCKex, ",")}, {"pqcmap:hybridPQC", fmt.Sprint(len(s.PQCKex) > 0)}}})
+			Properties: []prop{{"shorline:banner", s.Banner}, {"shorline:pqcKex", strings.Join(s.PQCKex, ",")}, {"shorline:hybridPQC", fmt.Sprint(len(s.PQCKex) > 0)}}})
 	}
 	sort.Strings(order)
 	var all []*component
 	for _, ref := range order {
 		c := algs[ref]
-		c.Properties = append(c.Properties, prop{"pqcmap:maxRiskScore", fmt.Sprint(maxRisk[ref])},
-			prop{"pqcmap:occurrenceCount", fmt.Sprint(len(c.Evidence["occurrences"].([]occurrence)))})
+		c.Properties = append(c.Properties, prop{"shorline:maxRiskScore", fmt.Sprint(maxRisk[ref])},
+			prop{"shorline:occurrenceCount", fmt.Sprint(len(c.Evidence["occurrences"].([]occurrence)))})
 		all = append(all, c)
 	}
 	seenRef := map[string]bool{}
@@ -255,13 +255,13 @@ func CBOM(r *scan.Result) ([]byte, error) {
 	}
 	meta := map[string]any{
 		"timestamp": r.Generated,
-		"tools":     map[string]any{"components": []map[string]any{{"type": "application", "name": "pqcmap", "version": r.Version, "externalReferences": []map[string]string{{"type": "vcs", "url": repoURL}}}}},
+		"tools":     map[string]any{"components": []map[string]any{{"type": "application", "name": "Shorline", "version": r.Version, "externalReferences": []map[string]string{{"type": "vcs", "url": repoURL}}}}},
 		"component": map[string]any{"type": "application", "bom-ref": "root", "name": name},
-		"properties": []prop{{"pqcmap:crqcYear", fmt.Sprint(r.Risk.CRQCYear)}, {"pqcmap:shelfLifeYears", fmt.Sprint(r.Risk.ShelfLifeYears)},
-			{"pqcmap:migrationYears", fmt.Sprint(r.Risk.MigrationYears)}, {"pqcmap:readinessPercent", fmt.Sprint(r.Summary.Readiness)}},
+		"properties": []prop{{"shorline:crqcYear", fmt.Sprint(r.Risk.CRQCYear)}, {"shorline:shelfLifeYears", fmt.Sprint(r.Risk.ShelfLifeYears)},
+			{"shorline:migrationYears", fmt.Sprint(r.Risk.MigrationYears)}, {"shorline:readinessPercent", fmt.Sprint(r.Summary.Readiness)}},
 	}
 	for k, v := range r.SourceInfo {
-		meta["properties"] = append(meta["properties"].([]prop), prop{"pqcmap:source:" + k, v})
+		meta["properties"] = append(meta["properties"].([]prop), prop{"shorline:source:" + k, v})
 	}
 	if all == nil {
 		all = []*component{}

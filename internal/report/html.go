@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"html/template"
 
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
 const htmlTmpl = `<!doctype html>
@@ -39,7 +39,7 @@ input,select{background:var(--panel);color:var(--text);border:1px solid var(--li
 </style></head><body><div class="wrap">
 <div class="mut small">POST-QUANTUM CRYPTOGRAPHY READINESS REPORT</div>
 <h1>{{if .R.Name}}{{.R.Name}}{{else}}Scan results{{end}}</h1>
-<div class="mut">Generated {{.Generated}} by <a href="https://github.com/Forrest-Jones/pqcmap">pqcmap</a> v{{.R.Version}}{{range $k, $v := .R.SourceInfo}} · {{$k}}: {{$v}}{{end}}</div>
+<div class="mut">Generated {{.Generated}} by <a href="https://github.com/Forrest-Jones/shorline">Shorline</a> v{{.R.Version}}{{range $k, $v := .R.SourceInfo}} · {{$k}}: {{$v}}{{end}}</div>
 
 <div class="cards">
 <div class="card"><div class="l">Need action</div><div class="n">{{.R.Summary.NeedsAction}}</div><div class="mut small">of {{.R.Summary.Total}} findings</div></div>
@@ -89,8 +89,8 @@ This report assumes X = {{f0 .R.Risk.ShelfLifeYears}} y, Y = {{f0 .R.Risk.Migrat
 <table><tr><th>Standard</th><th>Date</th><th>What it requires</th></tr>{{range .StdList}}<tr><td><a href="{{.URL}}">{{.Title}}</a></td><td>{{.Date}}</td><td class="small">{{.Summary}}</td></tr>{{end}}</table>
 
 <h2>Method and limitations</h2>
-<p class="mut">pqcmap uses pattern-based static analysis of cryptographic API calls in Python, Go, Java/Kotlin, JavaScript/TypeScript, C/C++, C# and Rust; parses PEM/DER/PKCS#12/JKS/SSH key material; reads dependency manifests; and performs ordinary client handshakes against TLS/SSH endpoints you list. It does not follow data flow, so runtime-chosen algorithms and key sizes may appear as unknown and wrapper libraries can hide calls. Test-code and low-confidence findings are down-weighted, not hidden. Use this as the automated first pass of an inventory and have an engineer review it.</p>
-<footer>pqcmap · open source (Apache-2.0) · CycloneDX 1.6 CBOM and SARIF 2.1.0 available alongside this report.</footer>
+<p class="mut">Shorline uses pattern-based static analysis of cryptographic API calls in Python, Go, Java/Kotlin, JavaScript/TypeScript, C/C++, C# and Rust; parses PEM/DER/PKCS#12/JKS/SSH key material; reads dependency manifests; and performs ordinary client handshakes against TLS/SSH endpoints you list. It does not follow data flow, so runtime-chosen algorithms and key sizes may appear as unknown and wrapper libraries can hide calls. Test-code and low-confidence findings are down-weighted, not hidden. Use this as the automated first pass of an inventory and have an engineer review it.</p>
+<footer>Shorline · find the crypto Shor's algorithm will break · open source (Apache-2.0) · CycloneDX 1.6 CBOM and SARIF 2.1.0 available alongside this report.</footer>
 </div>
 <script>
 const q=document.getElementById('q'),sv=document.getElementById('sv');

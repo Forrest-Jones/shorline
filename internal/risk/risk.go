@@ -12,8 +12,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 // Config holds Mosca parameters. All are assumptions the operator should set.

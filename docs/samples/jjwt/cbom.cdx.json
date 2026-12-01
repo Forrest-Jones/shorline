@@ -41,23 +41,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-KEM (FIPS 203) / ML-DSA (FIPS 204) depending on use"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "23"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "2"
         }
       ]
@@ -234,23 +234,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "24"
         }
       ]
@@ -325,23 +325,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "7"
         }
       ]
@@ -482,23 +482,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "18"
         }
       ]
@@ -530,23 +530,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "0"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "0"
         }
       ]
@@ -639,23 +639,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204)"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "10"
         }
       ]
@@ -712,23 +712,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204)"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "4"
         }
       ]
@@ -760,23 +760,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204)"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "0"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "0"
         }
       ]
@@ -817,23 +817,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "54"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "1"
         }
       ]
@@ -878,23 +878,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "2"
         }
       ]
@@ -949,23 +949,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "4"
         }
       ]
@@ -1010,23 +1010,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "2"
         }
       ]
@@ -1081,23 +1081,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "4"
         }
       ]
@@ -1142,23 +1142,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "2"
         }
       ]
@@ -1213,23 +1213,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "4"
         }
       ]
@@ -1484,23 +1484,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "37"
         }
       ]
@@ -1529,23 +1529,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "unknown"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": ""
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": ""
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "0"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "0"
         }
       ]
@@ -1596,23 +1596,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "3"
         }
       ]
@@ -1663,23 +1663,23 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:replacement",
+          "name": "shorline:replacement",
           "value": "Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
         },
         {
-          "name": "pqcmap:standards",
+          "name": "shorline:standards",
           "value": "FIPS-203,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
         },
         {
-          "name": "pqcmap:maxRiskScore",
+          "name": "shorline:maxRiskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:occurrenceCount",
+          "name": "shorline:occurrenceCount",
           "value": "3"
         }
       ]
@@ -1706,11 +1706,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1737,11 +1737,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1768,11 +1768,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1799,11 +1799,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1830,11 +1830,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1861,11 +1861,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1910,15 +1910,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "d9d4c23890f9493481e277e198ded4f25a81cd4c90d5c04be346b67330ac5866"
         }
       ]
@@ -1945,11 +1945,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -1976,11 +1976,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -2025,15 +2025,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "9286eeebcb90a521ebe0568cc5c08799682e72e28afea90e77fd0471dda7e1d8"
         }
       ]
@@ -2060,11 +2060,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -2091,11 +2091,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "45"
         }
       ]
@@ -2140,15 +2140,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "85055dd9ac46ab52063ac8bb5696d6d23034771d9ead4990859483c0a3dc1087"
         }
       ]
@@ -2193,15 +2193,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "d352cd107b20cf3a62ffcfeaaa02039b91433cb6b4d36d347244689520d78368"
         }
       ]
@@ -2246,15 +2246,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "69d677f41940e0e12925dfa912170723ffd6470386b9cfe02ca092dee2b81c8a"
         }
       ]
@@ -2299,15 +2299,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "515971143f2dccfaa367c4c0d05bc64dfde3307252c84ad9c15f074018d654ca"
         }
       ]
@@ -2352,15 +2352,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "a544f0c3b4c3867cc9f2e573ad5c8abbd060fc21dfc2ffdd74e9a7f331e3028f"
         }
       ]
@@ -2405,15 +2405,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "6309710a8e7851f12e535648ef25715dd9366850107f6818ed3d705722ea3639"
         }
       ]
@@ -2458,15 +2458,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "cf9dffe1d9a3b6a6f5ca20764ecd6b07f1897ab212aafd1f92fe1eed322c2278"
         }
       ]
@@ -2511,15 +2511,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "2ad087c1362f436e0ffd628993b2276e969b056ddb4df8554c5a5ebac87bab73"
         }
       ]
@@ -2564,15 +2564,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "215696f367040c33c73d776486b2949065c863aadb624192069c57b40d7d1e21"
         }
       ]
@@ -2617,15 +2617,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "5a0ba0a1d26a8b1cac95ed01e9163ee579efd5b627916f12f8f14867e541d134"
         }
       ]
@@ -2670,15 +2670,15 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "39"
         },
         {
-          "name": "pqcmap:sha256",
+          "name": "shorline:sha256",
           "value": "bfec39bc26b32d278e44b9bb33ad249266c37f6fac778e374cc36847c4c1dd8a"
         }
       ]
@@ -2705,11 +2705,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2736,11 +2736,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2767,11 +2767,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2798,11 +2798,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2829,11 +2829,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2860,11 +2860,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2891,11 +2891,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2922,11 +2922,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2953,11 +2953,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -2984,11 +2984,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3015,11 +3015,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3046,11 +3046,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3077,11 +3077,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3108,11 +3108,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3139,11 +3139,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3170,11 +3170,11 @@
       },
       "properties": [
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:riskScore",
+          "name": "shorline:riskScore",
           "value": "27"
         }
       ]
@@ -3188,15 +3188,15 @@
       "description": "Classical JOSE algorithms.",
       "properties": [
         {
-          "name": "pqcmap:pqcStatus",
+          "name": "shorline:pqcStatus",
           "value": "LIB-CLASSICAL"
         },
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:manifest",
+          "name": "shorline:manifest",
           "value": "bom/pom.xml"
         }
       ]
@@ -3210,15 +3210,15 @@
       "description": "Classical JOSE algorithms.",
       "properties": [
         {
-          "name": "pqcmap:pqcStatus",
+          "name": "shorline:pqcStatus",
           "value": "LIB-CLASSICAL"
         },
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:manifest",
+          "name": "shorline:manifest",
           "value": "bom/pom.xml"
         }
       ]
@@ -3231,19 +3231,19 @@
       "description": "Classical JOSE algorithms.",
       "properties": [
         {
-          "name": "pqcmap:pqcStatus",
+          "name": "shorline:pqcStatus",
           "value": "LIB-CLASSICAL"
         },
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:manifest",
+          "name": "shorline:manifest",
           "value": "extensions/gson/pom.xml"
         },
         {
-          "name": "pqcmap:versionUnresolved",
+          "name": "shorline:versionUnresolved",
           "value": "true"
         }
       ]
@@ -3257,15 +3257,15 @@
       "description": "Classical JOSE algorithms.",
       "properties": [
         {
-          "name": "pqcmap:pqcStatus",
+          "name": "shorline:pqcStatus",
           "value": "LIB-CLASSICAL"
         },
         {
-          "name": "pqcmap:quantumStatus",
+          "name": "shorline:quantumStatus",
           "value": "quantum-vulnerable"
         },
         {
-          "name": "pqcmap:manifest",
+          "name": "shorline:manifest",
           "value": "pom.xml"
         }
       ]
@@ -3361,48 +3361,48 @@
     },
     "properties": [
       {
-        "name": "pqcmap:crqcYear",
+        "name": "shorline:crqcYear",
         "value": "2035"
       },
       {
-        "name": "pqcmap:shelfLifeYears",
+        "name": "shorline:shelfLifeYears",
         "value": "10"
       },
       {
-        "name": "pqcmap:migrationYears",
+        "name": "shorline:migrationYears",
         "value": "5"
       },
       {
-        "name": "pqcmap:readinessPercent",
+        "name": "shorline:readinessPercent",
         "value": "0"
       },
       {
-        "name": "pqcmap:source:repository",
+        "name": "shorline:source:repository",
         "value": "https://github.com/jwtk/jjwt"
       },
       {
-        "name": "pqcmap:source:commit",
+        "name": "shorline:source:commit",
         "value": "fb71496164c71442d08adec4571d9616ed5e1b8d"
       }
     ],
-    "timestamp": "2026-12-01T02:49:03Z",
+    "timestamp": "2026-12-01T02:59:50Z",
     "tools": {
       "components": [
         {
           "externalReferences": [
             {
               "type": "vcs",
-              "url": "https://github.com/Forrest-Jones/pqcmap"
+              "url": "https://github.com/Forrest-Jones/shorline"
             }
           ],
-          "name": "pqcmap",
+          "name": "Shorline",
           "type": "application",
           "version": "0.1.0"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:62ffd032-c06a-4709-b38d-2a984146c6d2",
+  "serialNumber": "urn:uuid:4b8eff9b-65b1-4ef0-bb5b-11a27f51af4a",
   "specVersion": "1.6",
   "version": 1
 }

@@ -7,12 +7,12 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
-const repoURL = "https://github.com/Forrest-Jones/pqcmap"
+const repoURL = "https://github.com/Forrest-Jones/shorline"
 
 func level(sev string) string {
 	switch sev {
@@ -87,7 +87,7 @@ func SARIF(r *scan.Result) ([]byte, error) {
 			"ruleId": id, "level": level(f.Severity), "message": msg{Text: text},
 			"locations": []any{map[string]any{"physicalLocation": map[string]any{
 				"artifactLocation": map[string]any{"uri": f.Location.File, "uriBaseId": "%SRCROOT%"}, "region": region}}},
-			"partialFingerprints": map[string]string{"pqcmapFingerprint/v1": f.Fingerprint},
+			"partialFingerprints": map[string]string{"shorlineFingerprint/v1": f.Fingerprint},
 			"properties":          map[string]any{"algorithm": a.Name, "keySize": f.KeySize, "quantumStatus": f.QuantumStatus, "riskScore": f.RiskScore, "category": f.Category, "library": f.Library, "confidence": f.Confidence},
 		})
 	}
@@ -111,7 +111,7 @@ func SARIF(r *scan.Result) ([]byte, error) {
 		"$schema": "https://json.schemastore.org/sarif-2.1.0.json",
 		"version": "2.1.0",
 		"runs": []any{map[string]any{
-			"tool":       map[string]any{"driver": map[string]any{"name": "pqcmap", "version": r.Version, "semanticVersion": r.Version, "informationUri": repoURL, "rules": rl}},
+			"tool":       map[string]any{"driver": map[string]any{"name": "Shorline", "version": r.Version, "semanticVersion": r.Version, "informationUri": repoURL, "rules": rl}},
 			"results":    results,
 			"properties": map[string]any{"crqcYear": r.Risk.CRQCYear, "shelfLifeYears": r.Risk.ShelfLifeYears, "migrationYears": r.Risk.MigrationYears},
 		}},

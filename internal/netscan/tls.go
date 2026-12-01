@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/certscan"
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/certscan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 // TLSResult summarizes a TLS endpoint (also used for the CBOM protocol asset).

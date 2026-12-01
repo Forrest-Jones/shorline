@@ -1,4 +1,4 @@
-// Package kb is pqcmap's cryptographic knowledge base: how each algorithm
+// Package kb is shorline's cryptographic knowledge base: how each algorithm
 // fares against a CRQC, what NIST says replaces it, and which standards apply.
 // Sources are listed in docs/STANDARDS.md; every date here is cited there.
 package kb
@@ -6,7 +6,7 @@ package kb
 import (
 	"strings"
 
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 // Algorithm describes one algorithm family.

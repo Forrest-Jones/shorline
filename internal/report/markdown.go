@@ -6,9 +6,9 @@ import (
 	"strings"
 	"text/template"
 
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
 var funcs = map[string]any{
@@ -58,7 +58,7 @@ var funcs = map[string]any{
 
 const mdTmpl = `# Post-Quantum Cryptography Readiness Report{{if .R.Name}}: {{.R.Name}}{{end}}
 
-Generated {{.Generated}} by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v{{.R.Version}}.
+Generated {{.Generated}} by [Shorline](https://github.com/Forrest-Jones/shorline) v{{.R.Version}}.
 {{- range $k, $v := .R.SourceInfo}}
 - **{{$k}}:** {{$v}}
 {{- end}}
@@ -73,7 +73,7 @@ Generated {{.Generated}} by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v{
 | Source files / key & cert files / dependencies scanned | {{.R.Summary.FilesScanned}} / {{.R.Summary.CertFiles}} / {{.R.Summary.Dependencies}} |
 | Quantum-vulnerable certificates valid past 2030 | {{.CertsPast30}} |
 
-**Risk model (Mosca's inequality).** Data protected today by quantum-vulnerable key establishment is at risk when *shelf life (X) + migration time (Y) > time to a cryptanalytically relevant quantum computer (Z)*. This report assumes X = {{f0 .R.Risk.ShelfLifeYears}} years, Y = {{f0 .R.Risk.MigrationYears}} years, CRQC in {{.R.Risk.CRQCYear}} (Z = {{f1 .R.YearsToCRQC}} years). These are planning assumptions, not predictions; set them in ` + "`.pqcmap.yml`" + `.
+**Risk model (Mosca's inequality).** Data protected today by quantum-vulnerable key establishment is at risk when *shelf life (X) + migration time (Y) > time to a cryptanalytically relevant quantum computer (Z)*. This report assumes X = {{f0 .R.Risk.ShelfLifeYears}} years, Y = {{f0 .R.Risk.MigrationYears}} years, CRQC in {{.R.Risk.CRQCYear}} (Z = {{f1 .R.YearsToCRQC}} years). These are planning assumptions, not predictions; set them in ` + "`.shorline.yml`" + `.
 
 ## Regulatory timeline
 
@@ -141,7 +141,7 @@ Generated {{.Generated}} by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v{
 {{end}}
 ## Method and limitations
 
-pqcmap uses pattern-based static analysis of crypto API calls, parses certificate/key files, reads dependency manifests, and performs standard client handshakes against endpoints you list. It does not follow data flow, so key sizes and algorithms chosen at runtime may show as "unknown", and wrapper libraries may hide calls. Findings marked *test* or low confidence are down-weighted, not removed. Treat this report as the automated first pass of an inventory, to be reviewed by an engineer.
+Shorline uses pattern-based static analysis of crypto API calls, parses certificate/key files, reads dependency manifests, and performs standard client handshakes against endpoints you list. It does not follow data flow, so key sizes and algorithms chosen at runtime may show as "unknown", and wrapper libraries may hide calls. Findings marked *test* or low confidence are down-weighted, not removed. Treat this report as the automated first pass of an inventory, to be reviewed by an engineer.
 `
 
 // Markdown renders the executive report.

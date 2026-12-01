@@ -1,4 +1,4 @@
-// Package model defines the finding types shared by every pqcmap scanner.
+// Package model defines the finding types shared by every shorline scanner.
 package model
 
 import (

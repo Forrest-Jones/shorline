@@ -27,7 +27,7 @@
             "text": "Private key (PKCS#8): RSA (1024-bit). Risk 91/100 (critical). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "721fda7b5f96a798451d0ab5"
+            "shorlineFingerprint/v1": "721fda7b5f96a798451d0ab5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -60,7 +60,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2c0aefdb1ba0449e70f4d4a4"
+            "shorlineFingerprint/v1": "2c0aefdb1ba0449e70f4d4a4"
           },
           "properties": {
             "algorithm": "RSA",
@@ -93,7 +93,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "bf11ba3bc25066fbd08e7af3"
+            "shorlineFingerprint/v1": "bf11ba3bc25066fbd08e7af3"
           },
           "properties": {
             "algorithm": "RSA",
@@ -127,7 +127,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2f55b0b56f4a483e8622cab8"
+            "shorlineFingerprint/v1": "2f55b0b56f4a483e8622cab8"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -161,7 +161,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "39ddadf762e46d3bd379bfe9"
+            "shorlineFingerprint/v1": "39ddadf762e46d3bd379bfe9"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -195,7 +195,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d80e220dfa134e5d94b105dc"
+            "shorlineFingerprint/v1": "d80e220dfa134e5d94b105dc"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -229,7 +229,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8cb733d9e041f5beef765d2c"
+            "shorlineFingerprint/v1": "8cb733d9e041f5beef765d2c"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -263,7 +263,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c7511e3fce71b1db0c85ef14"
+            "shorlineFingerprint/v1": "c7511e3fce71b1db0c85ef14"
           },
           "properties": {
             "algorithm": "X25519",
@@ -297,7 +297,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "13d37a26901a1bbb8ada340a"
+            "shorlineFingerprint/v1": "13d37a26901a1bbb8ada340a"
           },
           "properties": {
             "algorithm": "X25519",
@@ -331,7 +331,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "1622915aea625a96e542988f"
+            "shorlineFingerprint/v1": "1622915aea625a96e542988f"
           },
           "properties": {
             "algorithm": "X25519",
@@ -365,7 +365,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "aa97c74d7b899d1add03caae"
+            "shorlineFingerprint/v1": "aa97c74d7b899d1add03caae"
           },
           "properties": {
             "algorithm": "X25519",
@@ -399,7 +399,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "59f0a58c058972f462bbbace"
+            "shorlineFingerprint/v1": "59f0a58c058972f462bbbace"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -433,7 +433,7 @@
             "text": "Key agreement (ring): ECDH. Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0e84c1f06194fac3847cb645"
+            "shorlineFingerprint/v1": "0e84c1f06194fac3847cb645"
           },
           "properties": {
             "algorithm": "ECDH",
@@ -466,7 +466,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f14d12c6dc23ecaa3bd669e1"
+            "shorlineFingerprint/v1": "f14d12c6dc23ecaa3bd669e1"
           },
           "properties": {
             "algorithm": "RSA",
@@ -499,7 +499,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0d5e4092b0a10d1a4ea7cc0e"
+            "shorlineFingerprint/v1": "0d5e4092b0a10d1a4ea7cc0e"
           },
           "properties": {
             "algorithm": "RSA",
@@ -532,7 +532,7 @@
             "text": "Public key: RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "12db0887ebe709db3a3ec539"
+            "shorlineFingerprint/v1": "12db0887ebe709db3a3ec539"
           },
           "properties": {
             "algorithm": "RSA",
@@ -565,7 +565,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "7c864c3673d9bd4e0dfe80ba"
+            "shorlineFingerprint/v1": "7c864c3673d9bd4e0dfe80ba"
           },
           "properties": {
             "algorithm": "RSA",
@@ -598,7 +598,7 @@
             "text": "Public key: RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "9340f37eff0097b1f393fa4c"
+            "shorlineFingerprint/v1": "9340f37eff0097b1f393fa4c"
           },
           "properties": {
             "algorithm": "RSA",
@@ -631,7 +631,7 @@
             "text": "Private key (PKCS#8): RSA (2048-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "44830c47a955289e30f93a5f"
+            "shorlineFingerprint/v1": "44830c47a955289e30f93a5f"
           },
           "properties": {
             "algorithm": "RSA",
@@ -664,7 +664,7 @@
             "text": "Private key (PKCS#8): RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e0343f8a0c94bbd049265237"
+            "shorlineFingerprint/v1": "e0343f8a0c94bbd049265237"
           },
           "properties": {
             "algorithm": "RSA",
@@ -697,7 +697,7 @@
             "text": "Private key (PKCS#8): RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "70593efb65c0892224bebbe5"
+            "shorlineFingerprint/v1": "70593efb65c0892224bebbe5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -730,7 +730,7 @@
             "text": "Public key: RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0fb0f6664e59e71f43b32b48"
+            "shorlineFingerprint/v1": "0fb0f6664e59e71f43b32b48"
           },
           "properties": {
             "algorithm": "RSA",
@@ -763,7 +763,7 @@
             "text": "Private key (PKCS#8): RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "7391b7c641cf04c8ad788ec5"
+            "shorlineFingerprint/v1": "7391b7c641cf04c8ad788ec5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -796,7 +796,7 @@
             "text": "Public key: RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "5b5298c43577a741fa4f4d88"
+            "shorlineFingerprint/v1": "5b5298c43577a741fa4f4d88"
           },
           "properties": {
             "algorithm": "RSA",
@@ -829,7 +829,7 @@
             "text": "Private key (PKCS#8): RSA (3072-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3128c3163fdaa30bf81730ea"
+            "shorlineFingerprint/v1": "3128c3163fdaa30bf81730ea"
           },
           "properties": {
             "algorithm": "RSA",
@@ -862,7 +862,7 @@
             "text": "Private key (PKCS#8): RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0bb50de8572943e32b64aa9a"
+            "shorlineFingerprint/v1": "0bb50de8572943e32b64aa9a"
           },
           "properties": {
             "algorithm": "RSA",
@@ -895,7 +895,7 @@
             "text": "Private key (PKCS#8): RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2401abcd63440b25488879df"
+            "shorlineFingerprint/v1": "2401abcd63440b25488879df"
           },
           "properties": {
             "algorithm": "RSA",
@@ -928,7 +928,7 @@
             "text": "Public key: RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "4cb3ed33185613084b11c65c"
+            "shorlineFingerprint/v1": "4cb3ed33185613084b11c65c"
           },
           "properties": {
             "algorithm": "RSA",
@@ -961,7 +961,7 @@
             "text": "Private key (PKCS#8): RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f5e6cedd8292195afae80f17"
+            "shorlineFingerprint/v1": "f5e6cedd8292195afae80f17"
           },
           "properties": {
             "algorithm": "RSA",
@@ -994,7 +994,7 @@
             "text": "Public key: RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "32e74127d7ff543e92c667bc"
+            "shorlineFingerprint/v1": "32e74127d7ff543e92c667bc"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1027,7 +1027,7 @@
             "text": "Private key (PKCS#8): RSA (4096-bit). Risk 76/100 (high). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0dd09385dbaa67aa80da0839"
+            "shorlineFingerprint/v1": "0dd09385dbaa67aa80da0839"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1060,7 +1060,7 @@
             "text": "X.509 certificate: Amazon Root CA 1: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a58f89cb1ada6806f12f457f"
+            "shorlineFingerprint/v1": "a58f89cb1ada6806f12f457f"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1093,7 +1093,7 @@
             "text": "X.509 certificate: DigiCert Global Root G2: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "15422c79a18a6a48bea534ce"
+            "shorlineFingerprint/v1": "15422c79a18a6a48bea534ce"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1126,7 +1126,7 @@
             "text": "X.509 certificate: Sectigo Public Server Authentication CA DV E36: ECDSA (256-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8aa4966b5e4d9e0602de434c"
+            "shorlineFingerprint/v1": "8aa4966b5e4d9e0602de434c"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1159,7 +1159,7 @@
             "text": "X.509 certificate: Sectigo Public Server Authentication Root E46: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "9fbce5448a84c1dab27d61d8"
+            "shorlineFingerprint/v1": "9fbce5448a84c1dab27d61d8"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1192,7 +1192,7 @@
             "text": "X.509 certificate: Sectigo Public Server Authentication Root E46: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e0f1acdb75d48fbd75c14e35"
+            "shorlineFingerprint/v1": "e0f1acdb75d48fbd75c14e35"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1225,7 +1225,7 @@
             "text": "X.509 certificate: ponytown ECDSA p256 CA: ECDSA (256-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "6e9e4cbe76aaef05d893b330"
+            "shorlineFingerprint/v1": "6e9e4cbe76aaef05d893b330"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1258,7 +1258,7 @@
             "text": "X.509 certificate: ponytown client: ECDSA (256-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8a8f38ab4d5cf0a3bed9940a"
+            "shorlineFingerprint/v1": "8a8f38ab4d5cf0a3bed9940a"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1291,7 +1291,7 @@
             "text": "X.509 certificate: testserver.com: ECDSA (256-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "fde8653d67637f9190a43522"
+            "shorlineFingerprint/v1": "fde8653d67637f9190a43522"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1324,7 +1324,7 @@
             "text": "X.509 certificate: ponytown ECDSA p256 level 2 intermediate: ECDSA (256-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "6ef48db800e9cd020f88e0b4"
+            "shorlineFingerprint/v1": "6ef48db800e9cd020f88e0b4"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1357,7 +1357,7 @@
             "text": "X.509 certificate: ponytown ECDSA p384 CA: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d791d8cc4d82f07be92cd140"
+            "shorlineFingerprint/v1": "d791d8cc4d82f07be92cd140"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1390,7 +1390,7 @@
             "text": "X.509 certificate: ponytown client: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a59631c6f61692c432a9251e"
+            "shorlineFingerprint/v1": "a59631c6f61692c432a9251e"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1423,7 +1423,7 @@
             "text": "X.509 certificate: testserver.com: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "24f51c3c4771273522b65c9a"
+            "shorlineFingerprint/v1": "24f51c3c4771273522b65c9a"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1456,7 +1456,7 @@
             "text": "X.509 certificate: ponytown ECDSA p384 level 2 intermediate: ECDSA (384-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "90e71ec74c892a3f39876700"
+            "shorlineFingerprint/v1": "90e71ec74c892a3f39876700"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1489,7 +1489,7 @@
             "text": "X.509 certificate: ponytown ECDSA p521 CA: ECDSA (521-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "87646ca0999c6fb1c0fa3970"
+            "shorlineFingerprint/v1": "87646ca0999c6fb1c0fa3970"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1522,7 +1522,7 @@
             "text": "X.509 certificate: ponytown client: ECDSA (521-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "af4acda41ddfcfe8dc1190c1"
+            "shorlineFingerprint/v1": "af4acda41ddfcfe8dc1190c1"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1555,7 +1555,7 @@
             "text": "X.509 certificate: testserver.com: ECDSA (521-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "bef611dd6dafaf1b970776ad"
+            "shorlineFingerprint/v1": "bef611dd6dafaf1b970776ad"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1588,7 +1588,7 @@
             "text": "X.509 certificate: ponytown ECDSA p521 level 2 intermediate: ECDSA (521-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "92a41d13ba6e4abbeb0fd927"
+            "shorlineFingerprint/v1": "92a41d13ba6e4abbeb0fd927"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -1621,7 +1621,7 @@
             "text": "X.509 certificate: ponytown EdDSA CA: EdDSA (255-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f7225a1bfd8b1c8fa604e65b"
+            "shorlineFingerprint/v1": "f7225a1bfd8b1c8fa604e65b"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -1654,7 +1654,7 @@
             "text": "X.509 certificate: ponytown client: EdDSA (255-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "aed2a3cccae29e07d8aa1b82"
+            "shorlineFingerprint/v1": "aed2a3cccae29e07d8aa1b82"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -1687,7 +1687,7 @@
             "text": "X.509 certificate: testserver.com: EdDSA (255-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f57e647eb009b280bd206db3"
+            "shorlineFingerprint/v1": "f57e647eb009b280bd206db3"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -1720,7 +1720,7 @@
             "text": "X.509 certificate: ponytown EdDSA level 2 intermediate: EdDSA (255-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "be2e3ab82af1770336da3c0b"
+            "shorlineFingerprint/v1": "be2e3ab82af1770336da3c0b"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -1753,7 +1753,7 @@
             "text": "X.509 certificate: ponytown RSA 2048 CA: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "5820ce19a6210e2f686dec06"
+            "shorlineFingerprint/v1": "5820ce19a6210e2f686dec06"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1786,7 +1786,7 @@
             "text": "X.509 certificate: ponytown client: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "fb5f9eba74a9cc0ff8d85c52"
+            "shorlineFingerprint/v1": "fb5f9eba74a9cc0ff8d85c52"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1819,7 +1819,7 @@
             "text": "X.509 certificate: testserver.com: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f480221a35f5e4e041b78e75"
+            "shorlineFingerprint/v1": "f480221a35f5e4e041b78e75"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1852,7 +1852,7 @@
             "text": "X.509 certificate: ponytown RSA 2048 level 2 intermediate: RSA (2048-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "169daf5956ca87dbe7ca8bc4"
+            "shorlineFingerprint/v1": "169daf5956ca87dbe7ca8bc4"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1885,7 +1885,7 @@
             "text": "X.509 certificate: ponytown RSA 3072 CA: RSA (3072-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "4733a32c5165cf1d808a696a"
+            "shorlineFingerprint/v1": "4733a32c5165cf1d808a696a"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1918,7 +1918,7 @@
             "text": "X.509 certificate: ponytown client: RSA (3072-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "b99531ca1dc776287175ed58"
+            "shorlineFingerprint/v1": "b99531ca1dc776287175ed58"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1951,7 +1951,7 @@
             "text": "X.509 certificate: testserver.com: RSA (3072-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "1f03f9e8804d1ebb407f4173"
+            "shorlineFingerprint/v1": "1f03f9e8804d1ebb407f4173"
           },
           "properties": {
             "algorithm": "RSA",
@@ -1984,7 +1984,7 @@
             "text": "X.509 certificate: ponytown RSA 3072 level 2 intermediate: RSA (3072-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0a993e7624ac828bfa1dbebb"
+            "shorlineFingerprint/v1": "0a993e7624ac828bfa1dbebb"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2017,7 +2017,7 @@
             "text": "X.509 certificate: ponytown RSA 4096 CA: RSA (4096-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ece959a91c5279a22f1f3760"
+            "shorlineFingerprint/v1": "ece959a91c5279a22f1f3760"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2050,7 +2050,7 @@
             "text": "X.509 certificate: ponytown client: RSA (4096-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "73e8de45c8a408a44073eb92"
+            "shorlineFingerprint/v1": "73e8de45c8a408a44073eb92"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2083,7 +2083,7 @@
             "text": "X.509 certificate: testserver.com: RSA (4096-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e21db6fdad08d27c4711bdd5"
+            "shorlineFingerprint/v1": "e21db6fdad08d27c4711bdd5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2116,7 +2116,7 @@
             "text": "X.509 certificate: ponytown RSA 4096 level 2 intermediate: RSA (4096-bit). Risk 65/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2035, when NIST disallows quantum-vulnerable signatures. Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ccf6a7b5bdd23364f517127e"
+            "shorlineFingerprint/v1": "ccf6a7b5bdd23364f517127e"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2149,7 +2149,7 @@
             "text": "X.509 certificate: O=bogo-rsa1024: RSA (1024-bit). Risk 60/100 (high). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Key size is below 112-bit classical strength (already disallowed by SP 800-131A). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "16dc6ba8fe9183176c89b05d"
+            "shorlineFingerprint/v1": "16dc6ba8fe9183176c89b05d"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2182,7 +2182,7 @@
             "text": "X.509 certificate: DigiCert Global G2 TLS RSA SHA256 2020 CA1: RSA (2048-bit). Risk 55/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2030 (NIST deprecation). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "32686b7c7eb3b27a4f7ddef8"
+            "shorlineFingerprint/v1": "32686b7c7eb3b27a4f7ddef8"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2215,7 +2215,7 @@
             "text": "X.509 certificate: DigiCert Global G2 TLS RSA SHA256 2020 CA1: RSA (2048-bit). Risk 55/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2030 (NIST deprecation). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "07c58266548d80f586926f29"
+            "shorlineFingerprint/v1": "07c58266548d80f586926f29"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2248,7 +2248,7 @@
             "text": "Certificate signed with SHA1-RSA: SHA-1. Risk 50/100 (medium). Broken for collision resistance today; acceptable only for non-security checksums. Verify usage. Replace with: SHA-384/SHA-512 (CNSA 2.0) or SHA-256"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "439456b00f3bd41dc3bff001"
+            "shorlineFingerprint/v1": "439456b00f3bd41dc3bff001"
           },
           "properties": {
             "algorithm": "SHA-1",
@@ -2281,7 +2281,7 @@
             "text": "X.509 certificate: O=bogo: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "24169b08875c0eb9931286ca"
+            "shorlineFingerprint/v1": "24169b08875c0eb9931286ca"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2314,7 +2314,7 @@
             "text": "X.509 certificate: O=bogo-p256: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e7e6821a486a8b3ed7fb61fe"
+            "shorlineFingerprint/v1": "e7e6821a486a8b3ed7fb61fe"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2347,7 +2347,7 @@
             "text": "Private key (PKCS#8): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3465365bc3044030dd451b6c"
+            "shorlineFingerprint/v1": "3465365bc3044030dd451b6c"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2380,7 +2380,7 @@
             "text": "X.509 certificate: O=bogo-p384: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "1daaeb2d46890f22dbb659e3"
+            "shorlineFingerprint/v1": "1daaeb2d46890f22dbb659e3"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2413,7 +2413,7 @@
             "text": "Private key (PKCS#8): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "221bd5b92f3bdca8e2909d26"
+            "shorlineFingerprint/v1": "221bd5b92f3bdca8e2909d26"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2446,7 +2446,7 @@
             "text": "X.509 certificate: O=bogo-chain: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a06112cb12129961447b0ae5"
+            "shorlineFingerprint/v1": "a06112cb12129961447b0ae5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2479,7 +2479,7 @@
             "text": "X.509 certificate: O=Internet Widgits Pty Ltd,ST=Some-State,C=AU: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d82510e7999b56db85e4a165"
+            "shorlineFingerprint/v1": "d82510e7999b56db85e4a165"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2513,7 +2513,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "882272eb71ec055fb9c5d404"
+            "shorlineFingerprint/v1": "882272eb71ec055fb9c5d404"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2547,7 +2547,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "82c9de70fc7956cc7a5e1d3f"
+            "shorlineFingerprint/v1": "82c9de70fc7956cc7a5e1d3f"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2581,7 +2581,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ac999184ff83e1d51cf4858c"
+            "shorlineFingerprint/v1": "ac999184ff83e1d51cf4858c"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2615,7 +2615,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "bc835d3f8b1975b14569d550"
+            "shorlineFingerprint/v1": "bc835d3f8b1975b14569d550"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2649,7 +2649,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d822f3df304a311ff9208470"
+            "shorlineFingerprint/v1": "d822f3df304a311ff9208470"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2683,7 +2683,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "4ec376aba22cea48854fdab4"
+            "shorlineFingerprint/v1": "4ec376aba22cea48854fdab4"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2717,7 +2717,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8c5a56082de03298458568a6"
+            "shorlineFingerprint/v1": "8c5a56082de03298458568a6"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2751,7 +2751,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "4f7e6e5017517eb6d6b36bf8"
+            "shorlineFingerprint/v1": "4f7e6e5017517eb6d6b36bf8"
           },
           "properties": {
             "algorithm": "RSA",
@@ -2785,7 +2785,7 @@
             "text": "ECDSA (ring): ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "af362d61fc6885c5ab9754e4"
+            "shorlineFingerprint/v1": "af362d61fc6885c5ab9754e4"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2819,7 +2819,7 @@
             "text": "ECDSA (ring): ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c07c468a8172c9f3649a29ff"
+            "shorlineFingerprint/v1": "c07c468a8172c9f3649a29ff"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2853,7 +2853,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "86b53612c4fd936e4801896d"
+            "shorlineFingerprint/v1": "86b53612c4fd936e4801896d"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2887,7 +2887,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ef5751abec62e032cf53896a"
+            "shorlineFingerprint/v1": "ef5751abec62e032cf53896a"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2921,7 +2921,7 @@
             "text": "Ed25519: EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "9bc6d0e54a1e5c357b3f6931"
+            "shorlineFingerprint/v1": "9bc6d0e54a1e5c357b3f6931"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -2955,7 +2955,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "635d2a5dfd2324cdf27ce977"
+            "shorlineFingerprint/v1": "635d2a5dfd2324cdf27ce977"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -2989,7 +2989,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "b71dd45ad884e7ba270ffcbc"
+            "shorlineFingerprint/v1": "b71dd45ad884e7ba270ffcbc"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3023,7 +3023,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "6db8c157114a41da29484c0e"
+            "shorlineFingerprint/v1": "6db8c157114a41da29484c0e"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3057,7 +3057,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "68e74c0aef87b1e62f72250d"
+            "shorlineFingerprint/v1": "68e74c0aef87b1e62f72250d"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3091,7 +3091,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "901004cffb29efbbc7166bfc"
+            "shorlineFingerprint/v1": "901004cffb29efbbc7166bfc"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3125,7 +3125,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "952232018d509b6c7b2f2278"
+            "shorlineFingerprint/v1": "952232018d509b6c7b2f2278"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3159,7 +3159,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c50c52dfc938db4810e77387"
+            "shorlineFingerprint/v1": "c50c52dfc938db4810e77387"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3193,7 +3193,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0e24b879de75fcb9f7ec7f71"
+            "shorlineFingerprint/v1": "0e24b879de75fcb9f7ec7f71"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3227,7 +3227,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "6befa1e9c07a0d4b80b4fd81"
+            "shorlineFingerprint/v1": "6befa1e9c07a0d4b80b4fd81"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3261,7 +3261,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c50c52dfc938db4810e77387"
+            "shorlineFingerprint/v1": "c50c52dfc938db4810e77387"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3295,7 +3295,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0e24b879de75fcb9f7ec7f71"
+            "shorlineFingerprint/v1": "0e24b879de75fcb9f7ec7f71"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3329,7 +3329,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "6befa1e9c07a0d4b80b4fd81"
+            "shorlineFingerprint/v1": "6befa1e9c07a0d4b80b4fd81"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3363,7 +3363,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a7e41c9978307e4626f2f3a9"
+            "shorlineFingerprint/v1": "a7e41c9978307e4626f2f3a9"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3397,7 +3397,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "bdbd5859ee6d47e92efcde77"
+            "shorlineFingerprint/v1": "bdbd5859ee6d47e92efcde77"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3431,7 +3431,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2e36771657160f8373d2b031"
+            "shorlineFingerprint/v1": "2e36771657160f8373d2b031"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3465,7 +3465,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "44b734f56291fb47fb83f872"
+            "shorlineFingerprint/v1": "44b734f56291fb47fb83f872"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3499,7 +3499,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "b9e4e80712cd7c0e6b1ccec7"
+            "shorlineFingerprint/v1": "b9e4e80712cd7c0e6b1ccec7"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3533,7 +3533,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d55152a07060be457d926513"
+            "shorlineFingerprint/v1": "d55152a07060be457d926513"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3567,7 +3567,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8ef5d584c5dd69b1fdbc5e2b"
+            "shorlineFingerprint/v1": "8ef5d584c5dd69b1fdbc5e2b"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3601,7 +3601,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0c4529e8d4a520d87b56335f"
+            "shorlineFingerprint/v1": "0c4529e8d4a520d87b56335f"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3635,7 +3635,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "dc22357b80bbc3a9babfc3a7"
+            "shorlineFingerprint/v1": "dc22357b80bbc3a9babfc3a7"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3669,7 +3669,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "7beb3f522b49d21780947c0a"
+            "shorlineFingerprint/v1": "7beb3f522b49d21780947c0a"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3703,7 +3703,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "86f928aaf774e8201f9b3708"
+            "shorlineFingerprint/v1": "86f928aaf774e8201f9b3708"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3737,7 +3737,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "90495faad585c5e4e1b810d5"
+            "shorlineFingerprint/v1": "90495faad585c5e4e1b810d5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -3771,7 +3771,7 @@
             "text": "ECDSA (ring): ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "58466eccfc189c8694b4e95c"
+            "shorlineFingerprint/v1": "58466eccfc189c8694b4e95c"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3805,7 +3805,7 @@
             "text": "ECDSA (ring): ECDSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d5aa7cfa2eeb0e9d26e89d7f"
+            "shorlineFingerprint/v1": "d5aa7cfa2eeb0e9d26e89d7f"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3839,7 +3839,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2d25980ed0d0133c22b10f82"
+            "shorlineFingerprint/v1": "2d25980ed0d0133c22b10f82"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3873,7 +3873,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "b8759153692f70c432d12821"
+            "shorlineFingerprint/v1": "b8759153692f70c432d12821"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3907,7 +3907,7 @@
             "text": "Ed25519: EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "1de802618e49430273c5e8f3"
+            "shorlineFingerprint/v1": "1de802618e49430273c5e8f3"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -3941,7 +3941,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a9280719115a8b9e8c8601a7"
+            "shorlineFingerprint/v1": "a9280719115a8b9e8c8601a7"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -3975,7 +3975,7 @@
             "text": "ECDSA (ring): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "89da955f01cb7f08401434ce"
+            "shorlineFingerprint/v1": "89da955f01cb7f08401434ce"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4009,7 +4009,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a24c6ccfaf9241b83115e33b"
+            "shorlineFingerprint/v1": "a24c6ccfaf9241b83115e33b"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4043,7 +4043,7 @@
             "text": "ECDSA (ring): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e73785ec1f2da53014c1455f"
+            "shorlineFingerprint/v1": "e73785ec1f2da53014c1455f"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4077,7 +4077,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c864bd6de7df0d72aa86f208"
+            "shorlineFingerprint/v1": "c864bd6de7df0d72aa86f208"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4111,7 +4111,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a1fa99092e446da62610562b"
+            "shorlineFingerprint/v1": "a1fa99092e446da62610562b"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4145,7 +4145,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e7361b3709cf8c5d971703cc"
+            "shorlineFingerprint/v1": "e7361b3709cf8c5d971703cc"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4179,7 +4179,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c864bd6de7df0d72aa86f208"
+            "shorlineFingerprint/v1": "c864bd6de7df0d72aa86f208"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4213,7 +4213,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a1fa99092e446da62610562b"
+            "shorlineFingerprint/v1": "a1fa99092e446da62610562b"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4247,7 +4247,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e7361b3709cf8c5d971703cc"
+            "shorlineFingerprint/v1": "e7361b3709cf8c5d971703cc"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4281,7 +4281,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "aab8792255ba9f65f94f4b4a"
+            "shorlineFingerprint/v1": "aab8792255ba9f65f94f4b4a"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4315,7 +4315,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2b08dbf925ec35872e56f582"
+            "shorlineFingerprint/v1": "2b08dbf925ec35872e56f582"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4349,7 +4349,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "029f7cdf2ebd68395c9ee3b5"
+            "shorlineFingerprint/v1": "029f7cdf2ebd68395c9ee3b5"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4383,7 +4383,7 @@
             "text": "RSA signature (ring): RSA. Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "142e274369c6e5c1b11564f9"
+            "shorlineFingerprint/v1": "142e274369c6e5c1b11564f9"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4416,7 +4416,7 @@
             "text": "X.509 certificate: *.arstechnica.com: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "61fe261e5ad991d9aa69b822"
+            "shorlineFingerprint/v1": "61fe261e5ad991d9aa69b822"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4449,7 +4449,7 @@
             "text": "X.509 certificate: Amazon RSA 2048 M03: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "922f2b5918d2f8a99aa7db82"
+            "shorlineFingerprint/v1": "922f2b5918d2f8a99aa7db82"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4482,7 +4482,7 @@
             "text": "X.509 certificate: *.duckduckgo.com: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "570f523eca8f59fc53e9ac21"
+            "shorlineFingerprint/v1": "570f523eca8f59fc53e9ac21"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4515,7 +4515,7 @@
             "text": "X.509 certificate: github.com: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3cce55fbe3697e874424c4de"
+            "shorlineFingerprint/v1": "3cce55fbe3697e874424c4de"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4548,7 +4548,7 @@
             "text": "X.509 certificate: www.google.com: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "500e915aa045034a66bd9736"
+            "shorlineFingerprint/v1": "500e915aa045034a66bd9736"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4581,7 +4581,7 @@
             "text": "X.509 certificate: WR2: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a94c31c2e92a02c415a0371e"
+            "shorlineFingerprint/v1": "a94c31c2e92a02c415a0371e"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4614,7 +4614,7 @@
             "text": "X.509 certificate: GTS Root R1: RSA (4096-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3423ae835ecaa4b2f5e3637a"
+            "shorlineFingerprint/v1": "3423ae835ecaa4b2f5e3637a"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4647,7 +4647,7 @@
             "text": "X.509 certificate: news.ycombinator.com: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "7a956098cfb4715ec4ab4f74"
+            "shorlineFingerprint/v1": "7a956098cfb4715ec4ab4f74"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4680,7 +4680,7 @@
             "text": "X.509 certificate: E8: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ddbcde4945bf8a75f66ff2be"
+            "shorlineFingerprint/v1": "ddbcde4945bf8a75f66ff2be"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4713,7 +4713,7 @@
             "text": "X.509 certificate: *.reddit.com: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "938133d4ec09c5333d104faf"
+            "shorlineFingerprint/v1": "938133d4ec09c5333d104faf"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4746,7 +4746,7 @@
             "text": "X.509 certificate: rust-lang.org: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "44fb999c68da6e2cddb4c828"
+            "shorlineFingerprint/v1": "44fb999c68da6e2cddb4c828"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4779,7 +4779,7 @@
             "text": "X.509 certificate: R12: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "4132cc1ac9045fdac72b8b6d"
+            "shorlineFingerprint/v1": "4132cc1ac9045fdac72b8b6d"
           },
           "properties": {
             "algorithm": "RSA",
@@ -4812,7 +4812,7 @@
             "text": "X.509 certificate: servo.org: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "cbe7b75e69eebd4aaad8a29a"
+            "shorlineFingerprint/v1": "cbe7b75e69eebd4aaad8a29a"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4845,7 +4845,7 @@
             "text": "X.509 certificate: WE1: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f90077b96a43c1598e9c5389"
+            "shorlineFingerprint/v1": "f90077b96a43c1598e9c5389"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4878,7 +4878,7 @@
             "text": "X.509 certificate: GTS Root R4: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ffa46cb48bb0f086ffa44515"
+            "shorlineFingerprint/v1": "ffa46cb48bb0f086ffa44515"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4911,7 +4911,7 @@
             "text": "X.509 certificate: stackoverflow.com: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0bcc4eb72f571d6aa6073cf3"
+            "shorlineFingerprint/v1": "0bcc4eb72f571d6aa6073cf3"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4944,7 +4944,7 @@
             "text": "X.509 certificate: E8: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "243cef82e3484e13af1f9460"
+            "shorlineFingerprint/v1": "243cef82e3484e13af1f9460"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -4977,7 +4977,7 @@
             "text": "X.509 certificate: x.com: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2b846c54f8ba4344c88b0e69"
+            "shorlineFingerprint/v1": "2b846c54f8ba4344c88b0e69"
           },
           "properties": {
             "algorithm": "RSA",
@@ -5010,7 +5010,7 @@
             "text": "X.509 certificate: R13: RSA (2048-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f6bffbf5589483a698be41e6"
+            "shorlineFingerprint/v1": "f6bffbf5589483a698be41e6"
           },
           "properties": {
             "algorithm": "RSA",
@@ -5043,7 +5043,7 @@
             "text": "X.509 certificate: www.washingtonpost.com: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "92abfe5e178521e4fb261f82"
+            "shorlineFingerprint/v1": "92abfe5e178521e4fb261f82"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5076,7 +5076,7 @@
             "text": "X.509 certificate: Entrust OV TLS Issuing ECC CA 2: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "5f72b1e2415f52936d4296cb"
+            "shorlineFingerprint/v1": "5f72b1e2415f52936d4296cb"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5109,7 +5109,7 @@
             "text": "X.509 certificate: *.wikipedia.org: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "b040b1e6648b8555e3bd2786"
+            "shorlineFingerprint/v1": "b040b1e6648b8555e3bd2786"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5142,7 +5142,7 @@
             "text": "X.509 certificate: E8: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "fa9d561daf4d9994f7622b47"
+            "shorlineFingerprint/v1": "fa9d561daf4d9994f7622b47"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5175,7 +5175,7 @@
             "text": "DER private key: RSA (2048-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "24e322329fcc84a265422b96"
+            "shorlineFingerprint/v1": "24e322329fcc84a265422b96"
           },
           "properties": {
             "algorithm": "RSA",
@@ -5208,7 +5208,7 @@
             "text": "DER private key: RSA (4096-bit). Risk 45/100 (medium). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). (test code) Replace with: ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "bc4dcb08761aee7cdfc702e3"
+            "shorlineFingerprint/v1": "bc4dcb08761aee7cdfc702e3"
           },
           "properties": {
             "algorithm": "RSA",
@@ -5241,7 +5241,7 @@
             "text": "Private key (PKCS#8): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f5859239b856afc0f164979c"
+            "shorlineFingerprint/v1": "f5859239b856afc0f164979c"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5274,7 +5274,7 @@
             "text": "Private key (PKCS#8): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "727ad7406a6667b8123f2d82"
+            "shorlineFingerprint/v1": "727ad7406a6667b8123f2d82"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5307,7 +5307,7 @@
             "text": "Public key: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d6a60392a921437b6aed4bc2"
+            "shorlineFingerprint/v1": "d6a60392a921437b6aed4bc2"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5340,7 +5340,7 @@
             "text": "Private key (PKCS#8): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "9887399e97dbaf1ce881c2ae"
+            "shorlineFingerprint/v1": "9887399e97dbaf1ce881c2ae"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5373,7 +5373,7 @@
             "text": "Public key: ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c4674ba50154866f782bf3e9"
+            "shorlineFingerprint/v1": "c4674ba50154866f782bf3e9"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5406,7 +5406,7 @@
             "text": "Private key (PKCS#8): ECDSA (256-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3201746db5a3910b3f8bb669"
+            "shorlineFingerprint/v1": "3201746db5a3910b3f8bb669"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5439,7 +5439,7 @@
             "text": "Private key (PKCS#8): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f9b26461f60870a45a958325"
+            "shorlineFingerprint/v1": "f9b26461f60870a45a958325"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5472,7 +5472,7 @@
             "text": "Private key (PKCS#8): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "3f2e0e8920c526874f6c5276"
+            "shorlineFingerprint/v1": "3f2e0e8920c526874f6c5276"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5505,7 +5505,7 @@
             "text": "Public key: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ae1157c6a97cd1517ff68305"
+            "shorlineFingerprint/v1": "ae1157c6a97cd1517ff68305"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5538,7 +5538,7 @@
             "text": "Private key (PKCS#8): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "21a1527de5bab3ee79500d63"
+            "shorlineFingerprint/v1": "21a1527de5bab3ee79500d63"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5571,7 +5571,7 @@
             "text": "Public key: ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2c25cd0f92b884f4ef407fc5"
+            "shorlineFingerprint/v1": "2c25cd0f92b884f4ef407fc5"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5604,7 +5604,7 @@
             "text": "Private key (PKCS#8): ECDSA (384-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "185f6de9876556a5bca19bb1"
+            "shorlineFingerprint/v1": "185f6de9876556a5bca19bb1"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5637,7 +5637,7 @@
             "text": "Private key (PKCS#8): ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "408ccc9d9c97e3b1f64bca6c"
+            "shorlineFingerprint/v1": "408ccc9d9c97e3b1f64bca6c"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5670,7 +5670,7 @@
             "text": "Private key (PKCS#8): ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "70da327d879163085cb81ee1"
+            "shorlineFingerprint/v1": "70da327d879163085cb81ee1"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5703,7 +5703,7 @@
             "text": "Public key: ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f4965939785729a268d68f6a"
+            "shorlineFingerprint/v1": "f4965939785729a268d68f6a"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5736,7 +5736,7 @@
             "text": "Private key (PKCS#8): ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d855887960c8316938ed6895"
+            "shorlineFingerprint/v1": "d855887960c8316938ed6895"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5769,7 +5769,7 @@
             "text": "Public key: ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "be8d008fdd40c5223f703fa8"
+            "shorlineFingerprint/v1": "be8d008fdd40c5223f703fa8"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5802,7 +5802,7 @@
             "text": "Private key (PKCS#8): ECDSA (521-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "77819000b7a0c75cdc1e2c81"
+            "shorlineFingerprint/v1": "77819000b7a0c75cdc1e2c81"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -5835,7 +5835,7 @@
             "text": "Private key (PKCS#8): EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f1b14bfd0ea8058a21ab494f"
+            "shorlineFingerprint/v1": "f1b14bfd0ea8058a21ab494f"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -5868,7 +5868,7 @@
             "text": "Private key (PKCS#8): EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "620acedde6a77c35b129e168"
+            "shorlineFingerprint/v1": "620acedde6a77c35b129e168"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -5901,7 +5901,7 @@
             "text": "Public key: EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "842b0df7cb326fb25d866298"
+            "shorlineFingerprint/v1": "842b0df7cb326fb25d866298"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -5934,7 +5934,7 @@
             "text": "Private key (PKCS#8): EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "caaa1c93f55f22c1ef4f05b2"
+            "shorlineFingerprint/v1": "caaa1c93f55f22c1ef4f05b2"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -5967,7 +5967,7 @@
             "text": "Public key: EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "daaf83d5da4dd69fc841cb55"
+            "shorlineFingerprint/v1": "daaf83d5da4dd69fc841cb55"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -6000,7 +6000,7 @@
             "text": "Private key (PKCS#8): EdDSA (255-bit). Risk 45/100 (medium). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d8d75b036a43bf35bd38bf10"
+            "shorlineFingerprint/v1": "d8d75b036a43bf35bd38bf10"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -6033,7 +6033,7 @@
             "text": "Classical-only crypto library: ring: Classical-only crypto library. Risk 35/100 (low). Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms. Replace with: Plan a move to a library with FIPS 203/204 support"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "8c649a8ace62d9247d2cfa52"
+            "shorlineFingerprint/v1": "8c649a8ace62d9247d2cfa52"
           },
           "properties": {
             "algorithm": "Classical-only crypto library",
@@ -6066,7 +6066,7 @@
             "text": "Classical-only crypto library: ring: Classical-only crypto library. Risk 35/100 (low). Dependency gates migration; Library offers only quantum-vulnerable public-key algorithms. Replace with: Plan a move to a library with FIPS 203/204 support"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "90010f10bc3a0e3d09ad0a38"
+            "shorlineFingerprint/v1": "90010f10bc3a0e3d09ad0a38"
           },
           "properties": {
             "algorithm": "Classical-only crypto library",
@@ -6099,7 +6099,7 @@
             "text": "DER private key: EdDSA (255-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "c3481e58c94dae68acdfd0cc"
+            "shorlineFingerprint/v1": "c3481e58c94dae68acdfd0cc"
           },
           "properties": {
             "algorithm": "EdDSA",
@@ -6132,7 +6132,7 @@
             "text": "DER private key: ECDSA (256-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "00b982c56785383084d5eab6"
+            "shorlineFingerprint/v1": "00b982c56785383084d5eab6"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -6165,7 +6165,7 @@
             "text": "DER private key: ECDSA (384-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "0078cd9a11e38797c0d51ae9"
+            "shorlineFingerprint/v1": "0078cd9a11e38797c0d51ae9"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -6198,7 +6198,7 @@
             "text": "DER private key: ECDSA (521-bit). Risk 27/100 (low). Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). (test code) Replace with: ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "dcae68fdf77452804724af29"
+            "shorlineFingerprint/v1": "dcae68fdf77452804724af29"
           },
           "properties": {
             "algorithm": "ECDSA",
@@ -6232,7 +6232,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "23d09277c044ffec894de440"
+            "shorlineFingerprint/v1": "23d09277c044ffec894de440"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6266,7 +6266,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "edf966a31247eaf1a78427da"
+            "shorlineFingerprint/v1": "edf966a31247eaf1a78427da"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6300,7 +6300,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "cad22053de5276a6a609c3a6"
+            "shorlineFingerprint/v1": "cad22053de5276a6a609c3a6"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6334,7 +6334,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "a1f6efc19cffb740f59c1f03"
+            "shorlineFingerprint/v1": "a1f6efc19cffb740f59c1f03"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6368,7 +6368,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f938ccf31f028784cbc23689"
+            "shorlineFingerprint/v1": "f938ccf31f028784cbc23689"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6402,7 +6402,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f938ccf31f028784cbc23689"
+            "shorlineFingerprint/v1": "f938ccf31f028784cbc23689"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6436,7 +6436,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f938ccf31f028784cbc23689"
+            "shorlineFingerprint/v1": "f938ccf31f028784cbc23689"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6470,7 +6470,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f938ccf31f028784cbc23689"
+            "shorlineFingerprint/v1": "f938ccf31f028784cbc23689"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6504,7 +6504,7 @@
             "text": "AES-128: AES-128. Risk 20/100 (low). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "d2aa24b3d48e5980dfbb0d5e"
+            "shorlineFingerprint/v1": "d2aa24b3d48e5980dfbb0d5e"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6537,7 +6537,7 @@
             "text": "Crypto library: aws-lc-rs: Crypto library (PQC support unverified). Risk 15/100 (low). Algorithm or key size could not be determined; review manually. Replace with: "
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2e4833b8278a446fbc3cb934"
+            "shorlineFingerprint/v1": "2e4833b8278a446fbc3cb934"
           },
           "properties": {
             "algorithm": "Crypto library (PQC support unverified)",
@@ -6570,7 +6570,7 @@
             "text": "Crypto library: openssl: Crypto library (PQC support unverified). Risk 15/100 (low). Algorithm or key size could not be determined; review manually. Replace with: "
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "e04e3ca3bb431f00442ce3fe"
+            "shorlineFingerprint/v1": "e04e3ca3bb431f00442ce3fe"
           },
           "properties": {
             "algorithm": "Crypto library (PQC support unverified)",
@@ -6603,7 +6603,7 @@
             "text": "Crypto library: aws-lc-rs: Crypto library (PQC support unverified). Risk 15/100 (low). Algorithm or key size could not be determined; review manually. Replace with: "
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "5486b295cc2eed47dd773b14"
+            "shorlineFingerprint/v1": "5486b295cc2eed47dd773b14"
           },
           "properties": {
             "algorithm": "Crypto library (PQC support unverified)",
@@ -6636,7 +6636,7 @@
             "text": "Crypto library: openssl: Crypto library (PQC support unverified). Risk 15/100 (low). Algorithm or key size could not be determined; review manually. Replace with: "
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "f26b09262e12eacdca43ff7b"
+            "shorlineFingerprint/v1": "f26b09262e12eacdca43ff7b"
           },
           "properties": {
             "algorithm": "Crypto library (PQC support unverified)",
@@ -6670,7 +6670,7 @@
             "text": "AES-128: AES-128. Risk 12/100 (info). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. (test code) Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "68e07040e65511ad00ad95cb"
+            "shorlineFingerprint/v1": "68e07040e65511ad00ad95cb"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6704,7 +6704,7 @@
             "text": "AES-128: AES-128. Risk 12/100 (info). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. (test code) Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ab0c768cb0bf451aa0e2809d"
+            "shorlineFingerprint/v1": "ab0c768cb0bf451aa0e2809d"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6738,7 +6738,7 @@
             "text": "AES-128: AES-128. Risk 12/100 (info). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. (test code) Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ab0c768cb0bf451aa0e2809d"
+            "shorlineFingerprint/v1": "ab0c768cb0bf451aa0e2809d"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6772,7 +6772,7 @@
             "text": "AES-128: AES-128. Risk 12/100 (info). Grover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256. (test code) Replace with: AES-256 (required by CNSA 2.0; NIST still accepts AES-128)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "ec8859618af2d17e0ab35cfa"
+            "shorlineFingerprint/v1": "ec8859618af2d17e0ab35cfa"
           },
           "properties": {
             "algorithm": "AES-128",
@@ -6806,7 +6806,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 11/100 (info). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "235ccfeda4adc2b7546619e3"
+            "shorlineFingerprint/v1": "235ccfeda4adc2b7546619e3"
           },
           "properties": {
             "algorithm": "X25519",
@@ -6840,7 +6840,7 @@
             "text": "Key agreement (ring): X25519 (255-bit). Risk 11/100 (info). Mosca: shelf life 10y + migration 5y \u003e 8.1y to CRQC (2035). Traffic/data recorded today stays exposed ~6.9y (harvest-now-decrypt-later). Replace with: Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)"
           },
           "partialFingerprints": {
-            "pqcmapFingerprint/v1": "2f61001140cee506dc1f8821"
+            "shorlineFingerprint/v1": "2f61001140cee506dc1f8821"
           },
           "properties": {
             "algorithm": "X25519",
@@ -6857,8 +6857,8 @@
       ],
       "tool": {
         "driver": {
-          "informationUri": "https://github.com/Forrest-Jones/pqcmap",
-          "name": "pqcmap",
+          "informationUri": "https://github.com/Forrest-Jones/shorline",
+          "name": "Shorline",
           "rules": [
             {
               "id": "CERT-ECDSA/ECDSA",
@@ -6873,7 +6873,7 @@
                 "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "6.5",
@@ -6901,7 +6901,7 @@
                 "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "6.5",
@@ -6929,7 +6929,7 @@
                 "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "6.5",
@@ -6957,7 +6957,7 @@
                 "text": "**SHA-1** is classically-broken.\n\nChosen-prefix collisions demonstrated (SHAttered, 2017/2020); disallowed for signatures.\n\n**Replace with:** SHA-384/SHA-512 (CNSA 2.0) or SHA-256\n\n**Standards:**\n- [NIST SP 800-131A: Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final): Defines acceptable/deprecated/disallowed; SHA-1 signatures, 3DES, and keys below 112-bit strength are disallowed.",
                 "markdown": "**SHA-1** is classically-broken.\n\nChosen-prefix collisions demonstrated (SHAttered, 2017/2020); disallowed for signatures.\n\n**Replace with:** SHA-384/SHA-512 (CNSA 2.0) or SHA-256\n\n**Standards:**\n- [NIST SP 800-131A: Transitioning the Use of Cryptographic Algorithms and Key Lengths](https://csrc.nist.gov/pubs/sp/800/131/a/r2/final): Defines acceptable/deprecated/disallowed; SHA-1 signatures, 3DES, and keys below 112-bit strength are disallowed."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "5.0",
@@ -6985,7 +6985,7 @@
                 "text": "**Classical-only crypto library** is quantum-vulnerable.\n\nLibrary offers only quantum-vulnerable public-key algorithms.\n\n**Replace with:** Plan a move to a library with FIPS 203/204 support\n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**Classical-only crypto library** is quantum-vulnerable.\n\nLibrary offers only quantum-vulnerable public-key algorithms.\n\n**Replace with:** Plan a move to a library with FIPS 203/204 support\n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "3.5",
@@ -7013,7 +7013,7 @@
                 "text": "**Crypto library (PQC support unverified)** is unknown.\n\n\n\n**Replace with:** \n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.",
                 "markdown": "**Crypto library (PQC support unverified)** is unknown.\n\n\n\n**Replace with:** \n\n**Standards:**\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "1.5",
@@ -7041,7 +7041,7 @@
                 "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "4.5",
@@ -7069,7 +7069,7 @@
                 "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "4.5",
@@ -7097,7 +7097,7 @@
                 "text": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**RSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm at any key size.\n\n**Replace with:** ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "9.1",
@@ -7125,7 +7125,7 @@
                 "text": "**AES-128** is quantum-weakened.\n\nGrover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256.\n\n**Replace with:** AES-256 (required by CNSA 2.0; NIST still accepts AES-128)\n\n**Standards:**\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.",
                 "markdown": "**AES-128** is quantum-weakened.\n\nGrover halves effective strength; NIST IR 8547 keeps AES-128 acceptable, CNSA 2.0 requires AES-256.\n\n**Replace with:** AES-256 (required by CNSA 2.0; NIST still accepts AES-128)\n\n**Standards:**\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "2.0",
@@ -7153,7 +7153,7 @@
                 "text": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**EdDSA** is quantum-vulnerable.\n\nEd25519/Ed448 are elliptic-curve: broken by Shor's algorithm.\n\n**Replace with:** ML-DSA-65 (FIPS 204)\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "4.5",
@@ -7181,7 +7181,7 @@
                 "text": "**ECDH** is quantum-vulnerable.\n\nHarvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists.\n\n**Replace with:** Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**ECDH** is quantum-vulnerable.\n\nHarvest-now-decrypt-later: recorded traffic can be decrypted once a CRQC exists.\n\n**Replace with:** Hybrid X25519MLKEM768 now, ML-KEM-768/1024 (FIPS 203)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "7.6",
@@ -7209,7 +7209,7 @@
                 "text": "**X25519** is quantum-vulnerable.\n\nModern and classically strong, still broken by Shor. Pair it with ML-KEM.\n\n**Replace with:** Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**X25519** is quantum-vulnerable.\n\nModern and classically strong, still broken by Shor. Pair it with ML-KEM.\n\n**Replace with:** Hybrid X25519MLKEM768 (keeps X25519, adds ML-KEM-768)\n\n**Standards:**\n- [FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)](https://csrc.nist.gov/pubs/fips/203/final): Approved post-quantum key establishment. NIST recommends ML-KEM-768 as the default parameter set (IR 8547).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "7.6",
@@ -7237,7 +7237,7 @@
                 "text": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**ECDSA** is quantum-vulnerable.\n\nBroken by Shor's algorithm (ECDLP).\n\n**Replace with:** ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "4.5",
@@ -7265,7 +7265,7 @@
                 "text": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS.",
                 "markdown": "**RSA** is quantum-vulnerable.\n\nSignature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.\n\n**Replace with:** ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware\n\n**Standards:**\n- [FIPS 204: Module-Lattice-Based Digital Signature Standard (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Primary post-quantum digital signature.\n- [FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)](https://csrc.nist.gov/pubs/fips/205/final): Conservative hash-based post-quantum signature (larger, slower; good for firmware/roots of trust).\n- [NIST IR 8547: Transition to Post-Quantum Cryptography Standards (final)](https://csrc.nist.gov/pubs/ir/8547/final): Quantum-vulnerable RSA, ECDSA, EdDSA, (EC)DH and MQV are deprecated after 2030 and disallowed under NIST standards after 2035.\n- [National Security Memorandum 10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf): Sets 2035 as the goal for mitigating quantum risk; requires agencies to inventory quantum-vulnerable cryptographic systems annually.\n- [OMB M-23-02: Migrating to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf): Annual prioritized inventory of CRQC-vulnerable cryptographic systems (algorithm, key length, service, vendor, data lifetime) to ONCD and CISA through 2035.\n- [OMB M-26-15: Execution of the Migration to Post-Quantum Cryptography](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf): Risk-prioritized migration, objective 2030-12-31; recommends automated, continuously updated inventory (SCA/SBOM, SAST, network scanning) feeding a CBOM; TLS 1.3 by 2030-01-02.\n- [Executive Order 14412: Securing the Nation Against Advanced Cryptographic Attacks](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf): HVAs and high-impact systems must use PQC for key establishment by 2030-12-31 and for signatures by 2031-12-31; CISA/NIST to define minimum CBOM elements.\n- [NSA CNSA 2.0 (advisory 2022, FAQ v2.2 Oct 2026; CNSSP 15)](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF): National Security Systems: CNSA 2.0 in all new acquisitions from 2027-01-01; non-capable equipment phased out by 2030-12-31; CNSA 2.0 mandated by 2031-12-31. Requires ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, LMS/XMSS."
               },
-              "helpUri": "https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md",
+              "helpUri": "https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md",
               "properties": {
                 "precision": "high",
                 "security-severity": "4.5",

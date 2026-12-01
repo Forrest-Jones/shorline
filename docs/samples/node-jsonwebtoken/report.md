@@ -1,6 +1,6 @@
 # Post-Quantum Cryptography Readiness Report: auth0/node-jsonwebtoken
 
-Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v0.1.0.
+Generated 2026-12-01 02:59 UTC by [Shorline](https://github.com/Forrest-Jones/shorline) v0.1.0.
 - **commit:** b924272f29192e12926b5414546f7c5bfcc9579d
 - **repository:** https://github.com/auth0/node-jsonwebtoken
 
@@ -14,7 +14,7 @@ Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcm
 | Source files / key & cert files / dependencies scanned | 46 / 17 / 24 |
 | Quantum-vulnerable certificates valid past 2030 | 0 |
 
-**Risk model (Mosca's inequality).** Data protected today by quantum-vulnerable key establishment is at risk when *shelf life (X) + migration time (Y) > time to a cryptanalytically relevant quantum computer (Z)*. This report assumes X = 10 years, Y = 5 years, CRQC in 2035 (Z = 8.0 years). These are planning assumptions, not predictions; set them in `.pqcmap.yml`.
+**Risk model (Mosca's inequality).** Data protected today by quantum-vulnerable key establishment is at risk when *shelf life (X) + migration time (Y) > time to a cryptanalytically relevant quantum computer (Z)*. This report assumes X = 10 years, Y = 5 years, CRQC in 2035 (Z = 8.0 years). These are planning assumptions, not predictions; set them in `.shorline.yml`.
 
 ## Regulatory timeline
 
@@ -93,4 +93,4 @@ Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcm
 
 ## Method and limitations
 
-pqcmap uses pattern-based static analysis of crypto API calls, parses certificate/key files, reads dependency manifests, and performs standard client handshakes against endpoints you list. It does not follow data flow, so key sizes and algorithms chosen at runtime may show as "unknown", and wrapper libraries may hide calls. Findings marked *test* or low confidence are down-weighted, not removed. Treat this report as the automated first pass of an inventory, to be reviewed by an engineer.
+Shorline uses pattern-based static analysis of crypto API calls, parses certificate/key files, reads dependency manifests, and performs standard client handshakes against endpoints you list. It does not follow data flow, so key sizes and algorithms chosen at runtime may show as "unknown", and wrapper libraries may hide calls. Findings marked *test* or low confidence are down-weighted, not removed. Treat this report as the automated first pass of an inventory, to be reviewed by an engineer.

@@ -1,4 +1,4 @@
-// Package policy loads .pqcmap.yml and decides whether a scan should fail CI.
+// Package policy loads .shorline.yml and decides whether a scan should fail CI.
 package policy
 
 import (
@@ -10,8 +10,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/model"
-	"github.com/Forrest-Jones/pqcmap/internal/risk"
+	"github.com/Forrest-Jones/shorline/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/risk"
 	"gopkg.in/yaml.v3"
 )
 
@@ -22,7 +22,7 @@ type Exception struct {
 	Expires     string `yaml:"expires" json:"expires"` // YYYY-MM-DD
 }
 
-// Policy is the .pqcmap.yml schema.
+// Policy is the .shorline.yml schema.
 type Policy struct {
 	Risk   risk.Config `yaml:"risk"`
 	FailOn struct {
@@ -80,7 +80,7 @@ type Baseline struct {
 
 // WriteBaseline records current findings as accepted.
 func WriteBaseline(path string, fs []model.Finding) error {
-	b := Baseline{Generated: time.Now().UTC().Format(time.RFC3339), Tool: "pqcmap"}
+	b := Baseline{Generated: time.Now().UTC().Format(time.RFC3339), Tool: "shorline"}
 	seen := map[string]bool{}
 	for _, f := range fs {
 		if !seen[f.Fingerprint] {

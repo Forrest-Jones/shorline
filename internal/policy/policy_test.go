@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 func f(fp, alg, sev string, st model.QuantumStatus) model.Finding {
@@ -53,7 +53,7 @@ func TestEvaluate(t *testing.T) {
 
 func TestLoadAndBaseline(t *testing.T) {
 	dir := t.TempDir()
-	pf := filepath.Join(dir, ".pqcmap.yml")
+	pf := filepath.Join(dir, ".shorline.yml")
 	_ = os.WriteFile(pf, []byte("risk:\n  crqc_year: 2032\n  shelf_life_by_path:\n    \"pay/**\": 25\nfail_on:\n  severity: medium\ndeny_algorithms: [SHA-1]\nexclude_paths: [\"docs/**\"]\n"), 0o644)
 	p, err := Load(pf)
 	if err != nil {

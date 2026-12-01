@@ -1,6 +1,6 @@
-# Policy file (`.pqcmap.yml`)
+# Policy file (`.shorline.yml`)
 
-pqcmap loads `.pqcmap.yml` from the first scanned path, or from the current directory if it is not there. You can also pass `--policy FILE`. Any field you leave out uses its default.
+Shorline loads `.shorline.yml` from the first scanned path, or from the current directory if it is not there. You can also pass `--policy FILE`. Any field you leave out uses its default. For compatibility with the project's former name, a legacy `.pqcmap.yml` is read when no `.shorline.yml` is found.
 
 ```yaml
 risk:
@@ -22,7 +22,7 @@ deny_algorithms: [MD5, DES, RC4, 3DES]   # always fail, regardless of score
 exclude_paths: ["third_party/**", "docs/**"]
 include_tests: true
 
-baseline: .pqcmap-baseline.json
+baseline: .shorline-baseline.json
 
 exceptions:                  # risk acceptances that are tracked and expire
   - fingerprint: 7d0d5757bbcf462f2258886a
@@ -32,8 +32,8 @@ exceptions:                  # risk acceptances that are tracked and expire
 
 ## Adopting it on an existing codebase
 
-1. `pqcmap baseline .` records today's findings as accepted in `.pqcmap-baseline.json`. Commit that file.
-2. In CI, run `pqcmap scan . --fail --baseline .pqcmap-baseline.json`, or use the GitHub Action with `baseline:`. From then on, only **new** quantum-vulnerable crypto fails a pull request.
+1. `shorline baseline .` records today's findings as accepted in `.shorline-baseline.json`. Commit that file.
+2. In CI, run `shorline scan . --fail --baseline .shorline-baseline.json`, or use the GitHub Action with `baseline:`. From then on, only **new** quantum-vulnerable crypto fails a pull request.
 3. Work through the baseline using the CBOM and report, and regenerate the baseline as items are fixed.
 
 Fingerprints hash the rule, file, algorithm and normalized code line. Because the line number is not part of the hash, moving code around does not reset the baseline.

@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 func cfg() Config {

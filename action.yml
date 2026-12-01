@@ -1,4 +1,4 @@
-name: "pqcmap: post-quantum crypto scan"
+name: "Shorline: post-quantum crypto scan"
 description: "Inventory quantum-vulnerable cryptography (CBOM + SARIF), upload to GitHub code scanning, and fail on new violations."
 author: "Forrest Jones"
 branding:
@@ -9,7 +9,7 @@ inputs:
     description: "Path(s) to scan, space-separated."
     default: "."
   policy:
-    description: "Policy file (defaults to .pqcmap.yml if present)."
+    description: "Policy file (defaults to .shorline.yml if present)."
     default: ""
   baseline:
     description: "Baseline file; with fail_on.new_only only new findings fail the build."
@@ -22,9 +22,9 @@ inputs:
     default: "true"
   output-dir:
     description: "Directory for reports."
-    default: "pqcmap-report"
+    default: "shorline-report"
   args:
-    description: "Extra pqcmap scan arguments (e.g. --no-tests --shelf-life 25)."
+    description: "Extra shorline scan arguments (e.g. --no-tests --shelf-life 25)."
     default: ""
 outputs:
   findings:
@@ -38,7 +38,7 @@ outputs:
     value: ${{ steps.scan.outputs.readiness }}
   sarif:
     description: "Path to the SARIF file"
-    value: ${{ inputs.output-dir }}/pqcmap.sarif
+    value: ${{ inputs.output-dir }}/shorline.sarif
 runs:
   using: composite
   steps:
@@ -50,52 +50,52 @@ runs:
       with:
         go-version-file: ${{ steps.path.outputs.dir }}/go.mod
         cache-dependency-path: ${{ steps.path.outputs.dir }}/go.sum
-    - name: Build pqcmap
+    - name: Build Shorline
       shell: bash
-      run: cd "${{ github.action_path }}" && go build -trimpath -o "$RUNNER_TEMP/pqcmap" ./cmd/pqcmap
+      run: cd "${{ github.action_path }}" && go build -trimpath -o "$RUNNER_TEMP/shorline" ./cmd/shorline
     - name: Scan
       id: scan
       shell: bash
       env:
-        PQ_PATHS: ${{ inputs.path }}
-        PQ_POLICY: ${{ inputs.policy }}
-        PQ_BASELINE: ${{ inputs.baseline }}
-        PQ_FAIL: ${{ inputs.fail }}
-        PQ_OUT: ${{ inputs.output-dir }}
-        PQ_ARGS: ${{ inputs.args }}
+        SHORLINE_PATHS: ${{ inputs.path }}
+        SHORLINE_POLICY: ${{ inputs.policy }}
+        SHORLINE_BASELINE: ${{ inputs.baseline }}
+        SHORLINE_FAIL: ${{ inputs.fail }}
+        SHORLINE_OUT: ${{ inputs.output-dir }}
+        SHORLINE_ARGS: ${{ inputs.args }}
       run: |
         set +e
-        args=(scan --out "$PQ_OUT" --source-info "commit=${GITHUB_SHA}" --source-info "repository=${GITHUB_REPOSITORY}")
-        [ -n "$PQ_POLICY" ] && args+=(--policy "$PQ_POLICY")
-        [ -n "$PQ_BASELINE" ] && args+=(--baseline "$PQ_BASELINE")
-        [ "$PQ_FAIL" = "true" ] && args+=(--fail)
+        args=(scan --out "$SHORLINE_OUT" --source-info "commit=${GITHUB_SHA}" --source-info "repository=${GITHUB_REPOSITORY}")
+        [ -n "$SHORLINE_POLICY" ] && args+=(--policy "$SHORLINE_POLICY")
+        [ -n "$SHORLINE_BASELINE" ] && args+=(--baseline "$SHORLINE_BASELINE")
+        [ "$SHORLINE_FAIL" = "true" ] && args+=(--fail)
         # shellcheck disable=SC2206
-        extra=($PQ_ARGS); paths=($PQ_PATHS)
-        "$RUNNER_TEMP/pqcmap" "${args[@]}" "${extra[@]}" "${paths[@]}" | tee "$RUNNER_TEMP/pqcmap.log"
+        extra=($SHORLINE_ARGS); paths=($SHORLINE_PATHS)
+        "$RUNNER_TEMP/shorline" "${args[@]}" "${extra[@]}" "${paths[@]}" | tee "$RUNNER_TEMP/shorline.log"
         code=${PIPESTATUS[0]}
         echo "exit_code=$code" >> "$GITHUB_OUTPUT"
-        if [ -f "$PQ_OUT/pqcmap.json" ]; then
-          python3 - "$PQ_OUT/pqcmap.json" >> "$GITHUB_OUTPUT" <<'PY'
+        if [ -f "$SHORLINE_OUT/shorline.json" ]; then
+          python3 - "$SHORLINE_OUT/shorline.json" >> "$GITHUB_OUTPUT" <<'PY'
         import json, sys
         s = json.load(open(sys.argv[1]))["summary"]
         print(f"findings={s['total']}\nneeds_action={s['needsAction']}\nreadiness={s['readinessPercent']}")
         PY
-          { echo "## pqcmap post-quantum readiness"; echo; sed -n '/^## Executive summary/,/^## Regulatory timeline/p' "$PQ_OUT/report.md" | sed '$d'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Shorline post-quantum readiness"; echo; sed -n '/^## Executive summary/,/^## Regulatory timeline/p' "$SHORLINE_OUT/report.md" | sed '$d'; } >> "$GITHUB_STEP_SUMMARY"
         fi
         exit 0
     - name: Upload SARIF
-      if: ${{ inputs.upload-sarif == 'true' && hashFiles(format('{0}/pqcmap.sarif', inputs.output-dir)) != '' }}
+      if: ${{ inputs.upload-sarif == 'true' && hashFiles(format('{0}/shorline.sarif', inputs.output-dir)) != '' }}
       uses: github/codeql-action/upload-sarif@v4
       with:
-        sarif_file: ${{ inputs.output-dir }}/pqcmap.sarif
-        category: pqcmap
+        sarif_file: ${{ inputs.output-dir }}/shorline.sarif
+        category: shorline
     - name: Upload reports
       uses: actions/upload-artifact@v7
       with:
-        name: pqcmap-report
+        name: shorline-report
         path: ${{ inputs.output-dir }}
     - name: Enforce policy
       shell: bash
       run: |
         code="${{ steps.scan.outputs.exit_code }}"
-        if [ "$code" != "0" ]; then echo "::error::pqcmap policy failed (exit $code). See the job summary and the pqcmap-report artifact."; exit "$code"; fi
+        if [ "$code" != "0" ]; then echo "::error::Shorline policy failed (exit $code). See the job summary and the shorline-report artifact."; exit "$code"; fi

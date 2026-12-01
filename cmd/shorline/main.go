@@ -1,4 +1,4 @@
-// Command pqcmap inventories quantum-vulnerable cryptography in code, keys,
+// Command shorline inventories quantum-vulnerable cryptography in code, keys,
 // certificates, dependencies and network endpoints, and emits CycloneDX 1.6 CBOM,
 // SARIF 2.1.0 and an executive report mapped to NIST/OMB/NSA PQC timelines.
 package main
@@ -14,11 +14,11 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/codescan"
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/policy"
-	"github.com/Forrest-Jones/pqcmap/internal/report"
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/codescan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/policy"
+	"github.com/Forrest-Jones/shorline/internal/report"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
 type multi []string
@@ -26,18 +26,18 @@ type multi []string
 func (m *multi) String() string     { return strings.Join(*m, ",") }
 func (m *multi) Set(v string) error { *m = append(*m, v); return nil }
 
-const usage = `pqcmap - post-quantum cryptography migration scanner
+const usage = `shorline - find the crypto Shor's algorithm will break (post-quantum cryptography migration scanner)
 
 Usage:
-  pqcmap scan [flags] [path ...]      scan code, keys/certs, dependencies, and listed endpoints
-  pqcmap baseline [flags] [path ...]  record current findings as accepted (.pqcmap-baseline.json)
-  pqcmap rules                        list built-in detection rules
-  pqcmap version
+  shorline scan [flags] [path ...]      scan code, keys/certs, dependencies, and listed endpoints
+  shorline baseline [flags] [path ...]  record current findings as accepted (.shorline-baseline.json)
+  shorline rules                        list built-in detection rules
+  shorline version
 
 Network probes (--tls, --ssh) perform ordinary client handshakes. Only scan systems
 you own or are explicitly authorized to test.
 
-Run "pqcmap scan -h" for flags.
+Run "shorline scan -h" for flags.
 `
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
@@ -64,7 +64,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stdout, "\n%d source rules, plus certificate/key, dependency (%d libraries), TLS and SSH checks.\n", len(codescan.Rules), len(depLibs()))
 		return 0
 	case "version", "--version", "-v":
-		fmt.Fprintln(stdout, "pqcmap", scan.Version)
+		fmt.Fprintln(stdout, "shorline", scan.Version)
 		return 0
 	case "-h", "--help", "help":
 		fmt.Fprint(stdout, usage)
@@ -90,11 +90,11 @@ func parseInterspersed(fs *flag.FlagSet, args []string) ([]string, error) {
 }
 
 func cmdScan(mode string, args []string, stdout, stderr io.Writer) int {
-	fs := flag.NewFlagSet("pqcmap "+mode, flag.ContinueOnError)
+	fs := flag.NewFlagSet("shorline "+mode, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	var tlsT, sshT, formats, excludes, kspw, info multi
-	out := fs.String("out", "pqcmap-report", "output directory for reports")
-	policyPath := fs.String("policy", "", "policy file (default: .pqcmap.yml in the first scanned path or cwd, if present)")
+	out := fs.String("out", "shorline-report", "output directory for reports")
+	policyPath := fs.String("policy", "", "policy file (default: .shorline.yml in the first scanned path or cwd, if present)")
 	baselinePath := fs.String("baseline", "", "baseline file; with fail_on.new_only only new findings fail")
 	fail := fs.Bool("fail", false, "exit 1 when findings violate the policy (CI mode)")
 	noTests := fs.Bool("no-tests", false, "skip test/spec/fixture paths")
@@ -124,7 +124,9 @@ func cmdScan(mode string, args []string, stdout, stderr io.Writer) int {
 	pol := policy.Default()
 	pp := *policyPath
 	if pp == "" {
-		for _, cand := range []string{filepath.Join(firstOr(paths, "."), ".pqcmap.yml"), ".pqcmap.yml"} {
+		root := firstOr(paths, ".")
+		// .pqcmap.yml is the legacy name from before the project was renamed; still read for compatibility.
+		for _, cand := range []string{filepath.Join(root, ".shorline.yml"), ".shorline.yml", filepath.Join(root, ".pqcmap.yml"), ".pqcmap.yml"} {
 			if _, err := os.Stat(cand); err == nil {
 				pp = cand
 				break
@@ -171,7 +173,7 @@ func cmdScan(mode string, args []string, stdout, stderr io.Writer) int {
 	if mode == "baseline" {
 		bp := *baselinePath
 		if bp == "" {
-			bp = ".pqcmap-baseline.json"
+			bp = ".shorline-baseline.json"
 		}
 		if err := policy.WriteBaseline(bp, res.Findings); err != nil {
 			fmt.Fprintln(stderr, "baseline:", err)
@@ -187,7 +189,7 @@ func cmdScan(mode string, args []string, stdout, stderr io.Writer) int {
 	if !*quiet {
 		printSummary(stdout, res)
 	}
-	fmt.Fprintf(stdout, "pqcmap: %d findings, %d need action (critical %d, high %d), readiness %d%%. Reports in %s/\n",
+	fmt.Fprintf(stdout, "shorline: %d findings, %d need action (critical %d, high %d), readiness %d%%. Reports in %s/\n",
 		res.Summary.Total, res.Summary.NeedsAction, res.Summary.BySeverity["critical"], res.Summary.BySeverity["high"], res.Summary.Readiness, *out)
 	if *fail {
 		bp := *baselinePath
@@ -244,7 +246,7 @@ func writeReports(res *scan.Result, dir string, formats []string) error {
 		file string
 		fn   func(*scan.Result) ([]byte, error)
 	}
-	gens := map[string]gen{"json": {"pqcmap.json", report.JSON}, "sarif": {"pqcmap.sarif", report.SARIF}, "cbom": {"cbom.cdx.json", report.CBOM},
+	gens := map[string]gen{"json": {"shorline.json", report.JSON}, "sarif": {"shorline.sarif", report.SARIF}, "cbom": {"cbom.cdx.json", report.CBOM},
 		"md": {"report.md", report.Markdown}, "html": {"report.html", report.HTML}}
 	for f := range want {
 		g, ok := gens[f]

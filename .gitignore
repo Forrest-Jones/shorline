@@ -1,6 +1,6 @@
-/pqcmap
-/pqcmap-report/
+/shorline
+/shorline-report/
 /out/
 cover.out
 *.test
-.pqcmap-baseline.json
+.shorline-baseline.json

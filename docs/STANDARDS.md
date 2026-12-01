@@ -1,6 +1,6 @@
 # Standards, dates and sources
 
-Every date pqcmap prints comes from the primary sources below. They were checked on 2026-11-30. If a source changes, update `internal/kb/kb.go` and `internal/report/data.go` and this file together.
+Every date Shorline prints comes from the primary sources below. They were checked on 2026-11-30. If a source changes, update `internal/kb/kb.go` and `internal/report/data.go` and this file together.
 
 ## NIST algorithm standards
 
@@ -9,7 +9,7 @@ Every date pqcmap prints comes from the primary sources below. They were checked
 | FIPS 203, ML-KEM | 2024-08-13 | Module-lattice key encapsulation. NIST IR 8547 recommends ML-KEM-768 as the default. | <https://csrc.nist.gov/pubs/fips/203/final> |
 | FIPS 204, ML-DSA | 2024-08-13 | Module-lattice digital signatures (primary PQC signature). | <https://csrc.nist.gov/pubs/fips/204/final> |
 | FIPS 205, SLH-DSA | 2024-08-13 | Stateless hash-based signatures (conservative choice, larger and slower). | <https://csrc.nist.gov/pubs/fips/205/final> |
-| FN-DSA (FIPS 206), HQC | in development | Not yet published as of 2026-11; pqcmap does not recommend them. | <https://csrc.nist.gov/projects/post-quantum-cryptography> |
+| FN-DSA (FIPS 206), HQC | in development | Not yet published as of 2026-11; Shorline does not recommend them. | <https://csrc.nist.gov/projects/post-quantum-cryptography> |
 
 NIST: the three FIPS "can and should be put into use now".
 
@@ -53,4 +53,4 @@ Any library whose PQC support we could not verify is reported as `DEP-REVIEW`, n
 
 ## Risk model
 
-pqcmap uses Mosca's inequality (M. Mosca, "Cybersecurity in an era with quantum computers: will we be ready?", IEEE Security & Privacy, 2018): if **X + Y > Z**, data protected today is at risk. X is how long the data must stay confidential, Y is how long migration takes, and Z is the time until a CRQC exists. The default Z (CRQC in 2035) is the NSM-10 planning horizon. It is not a forecast. Set your own value in `.pqcmap.yml`.
+Shorline uses Mosca's inequality (M. Mosca, "Cybersecurity in an era with quantum computers: will we be ready?", IEEE Security & Privacy, 2018): if **X + Y > Z**, data protected today is at risk. X is how long the data must stay confidential, Y is how long migration takes, and Z is the time until a CRQC exists. The default Z (CRQC in 2035) is the NSM-10 planning horizon. It is not a forecast. Set your own value in `.shorline.yml`.

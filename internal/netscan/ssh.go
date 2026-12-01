@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/certscan"
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/certscan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
 	"golang.org/x/crypto/ssh"
 )
 
@@ -51,7 +51,7 @@ func ReadKexInit(target string, timeout time.Duration) (SSHResult, error) {
 	if res.Banner == "" {
 		return res, errors.New("no SSH banner")
 	}
-	if _, err := c.Write([]byte("SSH-2.0-pqcmap\r\n")); err != nil {
+	if _, err := c.Write([]byte("SSH-2.0-shorline\r\n")); err != nil {
 		return res, err
 	}
 	var hdr [5]byte
@@ -111,12 +111,12 @@ func ParseKexInit(p []byte) ([][]string, error) {
 	return out, nil
 }
 
-var errGotKey = errors.New("pqcmap: host key captured")
+var errGotKey = errors.New("shorline: host key captured")
 
 // fetchHostKey completes key exchange (no authentication) to learn the actual host key size.
 func fetchHostKey(target, alg string, timeout time.Duration) (ssh.PublicKey, error) {
 	var got ssh.PublicKey
-	cfg := &ssh.ClientConfig{User: "pqcmap-inventory", Timeout: timeout, HostKeyAlgorithms: []string{alg},
+	cfg := &ssh.ClientConfig{User: "shorline-inventory", Timeout: timeout, HostKeyAlgorithms: []string{alg},
 		HostKeyCallback: func(_ string, _ net.Addr, k ssh.PublicKey) error { got = k; return errGotKey }}
 	_, err := ssh.Dial("tcp", target, cfg)
 	if got != nil {

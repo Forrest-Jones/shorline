@@ -1,14 +1,18 @@
-# pqcmap
+# Shorline
+
+**Find the crypto Shor's algorithm will break.**
 
 **An open-source scanner that finds quantum-vulnerable cryptography and maps it to the NIST and US federal post-quantum migration deadlines.**
 
-[![ci](https://github.com/Forrest-Jones/pqcmap/actions/workflows/ci.yml/badge.svg)](https://github.com/Forrest-Jones/pqcmap/actions/workflows/ci.yml)
-[![pqc-scan](https://github.com/Forrest-Jones/pqcmap/actions/workflows/pqc-scan.yml/badge.svg)](https://github.com/Forrest-Jones/pqcmap/actions/workflows/pqc-scan.yml)
+[![ci](https://github.com/Forrest-Jones/shorline/actions/workflows/ci.yml/badge.svg)](https://github.com/Forrest-Jones/shorline/actions/workflows/ci.yml)
+[![shorline-scan](https://github.com/Forrest-Jones/shorline/actions/workflows/shorline-scan.yml/badge.svg)](https://github.com/Forrest-Jones/shorline/actions/workflows/shorline-scan.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-pqcmap builds a cryptographic inventory. It scans **source code, certificates and keys, dependencies, and the TLS/SSH endpoints you list**. Each finding is scored with Mosca's inequality and comes with its NIST replacement: ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). The output is a **CycloneDX 1.6 CBOM**, **SARIF** for GitHub code scanning, and an **executive report**. It is a single Go binary with a GitHub Action, and it can fail pull requests that add *new* quantum-vulnerable crypto.
+Shorline builds a cryptographic inventory. It scans **source code, certificates and keys, dependencies, and the TLS/SSH endpoints you list**. Each finding is scored with Mosca's inequality and comes with its NIST replacement: ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205). The output is a **CycloneDX 1.6 CBOM**, **SARIF** for GitHub code scanning, and an **executive report**. It is a single Go binary with a GitHub Action, and it can fail pull requests that add *new* quantum-vulnerable crypto.
 
-**Docs, landing page and sample reports from real repositories:** <https://forrest-jones.github.io/pqcmap/>
+The name is a nod to Peter Shor, whose 1994 algorithm breaks RSA, Diffie-Hellman and elliptic-curve cryptography on a large enough quantum computer. *(Formerly named pqcmap; a legacy `.pqcmap.yml` policy file is still read if no `.shorline.yml` exists.)*
+
+**Docs, landing page and sample reports from real repositories:** <https://forrest-jones.github.io/shorline/>
 
 ## Why this exists
 
@@ -22,7 +26,7 @@ Every date above is cited in [docs/STANDARDS.md](docs/STANDARDS.md).
 
 ## What it scans
 
-| Surface | What pqcmap reports |
+| Surface | What Shorline reports |
 |---|---|
 | **Source code**: Python, Go, Java/Kotlin, JavaScript/TypeScript, C/C++, C#, Rust | 118 rules covering OpenSSL/BoringSSL, Go `crypto/*`, JCA/JCE, BouncyCastle, JJWT/Nimbus, Node `crypto`, WebCrypto, jsonwebtoken, node-forge, pyca/cryptography, PyCryptodome, paramiko, liboqs, ring, RustCrypto, rustls, .NET and libsodium. Each finding has file:line:column, algorithm, key size or curve (when it can be determined), library and confidence. It also recognizes **PQC already in use** (ML-KEM, ML-DSA, X25519MLKEM768) and the classical half of hybrid KEMs. |
 | **Certificates and keys**: PEM, DER, PKCS#12, JKS (public portions), OpenSSH keys, `authorized_keys`, `known_hosts` | Algorithm, key size and curve, subject/issuer, validity, signature hash, SHA-256 fingerprint. Unknown algorithms are identified by OID (Ed448, X448, RSASSA-PSS, ML-DSA, ML-KEM, SLH-DSA). **Private keys are parsed only to learn their type; key material is never written out.** |
@@ -34,21 +38,21 @@ Every date above is cited in [docs/STANDARDS.md](docs/STANDARDS.md).
 | File | Format | For |
 |---|---|---|
 | `cbom.cdx.json` | **CycloneDX 1.6 CBOM** (`cryptographic-asset` components with `cryptoProperties`: algorithm, certificate, related-crypto-material and protocol, plus evidence occurrences). CI validates it against the official schema. | Inventory and compliance tooling, M-23-02/M-26-15 reporting |
-| `pqcmap.sarif` | **SARIF 2.1.0** with `security-severity`, stable `partialFingerprints` and help text that cites the replacement standard | GitHub code scanning and any SARIF viewer |
+| `shorline.sarif` | **SARIF 2.1.0** with `security-severity`, stable `partialFingerprints` and help text that cites the replacement standard | GitHub code scanning and any SARIF viewer |
 | `report.html` / `report.md` | Executive report: readiness %, Mosca assumptions, regulatory timeline, inventory by algorithm, prioritized findings, endpoints, certificates, dependencies | CISOs, auditors, migration planning |
-| `pqcmap.json` | Native findings with risk scores | Scripting |
+| `shorline.json` | Native findings with risk scores | Scripting |
 
 ## Quick start
 
 ```bash
-go install github.com/Forrest-Jones/pqcmap/cmd/pqcmap@latest
+go install github.com/Forrest-Jones/shorline/cmd/shorline@latest
 
-pqcmap scan .                                        # code + certs/keys + dependencies
-pqcmap scan ./src --tls api.example.com --ssh bastion.example.com   # plus endpoints you own
-pqcmap scan . --shelf-life 25 --migration-years 7 --crqc-year 2033  # your own Mosca assumptions
-pqcmap baseline .                                    # accept today's findings
-pqcmap scan . --fail --baseline .pqcmap-baseline.json   # CI: fail only on NEW vulnerable crypto
-pqcmap rules                                         # list detection rules
+shorline scan .                                        # code + certs/keys + dependencies
+shorline scan ./src --tls api.example.com --ssh bastion.example.com   # plus endpoints you own
+shorline scan . --shelf-life 25 --migration-years 7 --crqc-year 2033  # your own Mosca assumptions
+shorline baseline .                                    # accept today's findings
+shorline scan . --fail --baseline .shorline-baseline.json   # CI: fail only on NEW vulnerable crypto
+shorline rules                                         # list detection rules
 ```
 
 > **Authorized use only.** `--tls` and `--ssh` perform ordinary client handshakes (no exploitation, no fuzzing, no authentication attempts). They only scan the targets you name. Only scan systems you own or are explicitly permitted to test.
@@ -62,18 +66,18 @@ permissions:
   contents: read
   security-events: write     # to upload SARIF
 jobs:
-  pqcmap:
+  shorline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: Forrest-Jones/pqcmap@main
+      - uses: Forrest-Jones/shorline@main
         with:
           path: .
-          baseline: .pqcmap-baseline.json   # optional: only new findings fail
+          baseline: .shorline-baseline.json   # optional: only new findings fail
           fail: "true"
 ```
 
-The action builds pqcmap, scans, uploads SARIF to code scanning, attaches all reports as a `pqcmap-report` artifact, writes a summary to the job page, and fails the job on policy violations. Its outputs are `findings`, `needs-action`, `readiness` and `sarif`. This repository runs the action on itself ([pqc-scan.yml](.github/workflows/pqc-scan.yml)) with [its own policy](.pqcmap.yml), including expiring exceptions for the TLS prober that deliberately offers TLS 1.0.
+The action builds Shorline, scans, uploads SARIF to code scanning, attaches all reports as a `shorline-report` artifact, writes a summary to the job page, and fails the job on policy violations. Its outputs are `findings`, `needs-action`, `readiness` and `sarif`. This repository runs the action on itself ([shorline-scan.yml](.github/workflows/shorline-scan.yml)) with [its own policy](.shorline.yml), including expiring exceptions for the TLS prober that deliberately offers TLS 1.0.
 
 ## Risk model
 
@@ -84,11 +88,11 @@ Findings are scored 0-100 and bucketed into critical, high, medium, low or info:
 - **Classically broken** algorithms (DES, 3DES, RC4, MD5/SHA-1) are flagged because they are insecure today.
 - Adjustments: keys under 112-bit strength score higher; test code, comments and low-confidence matches score lower (they are not hidden); network exposure scores slightly higher.
 
-The default Z (CRQC in 2035) is the NSM-10 planning horizon, **not a prediction**. Set yours in [`.pqcmap.yml`](docs/POLICY.md).
+The default Z (CRQC in 2035) is the NSM-10 planning horizon, **not a prediction**. Set yours in [`.shorline.yml`](docs/POLICY.md).
 
 ## Sample results on real open-source repositories
 
-These were scanned on 2026-11-30 with default settings. Full HTML reports, CBOMs and SARIF are on the [docs site](https://forrest-jones.github.io/pqcmap/#samples).
+These were scanned on 2026-11-30 with default settings. Full HTML reports, CBOMs and SARIF are on the [docs site](https://forrest-jones.github.io/shorline/#samples).
 
 | Repository | Commit | Findings | Need action | Critical/High | Readiness | Top quantum-vulnerable algorithms |
 |---|---|---:|---:|---:|---:|---|
@@ -102,12 +106,12 @@ These were scanned on 2026-11-30 with default settings. Full HTML reports, CBOMs
 What this shows:
 
 - **JWT libraries** come out with zero critical/high findings even though nearly everything they contain is quantum-vulnerable. JOSE signatures are not exposed to harvest-now-decrypt-later, so the urgent risk is low. They still have to move to ML-DSA before 2030-2035.
-- **paramiko** already ships `kex_mlkem.py` (mlkem768x25519). pqcmap marks its X25519 calls as the classical half of a hybrid, while `kex_curve25519.py` and `kex_ecdh_nist.py` are flagged high as quantum-vulnerable key exchange.
+- **paramiko** already ships `kex_mlkem.py` (mlkem768x25519). Shorline marks its X25519 calls as the classical half of a hybrid, while `kex_curve25519.py` and `kex_ecdh_nist.py` are flagged high as quantum-vulnerable key exchange.
 - **rustls** scores the highest readiness. It already uses X25519MLKEM768 and ML-DSA, and the remaining high findings are mostly RSA/ECDSA test keys and HPKE ECDH suites.
 
 ## How it compares
 
-| | pqcmap | [CBOMkit / sonar-cryptography](https://github.com/cbomkit) (PQCA, open source) | IBM Quantum Safe Explorer | Keyfactor AgileSec | SandboxAQ AQtive Guard |
+| | Shorline | [CBOMkit / sonar-cryptography](https://github.com/cbomkit) (PQCA, open source) | IBM Quantum Safe Explorer | Keyfactor AgileSec | SandboxAQ AQtive Guard |
 |---|---|---|---|---|---|
 | Cost / license | Free, Apache-2.0 | Free, Apache-2.0 | Commercial | Commercial | Commercial |
 | Source code | 7 languages, pattern-based | Java, Python, Go with **data-flow analysis** (more precise) | Major languages | Yes | Yes |
@@ -119,7 +123,7 @@ What this shows:
 | Federal timeline / Mosca scoring | Yes | No | Risk view | Risk prioritization | Compliance evidence |
 | Runtime, cloud KMS, binaries, endpoint agents | **No** | No | No | Yes | Yes |
 
-**Where pqcmap fits:** it is the free, open, CI-native first pass. Run it on every pull request to stop new quantum-vulnerable crypto, and use it to produce a CBOM and a federal-timeline report today. Enterprise platforms cover runtime, binaries, cloud and network-traffic discovery across a whole estate, with remediation workflows, which pqcmap does not attempt. CBOMkit's data-flow analysis is more precise for Java, Python and Go. pqcmap trades that precision for breadth (seven languages plus certificates, dependencies and live endpoints) and a single binary.
+**Where Shorline fits:** it is the free, open, CI-native first pass. Run it on every pull request to stop new quantum-vulnerable crypto, and use it to produce a CBOM and a federal-timeline report today. Enterprise platforms cover runtime, binaries, cloud and network-traffic discovery across a whole estate, with remediation workflows, which Shorline does not attempt. CBOMkit's data-flow analysis is more precise for Java, Python and Go. Shorline trades that precision for breadth (seven languages plus certificates, dependencies and live endpoints) and a single binary.
 
 ## Honest scope and limitations
 
@@ -131,13 +135,13 @@ What this shows:
 
 ## Related: real quantum hardware demo
 
-[qday-radar](https://github.com/Forrest-Jones/qday-radar) is a separate learning project that ran textbook Shor's (factoring 15) and Grover circuits on IBM quantum hardware. It shows that today's machines are nowhere near breaking RSA-2048. The reason to migrate now is harvest-now-decrypt-later and migration lead time, not current hardware. pqcmap is the practical tool. qday-radar is only an illustration.
+[qday-radar](https://github.com/Forrest-Jones/qday-radar) is a separate learning project that ran textbook Shor's (factoring 15) and Grover circuits on IBM quantum hardware. It shows that today's machines are nowhere near breaking RSA-2048. The reason to migrate now is harvest-now-decrypt-later and migration lead time, not current hardware. Shorline is the practical tool. qday-radar is only an illustration.
 
 ## Development
 
 ```bash
 go test -race ./...                  # 48 test functions across 10 packages: multi-language fixtures, live local TLS/SSH servers, schema checks
-go build ./cmd/pqcmap
+go build ./cmd/shorline
 python scripts/validate_reports.py out/   # validate CBOM/SARIF against official schemas (needs jsonschema)
 ```
 

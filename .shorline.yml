@@ -1,5 +1,5 @@
-# pqcmap policy for this repository (schema: docs/POLICY.md).
-# pqcmap scans itself in CI (.github/workflows/pqc-scan.yml).
+# shorline policy for this repository (schema: docs/POLICY.md).
+# Shorline scans itself in CI (.github/workflows/shorline-scan.yml).
 risk:
   crqc_year: 2035          # planning assumption (NSM-10 horizon), not a prediction
   shelf_life_years: 10     # Mosca X: how long protected data must stay secret

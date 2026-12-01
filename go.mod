@@ -1,4 +1,4 @@
-module github.com/Forrest-Jones/pqcmap
+module github.com/Forrest-Jones/shorline
 
 go 1.27.3
 

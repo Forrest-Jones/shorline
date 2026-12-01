@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate pqcmap output against the official CycloneDX 1.6 and SARIF 2.1.0 JSON schemas.
+"""Validate shorline output against the official CycloneDX 1.6 and SARIF 2.1.0 JSON schemas.
 
 Usage: validate_reports.py <report-dir> [<report-dir> ...]
 """
@@ -36,7 +36,7 @@ def main(dirs):
     bad = 0
     for d in dirs:
         d = pathlib.Path(d)
-        for path, v in ((d / "cbom.cdx.json", cdx), (d / "pqcmap.sarif", sarif)):
+        for path, v in ((d / "cbom.cdx.json", cdx), (d / "shorline.sarif", sarif)):
             if not path.exists():
                 continue
             errs = sorted(v.iter_errors(json.loads(path.read_text())), key=lambda e: list(e.path))

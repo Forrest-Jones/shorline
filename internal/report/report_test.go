@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Forrest-Jones/pqcmap/internal/scan"
+	"github.com/Forrest-Jones/shorline/internal/scan"
 )
 
 func fixtureResult(t *testing.T) *scan.Result {
@@ -116,7 +116,7 @@ func TestSARIF(t *testing.T) {
 		if run.Tool.Driver.Rules[res.RuleIndex].ID != res.RuleID {
 			t.Fatalf("ruleIndex mismatch for %s", res.RuleID)
 		}
-		if res.Locations[0].PhysicalLocation.Region.StartLine < 1 || res.PartialFingerprints["pqcmapFingerprint/v1"] == "" {
+		if res.Locations[0].PhysicalLocation.Region.StartLine < 1 || res.PartialFingerprints["shorlineFingerprint/v1"] == "" {
 			t.Fatalf("bad result %+v", res)
 		}
 		if strings.Contains(res.RuleID, "ML-KEM") {

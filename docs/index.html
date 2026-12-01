@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>pqcmap · Post-quantum cryptography migration scanner</title>
+<title>Shorline · Find the crypto Shor's algorithm will break</title>
 <meta name="description" content="Open-source scanner that inventories quantum-vulnerable cryptography in code, certificates, dependencies and TLS/SSH endpoints, and emits a CycloneDX 1.6 CBOM, SARIF and an executive report mapped to NIST IR 8547, OMB M-23-02/M-26-15 and CNSA 2.0.">
 <style>
 :root{--bg:#070b18;--panel:#0f1629;--line:#1f2a47;--text:#e8edf7;--mut:#98a3bf;--acc:#8b7bff;--acc2:#36d1c4;--crit:#ff4d6d;--high:#ff8f3d;--ok:#2fd39a}
@@ -33,18 +33,19 @@ footer{margin:80px 0 40px;color:var(--mut);font-size:13px;border-top:1px solid v
 code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;color:#cfd8f5}
 </style></head><body>
 <div class="hero"><div class="wrap">
-<nav><b>pq<span>cmap</span></b><div class="l"><a href="#features">Features</a><a href="#samples">Samples</a><a href="#ci">GitHub Action</a><a href="#compare">Compare</a><a href="https://github.com/Forrest-Jones/pqcmap">GitHub</a></div></nav>
-<h1>Find every <em>quantum-vulnerable</em> key, certificate, cipher and line of code before the deadlines do.</h1>
-<p>pqcmap is an open-source PQC migration scanner. It inventories RSA, ECC, DH and broken legacy crypto across <b>source code, certificates and keys, dependencies and TLS/SSH endpoints</b>. Each finding is scored with Mosca's inequality and mapped to its NIST replacement (ML-KEM, ML-DSA, SLH-DSA). Results come out as a <b>CycloneDX 1.6 CBOM</b>, <b>SARIF</b> and an executive report.</p>
-<div class="btns"><a class="btn p" href="https://github.com/Forrest-Jones/pqcmap">View on GitHub</a><a class="btn" href="samples/paramiko/report.html">Open a sample report</a><a class="btn" href="https://github.com/Forrest-Jones/pqcmap/blob/main/docs/STANDARDS.md">Standards and sources</a></div>
-<pre class="term">$ go install github.com/Forrest-Jones/pqcmap/cmd/pqcmap@latest
-$ pqcmap scan . --tls api.example.com
+<nav><b>Shor<span>line</span></b><div class="l"><a href="#features">Features</a><a href="#samples">Samples</a><a href="#ci">GitHub Action</a><a href="#compare">Compare</a><a href="https://github.com/Forrest-Jones/shorline">GitHub</a></div></nav>
+<h1>Find the crypto <em>Shor's algorithm</em> will break.</h1>
+<p class="lead"><b>Every quantum-vulnerable key, certificate, cipher and line of code, found before the deadlines do.</b> The name is a nod to Peter Shor, whose 1994 algorithm breaks RSA, Diffie-Hellman and elliptic-curve cryptography on a large enough quantum computer.</p>
+<p>Shorline is an open-source PQC migration scanner. It inventories RSA, ECC, DH and broken legacy crypto across <b>source code, certificates and keys, dependencies and TLS/SSH endpoints</b>. Each finding is scored with Mosca's inequality and mapped to its NIST replacement (ML-KEM, ML-DSA, SLH-DSA). Results come out as a <b>CycloneDX 1.6 CBOM</b>, <b>SARIF</b> and an executive report.</p>
+<div class="btns"><a class="btn p" href="https://github.com/Forrest-Jones/shorline">View on GitHub</a><a class="btn" href="samples/paramiko/report.html">Open a sample report</a><a class="btn" href="https://github.com/Forrest-Jones/shorline/blob/main/docs/STANDARDS.md">Standards and sources</a></div>
+<pre class="term">$ go install github.com/Forrest-Jones/shorline/cmd/shorline@latest
+$ shorline scan . --tls api.example.com
 RISK  SEVERITY  ALGORITHM   LOCATION                         FINDING
 76    high      X25519      paramiko/kex_curve25519.py:30    X25519 key agreement
 76    high      ECDH        paramiko/kex_ecdh_nist.py:71     ECDH key agreement
 76    high      RSA         paramiko/rsakey.py:188           RSA key generation
 ...
-pqcmap: 59 findings, 54 need action (critical 0, high 7), readiness 8%. Reports in pqcmap-report/</pre>
+shorline: 59 findings, 54 need action (critical 0, high 7), readiness 8%. Reports in shorline-report/</pre>
 </div></div>
 
 <div class="wrap">
@@ -72,22 +73,22 @@ pqcmap: 59 findings, 54 need action (critical 0, high 7), readiness 8%. Reports 
 <p class="mut">Scanned on 2026-11-30 with default settings. Each sample includes the HTML report, Markdown, CycloneDX CBOM and SARIF.</p>
 <table>
 <tr><th>Target</th><th>Commit</th><th>Findings</th><th>Crit / High</th><th>Readiness</th><th>What stands out</th><th>Files</th></tr>
-<tr><td><a href="https://github.com/paramiko/paramiko">paramiko/paramiko</a> <span class="mut">Python</span></td><td><code>0e9ccb91e0f9</code></td><td>59</td><td>0 / <span class="pill h">7</span></td><td>8%</td><td>Already ships mlkem768x25519; its X25519 half is recognized as hybrid. Legacy curve25519/ECDH KEX flagged high.</td><td class="samp"><a href="samples/paramiko/report.html">report</a><a href="samples/paramiko/cbom.cdx.json">CBOM</a><a href="samples/paramiko/pqcmap.sarif">SARIF</a><a href="samples/paramiko/report.md">md</a></td></tr>
-<tr><td><a href="https://github.com/rustls/rustls">rustls/rustls</a> <span class="mut">Rust</span></td><td><code>aee794bac850</code></td><td>273</td><td><span class="pill c">1</span> / <span class="pill h">64</span></td><td><b>23%</b></td><td>The most ready: X25519MLKEM768 and ML-DSA are in use. Remaining risk is HPKE ECDH suites and RSA/ECDSA test PKI.</td><td class="samp"><a href="samples/rustls/report.html">report</a><a href="samples/rustls/cbom.cdx.json">CBOM</a><a href="samples/rustls/pqcmap.sarif">SARIF</a><a href="samples/rustls/report.md">md</a></td></tr>
-<tr><td><a href="https://github.com/jwtk/jjwt">jwtk/jjwt</a> <span class="mut">Java</span></td><td><code>fb71496164c7</code></td><td>135</td><td>0 / 0</td><td>0%</td><td>Everything is quantum-vulnerable, but it is signatures only, so there is no harvest-now-decrypt-later exposure. Move to ML-DSA by 2030-2035.</td><td class="samp"><a href="samples/jjwt/report.html">report</a><a href="samples/jjwt/cbom.cdx.json">CBOM</a><a href="samples/jjwt/pqcmap.sarif">SARIF</a><a href="samples/jjwt/report.md">md</a></td></tr>
-<tr><td><a href="https://github.com/auth0/node-jsonwebtoken">auth0/node-jsonwebtoken</a> <span class="mut">JS</span></td><td><code>b924272f2919</code></td><td>50</td><td>0 / 0</td><td>0%</td><td>RS/ES JWT algorithms, RSA test keys, and two SHA-1-signed test certificates.</td><td class="samp"><a href="samples/node-jsonwebtoken/report.html">report</a><a href="samples/node-jsonwebtoken/cbom.cdx.json">CBOM</a><a href="samples/node-jsonwebtoken/pqcmap.sarif">SARIF</a><a href="samples/node-jsonwebtoken/report.md">md</a></td></tr>
-<tr><td><a href="https://github.com/golang-jwt/jwt">golang-jwt/jwt</a> <span class="mut">Go</span></td><td><code>2f702c793f34</code></td><td>85</td><td>0 / 0</td><td>0%</td><td>RSA-PSS, ECDSA and Ed25519 signing paths, and a go.mod toolchain below 1.24 (no stdlib ML-KEM).</td><td class="samp"><a href="samples/jwt/report.html">report</a><a href="samples/jwt/cbom.cdx.json">CBOM</a><a href="samples/jwt/pqcmap.sarif">SARIF</a><a href="samples/jwt/report.md">md</a></td></tr>
-<tr><td>Network: forrest-jones.github.io:443 + github.com:22 <span class="mut">TLS + SSH, from CI</span></td><td>n/a</td><td>9</td><td>0 / <span class="pill h">2</span></td><td>22%</td><td><span class="pill o">X25519MLKEM768</span> and <span class="pill o">mlkem768x25519-sha256</span> negotiated, but TLS 1.2 still offers RSA key transport, and the certificates and SSH host keys are RSA/ECDSA/Ed25519.</td><td class="samp"><a href="samples/network/report.html">report</a><a href="samples/network/cbom.cdx.json">CBOM</a><a href="samples/network/pqcmap.sarif">SARIF</a></td></tr>
+<tr><td><a href="https://github.com/paramiko/paramiko">paramiko/paramiko</a> <span class="mut">Python</span></td><td><code>0e9ccb91e0f9</code></td><td>59</td><td>0 / <span class="pill h">7</span></td><td>8%</td><td>Already ships mlkem768x25519; its X25519 half is recognized as hybrid. Legacy curve25519/ECDH KEX flagged high.</td><td class="samp"><a href="samples/paramiko/report.html">report</a><a href="samples/paramiko/cbom.cdx.json">CBOM</a><a href="samples/paramiko/shorline.sarif">SARIF</a><a href="samples/paramiko/report.md">md</a></td></tr>
+<tr><td><a href="https://github.com/rustls/rustls">rustls/rustls</a> <span class="mut">Rust</span></td><td><code>aee794bac850</code></td><td>273</td><td><span class="pill c">1</span> / <span class="pill h">64</span></td><td><b>23%</b></td><td>The most ready: X25519MLKEM768 and ML-DSA are in use. Remaining risk is HPKE ECDH suites and RSA/ECDSA test PKI.</td><td class="samp"><a href="samples/rustls/report.html">report</a><a href="samples/rustls/cbom.cdx.json">CBOM</a><a href="samples/rustls/shorline.sarif">SARIF</a><a href="samples/rustls/report.md">md</a></td></tr>
+<tr><td><a href="https://github.com/jwtk/jjwt">jwtk/jjwt</a> <span class="mut">Java</span></td><td><code>fb71496164c7</code></td><td>135</td><td>0 / 0</td><td>0%</td><td>Everything is quantum-vulnerable, but it is signatures only, so there is no harvest-now-decrypt-later exposure. Move to ML-DSA by 2030-2035.</td><td class="samp"><a href="samples/jjwt/report.html">report</a><a href="samples/jjwt/cbom.cdx.json">CBOM</a><a href="samples/jjwt/shorline.sarif">SARIF</a><a href="samples/jjwt/report.md">md</a></td></tr>
+<tr><td><a href="https://github.com/auth0/node-jsonwebtoken">auth0/node-jsonwebtoken</a> <span class="mut">JS</span></td><td><code>b924272f2919</code></td><td>50</td><td>0 / 0</td><td>0%</td><td>RS/ES JWT algorithms, RSA test keys, and two SHA-1-signed test certificates.</td><td class="samp"><a href="samples/node-jsonwebtoken/report.html">report</a><a href="samples/node-jsonwebtoken/cbom.cdx.json">CBOM</a><a href="samples/node-jsonwebtoken/shorline.sarif">SARIF</a><a href="samples/node-jsonwebtoken/report.md">md</a></td></tr>
+<tr><td><a href="https://github.com/golang-jwt/jwt">golang-jwt/jwt</a> <span class="mut">Go</span></td><td><code>2f702c793f34</code></td><td>85</td><td>0 / 0</td><td>0%</td><td>RSA-PSS, ECDSA and Ed25519 signing paths, and a go.mod toolchain below 1.24 (no stdlib ML-KEM).</td><td class="samp"><a href="samples/jwt/report.html">report</a><a href="samples/jwt/cbom.cdx.json">CBOM</a><a href="samples/jwt/shorline.sarif">SARIF</a><a href="samples/jwt/report.md">md</a></td></tr>
+<tr><td>Network: forrest-jones.github.io:443 + github.com:22 <span class="mut">TLS + SSH, from CI</span></td><td>n/a</td><td>9</td><td>0 / <span class="pill h">2</span></td><td>22%</td><td><span class="pill o">X25519MLKEM768</span> and <span class="pill o">mlkem768x25519-sha256</span> negotiated, but TLS 1.2 still offers RSA key transport, and the certificates and SSH host keys are RSA/ECDSA/Ed25519.</td><td class="samp"><a href="samples/network/report.html">report</a><a href="samples/network/cbom.cdx.json">CBOM</a><a href="samples/network/shorline.sarif">SARIF</a></td></tr>
 </table>
 
 <h2 id="ci">Gate pull requests in CI</h2>
 <p class="mut">Record a baseline once. After that, only <i>new</i> quantum-vulnerable crypto fails the build. Findings appear in GitHub code scanning.</p>
-<pre>- uses: Forrest-Jones/pqcmap@main
+<pre>- uses: Forrest-Jones/shorline@main
   with:
     path: .
-    baseline: .pqcmap-baseline.json
+    baseline: .shorline-baseline.json
     fail: "true"        # needs: permissions: security-events: write</pre>
-<pre># .pqcmap.yml
+<pre># .shorline.yml
 risk: { crqc_year: 2035, shelf_life_years: 10, migration_years: 5,
         shelf_life_by_path: { "services/payments/**": 25 } }
 fail_on: { severity: high, new_only: true, ignore_tests: true }
@@ -97,15 +98,15 @@ exceptions:
 
 <h2 id="compare">Where it fits</h2>
 <table>
-<tr><th></th><th>pqcmap</th><th>CBOMkit (PQCA)</th><th>IBM Quantum Safe Explorer</th><th>Keyfactor AgileSec / SandboxAQ AQtive Guard</th></tr>
+<tr><th></th><th>Shorline</th><th>CBOMkit (PQCA)</th><th>IBM Quantum Safe Explorer</th><th>Keyfactor AgileSec / SandboxAQ AQtive Guard</th></tr>
 <tr><td>Cost</td><td>Free, Apache-2.0</td><td>Free, Apache-2.0</td><td>Commercial</td><td>Commercial</td></tr>
 <tr><td>Code</td><td>7 languages, pattern-based</td><td>Java/Python/Go, data-flow (more precise)</td><td>Yes</td><td>Yes</td></tr>
 <tr><td>Certs, keystores, TLS/SSH probing</td><td>Yes</td><td>No</td><td>Code-focused</td><td>Yes, plus traffic, cloud and endpoints</td></tr>
 <tr><td>CI gating (SARIF, Action, baseline)</td><td><b>Native</b></td><td>Via SonarQube</td><td>No</td><td>Integrations</td></tr>
 <tr><td>Runtime, binaries, cloud KMS</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
 </table>
-<div class="note"><b>Honest scope.</b> pqcmap is pattern-based static analysis without data flow. Use it as the automated first pass of a cryptographic inventory and a CI guardrail, not a replacement for an enterprise discovery platform. Runtime-selected algorithms show up as "unknown size", and some legacy-hash findings are non-security checksums (scored medium, with expiring exceptions available). See the <a href="https://github.com/Forrest-Jones/pqcmap#honest-scope-and-limitations">limitations</a>.</div>
+<div class="note"><b>Honest scope.</b> Shorline is pattern-based static analysis without data flow. Use it as the automated first pass of a cryptographic inventory and a CI guardrail, not a replacement for an enterprise discovery platform. Runtime-selected algorithms show up as "unknown size", and some legacy-hash findings are non-security checksums (scored medium, with expiring exceptions available). See the <a href="https://github.com/Forrest-Jones/shorline#honest-scope-and-limitations">limitations</a>.</div>
 <div class="note">Related: <a href="https://github.com/Forrest-Jones/qday-radar">qday-radar</a> ran textbook Shor's and Grover circuits on IBM quantum hardware. It shows how far today's machines are from breaking RSA, which is why the real driver is migration lead time and harvest-now-decrypt-later, not current hardware.</div>
 
-<footer>pqcmap · Apache-2.0 · by Forrest Jones · <a href="https://github.com/Forrest-Jones/pqcmap/blob/main/docs/STANDARDS.md">Standards and sources</a> · <a href="https://github.com/Forrest-Jones/pqcmap/blob/main/docs/RULES.md">Rules</a> · <a href="https://github.com/Forrest-Jones/pqcmap/blob/main/docs/POLICY.md">Policy</a> · Only scan systems you own or are authorized to test.</footer>
+<footer>Shorline · Apache-2.0 · by Forrest Jones · <a href="https://github.com/Forrest-Jones/shorline/blob/main/docs/STANDARDS.md">Standards and sources</a> · <a href="https://github.com/Forrest-Jones/shorline/blob/main/docs/RULES.md">Rules</a> · <a href="https://github.com/Forrest-Jones/shorline/blob/main/docs/POLICY.md">Policy</a> · Only scan systems you own or are authorized to test.</footer>
 </div></body></html>

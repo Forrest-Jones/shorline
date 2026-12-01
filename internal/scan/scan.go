@@ -1,4 +1,4 @@
-// Package scan orchestrates all pqcmap scanners into one Result.
+// Package scan orchestrates all shorline scanners into one Result.
 package scan
 
 import (
@@ -7,13 +7,13 @@ import (
 	"sort"
 	"time"
 
-	"github.com/Forrest-Jones/pqcmap/internal/certscan"
-	"github.com/Forrest-Jones/pqcmap/internal/codescan"
-	"github.com/Forrest-Jones/pqcmap/internal/depscan"
-	"github.com/Forrest-Jones/pqcmap/internal/kb"
-	"github.com/Forrest-Jones/pqcmap/internal/model"
-	"github.com/Forrest-Jones/pqcmap/internal/netscan"
-	"github.com/Forrest-Jones/pqcmap/internal/risk"
+	"github.com/Forrest-Jones/shorline/internal/certscan"
+	"github.com/Forrest-Jones/shorline/internal/codescan"
+	"github.com/Forrest-Jones/shorline/internal/depscan"
+	"github.com/Forrest-Jones/shorline/internal/kb"
+	"github.com/Forrest-Jones/shorline/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/netscan"
+	"github.com/Forrest-Jones/shorline/internal/risk"
 )
 
 // Version is set at build time via -ldflags.
@@ -70,7 +70,7 @@ func Run(o Options) (*Result, error) {
 	if o.Risk.CRQCYear == 0 {
 		o.Risk = risk.Defaults()
 	}
-	r := &Result{Tool: "pqcmap", Version: Version, Name: o.Name, Generated: time.Now().UTC().Format(time.RFC3339), Paths: o.Paths, Risk: o.Risk, SourceInfo: o.SourceInfo}
+	r := &Result{Tool: "shorline", Version: Version, Name: o.Name, Generated: time.Now().UTC().Format(time.RFC3339), Paths: o.Paths, Risk: o.Risk, SourceInfo: o.SourceInfo}
 	var sum Summary
 	for _, p := range o.Paths {
 		st, err := os.Stat(p)

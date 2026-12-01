@@ -20,9 +20,9 @@ jobs:
       - name: test
         run: go test -race -count=1 -coverprofile=cover.out ./... && go tool cover -func=cover.out | tail -1
       - name: build
-        run: go build -trimpath -o pqcmap ./cmd/pqcmap
+        run: go build -trimpath -o shorline ./cmd/shorline
       - name: scan fixtures
-        run: ./pqcmap scan testdata --out out --name fixtures
+        run: ./shorline scan testdata --out out --name fixtures
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -45,7 +45,7 @@ jobs:
         run: |
           echo "findings=${{ steps.pqc.outputs.findings }} needs-action=${{ steps.pqc.outputs.needs-action }} readiness=${{ steps.pqc.outputs.readiness }}"
           test "${{ steps.pqc.outputs.findings }}" -gt 50
-          test -s pqcmap-report/pqcmap.sarif
+          test -s shorline-report/shorline.sarif
   network-sample:
     # Real-world network sample for the docs site (SSH port 22 is reachable from GitHub runners).
     if: github.event_name == 'push'
@@ -55,9 +55,9 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
-      - run: go build -o pqcmap ./cmd/pqcmap
+      - run: go build -o shorline ./cmd/shorline
       - name: scan public endpoints (ordinary client handshakes only)
-        run: ./pqcmap scan --tls forrest-jones.github.io:443 --tls-ciphers --ssh github.com:22 --name "network sample" --out network-sample --policy /dev/null
+        run: ./shorline scan --tls forrest-jones.github.io:443 --tls-ciphers --ssh github.com:22 --name "network sample" --out network-sample --policy /dev/null
       - uses: actions/upload-artifact@v7
         with:
           name: network-sample

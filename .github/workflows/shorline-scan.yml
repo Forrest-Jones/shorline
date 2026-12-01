@@ -1,5 +1,5 @@
-# Dogfooding: pqcmap scans its own source on every push and uploads SARIF to code scanning.
-name: pqc-scan
+# Dogfooding: Shorline scans its own source on every push and uploads SARIF to code scanning.
+name: shorline-scan
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ permissions:
   contents: read
   security-events: write
 jobs:
-  pqcmap:
+  shorline:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Forrest-Jones/pqcmap/internal/risk"
+	"github.com/Forrest-Jones/shorline/internal/risk"
 )
 
 func TestRunPrefixesPathsAndSorts(t *testing.T) {

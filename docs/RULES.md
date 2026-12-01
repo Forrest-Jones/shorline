@@ -1,6 +1,6 @@
 # Detection rules
 
-Generated with `pqcmap rules`. Rule IDs are stable and appear in SARIF as `RULE-ID/ALGORITHM`.
+Generated with `shorline rules`. Rule IDs are stable and appear in SARIF as `RULE-ID/ALGORITHM`.
 
 ## Source code rules
 

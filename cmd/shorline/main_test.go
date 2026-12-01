@@ -16,7 +16,7 @@ func TestScanWritesAllReports(t *testing.T) {
 	if code := run([]string{"scan", fixtures, "--out", out, "--source-info", "commit=abc"}, &so, &se); code != 0 {
 		t.Fatalf("exit %d: %s", code, se.String())
 	}
-	for _, f := range []string{"pqcmap.json", "pqcmap.sarif", "cbom.cdx.json", "report.md", "report.html"} {
+	for _, f := range []string{"shorline.json", "shorline.sarif", "cbom.cdx.json", "report.md", "report.html"} {
 		st, err := os.Stat(filepath.Join(out, f))
 		if err != nil || st.Size() == 0 {
 			t.Errorf("missing %s", f)
@@ -68,10 +68,35 @@ func TestMisc(t *testing.T) {
 		t.Error("rules")
 	}
 	so.Reset()
-	if run([]string{"version"}, &so, &se) != 0 || !strings.HasPrefix(so.String(), "pqcmap ") {
+	if run([]string{"version"}, &so, &se) != 0 || !strings.HasPrefix(so.String(), "shorline ") {
 		t.Error("version")
 	}
 	if run([]string{"nope"}, &so, &se) != 2 || run(nil, &so, &se) != 2 {
 		t.Error("bad command exit code")
+	}
+}
+
+func TestAutoPolicyAndLegacyName(t *testing.T) {
+	src := filepath.Join(fixtures, "python")
+	entries, err := os.ReadDir(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, name := range []string{"", ".shorline.yml", ".pqcmap.yml"} {
+		dir := t.TempDir()
+		for _, e := range entries {
+			if b, err := os.ReadFile(filepath.Join(src, e.Name())); err == nil && !e.IsDir() {
+				_ = os.WriteFile(filepath.Join(dir, e.Name()), b, 0o644)
+			}
+		}
+		want := 1
+		if name != "" {
+			_ = os.WriteFile(filepath.Join(dir, name), []byte("fail_on:\n  severity: none\n"), 0o644)
+			want = 0
+		}
+		var so, se bytes.Buffer
+		if code := run([]string{"scan", dir, "--fail", "--out", t.TempDir(), "--format", "json"}, &so, &se); code != want {
+			t.Fatalf("policy %q: exit %d, want %d: %s %s", name, code, want, so.String(), se.String())
+		}
 	}
 }

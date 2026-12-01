@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Forrest-Jones/pqcmap/internal/model"
+	"github.com/Forrest-Jones/shorline/internal/model"
 )
 
 func TestStandardsReferencesResolve(t *testing.T) {
