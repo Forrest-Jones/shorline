@@ -4,6 +4,171 @@
   "components": [
     {
       "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+      "name": "ECDSA-P-256",
+      "description": "Broken by Shor's algorithm (ECDLP).",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "P-256",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "256",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.10045.2.1"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22",
+            "additionalContext": "NET-SSH-HOSTKEY-ECDSA: SSH host key ecdsa-sha2-nistp256 SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+      "name": "EdDSA-Ed25519",
+      "description": "Ed25519/Ed448 are elliptic-curve: broken by Shor's algorithm.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 127,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "curve": "Ed25519",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "255",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.3.101.112"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22",
+            "additionalContext": "NET-SSH-HOSTKEY-EDDSA: SSH host key ssh-ed25519 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204)"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/mlkem768x25519",
+      "name": "mlkem768x25519",
+      "description": "OpenSSH default since 10.0.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 3,
+          "primitive": "kem"
+        },
+        "assetType": "algorithm"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22",
+            "additionalContext": "NET-SSH-HYBRID-PQC: SSH server offers post-quantum hybrid key exchange: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "hybrid-pqc"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": ""
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-203"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "0"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
       "name": "RSA-2048",
       "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
@@ -58,6 +223,61 @@
         {
           "name": "pqcmap:occurrenceCount",
           "value": "2"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+      "name": "RSA-3072",
+      "description": "Signature forgery once a CRQC exists; not retroactive, but certificate/firmware lifetimes must end before then.",
+      "cryptoProperties": {
+        "algorithmProperties": {
+          "certificationLevel": [
+            "none"
+          ],
+          "classicalSecurityLevel": 128,
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "unknown",
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072",
+          "primitive": "signature"
+        },
+        "assetType": "algorithm",
+        "oid": "1.2.840.113549.1.1.11"
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22",
+            "additionalContext": "NET-SSH-HOSTKEY-RSASIGNATURE: SSH host key ssh-rsa SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:replacement",
+          "value": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware"
+        },
+        {
+          "name": "pqcmap:standards",
+          "value": "FIPS-204,FIPS-205,IR-8547,NSM-10,OMB-M-23-02,OMB-M-26-15,EO-14412,CNSA-2.0"
+        },
+        {
+          "name": "pqcmap:maxRiskScore",
+          "value": "50"
+        },
+        {
+          "name": "pqcmap:occurrenceCount",
+          "value": "1"
         }
       ]
     },
@@ -428,6 +648,96 @@
     },
     {
       "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/93420756a50d0bb13fb52d58",
+      "name": "public-key: EdDSA-Ed25519",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+          "size": 255,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "50"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/7612c10477eca39313a5b4a7",
+      "name": "public-key: ECDSA-P-256",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+          "size": 256,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "50"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/key/e10c5f3432d3b628d46103a6",
+      "name": "public-key: RSA-3072",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "algorithmRef": "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
+          "size": 3072,
+          "type": "public-key"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "github.com:22"
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "pqcmap:quantumStatus",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "pqcmap:riskScore",
+          "value": "50"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
       "bom-ref": "crypto/protocol/tls/forrest-jones.github.io-443",
       "name": "TLS forrest-jones.github.io:443",
       "cryptoProperties": {
@@ -489,12 +799,80 @@
           "value": "true"
         }
       ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/ssh/github.com-22",
+      "name": "SSH github.com:22",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "cipherSuites": [
+            {
+              "identifiers": [
+                "mlkem768x25519-sha256",
+                "sntrup761x25519-sha512",
+                "sntrup761x25519-sha512@openssh.com",
+                "curve25519-sha256",
+                "curve25519-sha256@libssh.org",
+                "ecdh-sha2-nistp256",
+                "ecdh-sha2-nistp384",
+                "ecdh-sha2-nistp521",
+                "diffie-hellman-group-exchange-sha256",
+                "kex-strict-s-v00@openssh.com"
+              ],
+              "name": "kex"
+            },
+            {
+              "identifiers": [
+                "ssh-ed25519",
+                "ecdsa-sha2-nistp256",
+                "rsa-sha2-512",
+                "rsa-sha2-256",
+                "ssh-rsa"
+              ],
+              "name": "host-key"
+            },
+            {
+              "identifiers": [
+                "chacha20-poly1305@openssh.com",
+                "aes256-gcm@openssh.com",
+                "aes128-gcm@openssh.com",
+                "aes256-ctr",
+                "aes192-ctr",
+                "aes128-ctr"
+              ],
+              "name": "cipher"
+            }
+          ],
+          "type": "ssh",
+          "version": "2.0"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcmap:banner",
+          "value": "SSH-2.0-9f8779a8"
+        },
+        {
+          "name": "pqcmap:pqcKex",
+          "value": "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com"
+        },
+        {
+          "name": "pqcmap:hybridPQC",
+          "value": "true"
+        }
+      ]
     }
   ],
   "dependencies": [
     {
       "dependsOn": [
+        "crypto/algorithm/ecdsa-p-256@1.2.840.10045.2.1",
+        "crypto/algorithm/eddsa-ed25519@1.3.101.112",
+        "crypto/algorithm/mlkem768x25519",
         "crypto/algorithm/rsa-2048@1.2.840.113549.1.1.11",
+        "crypto/algorithm/rsa-3072@1.2.840.113549.1.1.11",
         "crypto/algorithm/rsa-4096@1.2.840.113549.1.1.11",
         "crypto/algorithm/rsa@1.2.840.113549.1.1.1",
         "crypto/algorithm/rsa@1.2.840.113549.1.1.11",
@@ -505,7 +883,11 @@
         "crypto/certificate/f2f9a159ce50a0a168b3eaea",
         "crypto/key/13949634d99cd6fd",
         "crypto/certificate/13949634d99cd6fd6aa80bc0",
-        "crypto/protocol/tls/forrest-jones.github.io-443"
+        "crypto/key/93420756a50d0bb13fb52d58",
+        "crypto/key/7612c10477eca39313a5b4a7",
+        "crypto/key/e10c5f3432d3b628d46103a6",
+        "crypto/protocol/tls/forrest-jones.github.io-443",
+        "crypto/protocol/ssh/github.com-22"
       ],
       "ref": "root"
     }
@@ -513,7 +895,7 @@
   "metadata": {
     "component": {
       "bom-ref": "root",
-      "name": "network sample: forrest-jones.github.io (TLS)",
+      "name": "network sample",
       "type": "application"
     },
     "properties": [
@@ -531,10 +913,10 @@
       },
       {
         "name": "pqcmap:readinessPercent",
-        "value": "20"
+        "value": "22"
       }
     ],
-    "timestamp": "2026-12-01T02:49:05Z",
+    "timestamp": "2026-12-01T02:50:00Z",
     "tools": {
       "components": [
         {
@@ -551,7 +933,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:18ce46dc-1821-4f1c-945f-a77e0cecadff",
+  "serialNumber": "urn:uuid:b0c9310b-0e47-4d11-bfd3-06b5eff682d7",
   "specVersion": "1.6",
   "version": 1
 }

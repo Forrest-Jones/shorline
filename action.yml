@@ -42,10 +42,14 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: Resolve action path
+      id: path
+      shell: bash
+      run: echo "dir=$(cd "$GITHUB_ACTION_PATH" && pwd)" >> "$GITHUB_OUTPUT"
     - uses: actions/setup-go@v7
       with:
-        go-version-file: ${{ github.action_path }}/go.mod
-        cache-dependency-path: ${{ github.action_path }}/go.sum
+        go-version-file: ${{ steps.path.outputs.dir }}/go.mod
+        cache-dependency-path: ${{ steps.path.outputs.dir }}/go.sum
     - name: Build pqcmap
       shell: bash
       run: cd "${{ github.action_path }}" && go build -trimpath -o "$RUNNER_TEMP/pqcmap" ./cmd/pqcmap

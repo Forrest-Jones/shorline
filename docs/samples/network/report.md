@@ -1,14 +1,14 @@
-# Post-Quantum Cryptography Readiness Report: network sample: forrest-jones.github.io (TLS)
+# Post-Quantum Cryptography Readiness Report: network sample
 
-Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v0.1.0.
+Generated 2026-12-01 02:50 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcmap) v0.1.0.
 
 ## Executive summary
 
 | Metric | Value |
 |---|---|
-| Findings needing action | **4** of 5 |
-| Critical / High / Medium / Low | 0 / 2 / 2 / 0 |
-| Quantum readiness (crypto findings already PQC or hybrid) | **20%** |
+| Findings needing action | **7** of 9 |
+| Critical / High / Medium / Low | 0 / 2 / 5 / 0 |
+| Quantum readiness (crypto findings already PQC or hybrid) | **22%** |
 | Source files / key & cert files / dependencies scanned | 0 / 0 / 0 |
 | Quantum-vulnerable certificates valid past 2030 | 1 |
 
@@ -33,7 +33,10 @@ Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcm
 
 | Algorithm | Status | Occurrences | Max risk | Found in | Migrate to | Standards |
 |---|---|---:|---:|---|---|---|
-| RSA | quantum-vulnerable | 4 | 76 (high) | network | ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures | [FIPS-203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS-204](https://csrc.nist.gov/pubs/fips/204/final), [IR-8547](https://csrc.nist.gov/pubs/ir/8547/final), [NSM-10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf), [OMB-M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf), [OMB-M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf), [EO-14412](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf), [CNSA-2.0](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF) |
+| RSA | quantum-vulnerable | 5 | 76 (high) | network | ML-KEM-768 (FIPS 203) for encryption/key transport; ML-DSA-65 (FIPS 204) or SLH-DSA (FIPS 205) for signatures | [FIPS-203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS-204](https://csrc.nist.gov/pubs/fips/204/final), [IR-8547](https://csrc.nist.gov/pubs/ir/8547/final), [NSM-10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf), [OMB-M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf), [OMB-M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf), [EO-14412](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf), [CNSA-2.0](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF) |
+| EdDSA | quantum-vulnerable | 1 | 50 (medium) | network | ML-DSA-65 (FIPS 204) | [FIPS-204](https://csrc.nist.gov/pubs/fips/204/final), [IR-8547](https://csrc.nist.gov/pubs/ir/8547/final), [NSM-10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf), [OMB-M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf), [OMB-M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf), [EO-14412](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf), [CNSA-2.0](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF) |
+| ECDSA | quantum-vulnerable | 1 | 50 (medium) | network | ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0 | [FIPS-204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS-205](https://csrc.nist.gov/pubs/fips/205/final), [IR-8547](https://csrc.nist.gov/pubs/ir/8547/final), [NSM-10](https://www.govinfo.gov/content/pkg/DCPD-202200355/pdf/DCPD-202200355.pdf), [OMB-M-23-02](https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf), [OMB-M-26-15](https://www.whitehouse.gov/wp-content/uploads/2026/06/m-26-15-execution-of-the-migration-to-post-quantum-cryptography.pdf), [EO-14412](https://www.whitehouse.gov/wp-content/uploads/2026/06/eo-14412.pdf), [CNSA-2.0](https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF) |
+| mlkem768x25519 | hybrid-pqc | 1 | 0 (info) | network |  | [FIPS-203](https://csrc.nist.gov/pubs/fips/203/final) |
 | X25519MLKEM768 | hybrid-pqc | 1 | 0 (info) | network |  | [FIPS-203](https://csrc.nist.gov/pubs/fips/203/final) |
 
 ## Top priority findings
@@ -44,12 +47,21 @@ Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcm
 | 2 | 60 high | RSA-4096 | `forrest-jones.github.io:443` | X.509 certificate: Root YR | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). Certificate is valid past 2030 (NIST deprecation). |
 | 3 | 50 medium | RSA-2048 | `forrest-jones.github.io:443` | X.509 certificate: *.github.io | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). |
 | 4 | 50 medium | RSA-2048 | `forrest-jones.github.io:443` | X.509 certificate: YR1 | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). |
+| 5 | 50 medium | EdDSA-Ed25519 | `github.com:22` | SSH host key | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). |
+| 6 | 50 medium | ECDSA-P-256 | `github.com:22` | SSH host key | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). |
+| 7 | 50 medium | RSA-3072 | `github.com:22` | SSH host key | Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035). |
 
 ## TLS endpoints
 
 | Target | Versions | Negotiated | Group | Hybrid PQC groups |
 |---|---|---|---|---|
 | forrest-jones.github.io:443 | TLS 1.2, TLS 1.3 | TLS 1.3 TLS_AES_128_GCM_SHA256 | X25519MLKEM768 | ✅ X25519MLKEM768 |
+
+## SSH endpoints
+
+| Target | Banner | PQC key exchange | Host key algorithms |
+|---|---|---|---|
+| github.com:22 | SSH-2.0-9f8779a8 | ✅ mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com | ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512, rsa-sha2-256, ssh-rsa |
 
 ## Certificates
 
@@ -62,6 +74,7 @@ Generated 2026-12-01 02:49 UTC by [pqcmap](https://github.com/Forrest-Jones/pqcm
 ## Already quantum-safe
 
 - X25519MLKEM768 (hybrid-pqc) at `forrest-jones.github.io:443`
+- mlkem768x25519 (hybrid-pqc) at `github.com:22`
 
 ## Standards cited
 

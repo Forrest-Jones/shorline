@@ -1,8 +1,8 @@
 {
   "tool": "pqcmap",
   "version": "0.1.0",
-  "name": "network sample: forrest-jones.github.io (TLS)",
-  "generated": "2026-12-01T02:49:05Z",
+  "name": "network sample",
+  "generated": "2026-12-01T02:50:00Z",
   "riskConfig": {
     "crqcYear": 2035,
     "shelfLifeYears": 10,
@@ -184,6 +184,121 @@
       "fingerprint": "e3f89ed03bd1565a734f74a6"
     },
     {
+      "ruleId": "NET-SSH-HOSTKEY-EDDSA",
+      "category": "network",
+      "title": "SSH host key",
+      "algorithm": "EdDSA",
+      "primitive": "signature",
+      "keySize": 255,
+      "curve": "Ed25519",
+      "location": {
+        "target": "github.com:22"
+      },
+      "snippet": "SSH host key ssh-ed25519 SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204)",
+      "standards": [
+        "FIPS-204",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "hostKeyAlgorithm": "ssh-ed25519",
+        "material": "public-key",
+        "protocol": "ssh",
+        "sha256": "SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU",
+        "sshKeyType": "ssh-ed25519"
+      },
+      "riskScore": 50,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "93420756a50d0bb13fb52d58"
+    },
+    {
+      "ruleId": "NET-SSH-HOSTKEY-ECDSA",
+      "category": "network",
+      "title": "SSH host key",
+      "algorithm": "ECDSA",
+      "primitive": "signature",
+      "keySize": 256,
+      "curve": "P-256",
+      "location": {
+        "target": "github.com:22"
+      },
+      "snippet": "SSH host key ecdsa-sha2-nistp256 SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); ML-DSA-87 for CNSA 2.0",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "hostKeyAlgorithm": "ecdsa-sha2-nistp256",
+        "material": "public-key",
+        "protocol": "ssh",
+        "sha256": "SHA256:p2QAMXNIC1TJYWeIOttrVc98/R1BUFWu3/LiyKgUfQM",
+        "sshKeyType": "ecdsa-sha2-nistp256"
+      },
+      "riskScore": 50,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "7612c10477eca39313a5b4a7"
+    },
+    {
+      "ruleId": "NET-SSH-HOSTKEY-RSASIGNATURE",
+      "category": "network",
+      "title": "SSH host key",
+      "algorithm": "RSA-SIGNATURE",
+      "primitive": "signature",
+      "keySize": 3072,
+      "location": {
+        "target": "github.com:22"
+      },
+      "snippet": "SSH host key ssh-rsa SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s",
+      "confidence": "high",
+      "quantumStatus": "quantum-vulnerable",
+      "replacement": "ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) for long-lived roots/firmware",
+      "standards": [
+        "FIPS-204",
+        "FIPS-205",
+        "IR-8547",
+        "NSM-10",
+        "OMB-M-23-02",
+        "OMB-M-26-15",
+        "EO-14412",
+        "CNSA-2.0"
+      ],
+      "details": {
+        "hostKeyAlgorithm": "rsa-sha2-512",
+        "material": "public-key",
+        "protocol": "ssh",
+        "sha256": "SHA256:uNiVztksCsDhcc0u9e8BujQXVUpKZIDTMczCvj3tD2s",
+        "sshKeyType": "ssh-rsa"
+      },
+      "riskScore": 50,
+      "severity": "medium",
+      "moscaGapYears": -3.1,
+      "riskNote": "Signatures are not exposed retroactively; replace before NIST deprecation (after 2030) and CRQC (2035).",
+      "shelfLifeYears": 10,
+      "fingerprint": "e10c5f3432d3b628d46103a6"
+    },
+    {
       "ruleId": "NET-TLS-HYBRID-PQC",
       "category": "network",
       "title": "TLS supports hybrid post-quantum key exchange (X25519MLKEM768)",
@@ -212,6 +327,33 @@
       "riskNote": "Quantum-resistant or hybrid: keep.",
       "shelfLifeYears": 10,
       "fingerprint": "ab83733df28ccee00e635182"
+    },
+    {
+      "ruleId": "NET-SSH-HYBRID-PQC",
+      "category": "network",
+      "title": "SSH server offers post-quantum hybrid key exchange: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com",
+      "algorithm": "mlkem768x25519",
+      "primitive": "kem",
+      "location": {
+        "target": "github.com:22"
+      },
+      "snippet": "SSH server offers post-quantum hybrid key exchange: mlkem768x25519-sha256, sntrup761x25519-sha512, sntrup761x25519-sha512@openssh.com",
+      "confidence": "high",
+      "quantumStatus": "hybrid-pqc",
+      "standards": [
+        "FIPS-203"
+      ],
+      "details": {
+        "banner": "SSH-2.0-9f8779a8",
+        "kex": "mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,kex-strict-s-v00@openssh.com",
+        "protocol": "ssh"
+      },
+      "riskScore": 0,
+      "severity": "info",
+      "moscaGapYears": 0,
+      "riskNote": "Quantum-resistant or hybrid: keep.",
+      "shelfLifeYears": 10,
+      "fingerprint": "17e0f7e4b583d083ddbae418"
     }
   ],
   "tls": [
@@ -236,26 +378,73 @@
       ]
     }
   ],
+  "ssh": [
+    {
+      "target": "github.com:22",
+      "banner": "SSH-2.0-9f8779a8",
+      "kex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com",
+        "curve25519-sha256",
+        "curve25519-sha256@libssh.org",
+        "ecdh-sha2-nistp256",
+        "ecdh-sha2-nistp384",
+        "ecdh-sha2-nistp521",
+        "diffie-hellman-group-exchange-sha256",
+        "kex-strict-s-v00@openssh.com"
+      ],
+      "hostKeyAlgorithms": [
+        "ssh-ed25519",
+        "ecdsa-sha2-nistp256",
+        "rsa-sha2-512",
+        "rsa-sha2-256",
+        "ssh-rsa"
+      ],
+      "ciphers": [
+        "chacha20-poly1305@openssh.com",
+        "aes256-gcm@openssh.com",
+        "aes128-gcm@openssh.com",
+        "aes256-ctr",
+        "aes192-ctr",
+        "aes128-ctr"
+      ],
+      "macs": [
+        "hmac-sha2-512-etm@openssh.com",
+        "hmac-sha2-256-etm@openssh.com",
+        "hmac-sha2-512",
+        "hmac-sha2-256"
+      ],
+      "pqcKex": [
+        "mlkem768x25519-sha256",
+        "sntrup761x25519-sha512",
+        "sntrup761x25519-sha512@openssh.com"
+      ]
+    }
+  ],
   "summary": {
-    "total": 5,
+    "total": 9,
     "bySeverity": {
       "high": 2,
-      "info": 1,
-      "medium": 2
+      "info": 2,
+      "medium": 5
     },
     "byStatus": {
-      "hybrid-pqc": 1,
-      "quantum-vulnerable": 4
+      "hybrid-pqc": 2,
+      "quantum-vulnerable": 7
     },
     "byCategory": {
-      "network": 5
+      "network": 9
     },
     "byAlgorithm": {
-      "RSA": 4,
-      "X25519MLKEM768": 1
+      "ECDSA": 1,
+      "EdDSA": 1,
+      "RSA": 5,
+      "X25519MLKEM768": 1,
+      "mlkem768x25519": 1
     },
-    "readinessPercent": 20,
-    "needsAction": 4,
+    "readinessPercent": 22,
+    "needsAction": 7,
     "filesScanned": 0,
     "certFiles": 0,
     "dependencies": 0

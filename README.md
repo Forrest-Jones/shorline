@@ -97,7 +97,7 @@ These were scanned on 2026-11-30 with default settings. Full HTML reports, CBOMs
 | [auth0/node-jsonwebtoken](https://github.com/auth0/node-jsonwebtoken) | `b924272f2919` | 50 | 50 | 0 / 0 | 0% | RSA sig 22, ECDSA 13, RSA 10, SHA-1 2 |
 | [golang-jwt/jwt](https://github.com/golang-jwt/jwt) | `2f702c793f34` | 85 | 85 | 0 / 0 | 0% | RSA sig 60, ECDSA 18, EdDSA 3 |
 | [rustls/rustls](https://github.com/rustls/rustls) | `aee794bac850` | 273 | 203 | 1 / 64 | 23% | ECDSA 71, RSA sig 66, RSA 23 |
-| TLS: forrest-jones.github.io (GitHub Pages) | n/a | 5 | 4 | 0 / 2 | 20% | Hybrid **X25519MLKEM768 accepted**; TLS 1.2 still offers `TLS_RSA_WITH_AES_128_GCM_SHA256` |
+| Network: `forrest-jones.github.io:443` (TLS) + `github.com:22` (SSH), scanned from the CI `network-sample` job | n/a | 9 | 7 | 0 / 2 | 22% | TLS: hybrid **X25519MLKEM768 accepted**, but TLS 1.2 still offers `TLS_RSA_WITH_AES_128_GCM_SHA256`. SSH: negotiates **mlkem768x25519-sha256**; host keys Ed25519/ECDSA P-256/RSA-3072 |
 
 What this shows:
 
