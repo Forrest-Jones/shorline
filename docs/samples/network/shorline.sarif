@@ -10,8 +10,8 @@
       "results": [],
       "tool": {
         "driver": {
-          "informationUri": "https://github.com/Forrest-Jones/pqcmap",
-          "name": "pqcmap",
+          "informationUri": "https://github.com/Forrest-Jones/shorline",
+          "name": "Shorline",
           "rules": [],
           "semanticVersion": "0.1.0",
           "version": "0.1.0"
